@@ -2,17 +2,188 @@
   {
     "id": "1",
     "slug": "alkoupon",
-    "title": "Alkoupon",
-    "originalTitle": "Alkoupon",
-    "type": "Web / AI",
-    "tags": ["Design", "AI", "Web"],
-    "year": "2025",
-    "heroImage": "/work/alkoupon-hero.jpg",
-    "thumbnail": "/work/alkoupon-thumb.jpg",
-    "overview": "Redesigned the core e-commerce coupon aggregation platform to simplify the user journey and integrate AI-driven personalized recommendations.",
-    "process": "Conducted extensive user research to identify friction points in the checkout process. Iterated through rapid wireframing and prototyping, testing with real users. Leveraged AI to build a dynamic recommendation engine.",
-    "solution": "A streamlined, modern web experience that intuitively guides users to the best deals. The AI integration increased user engagement and conversion rates significantly.",
-    "outcomes": ["Increased conversion rate by 25%", "Reduced bounce rate", "Successfully integrated AI recommendation engine"]
+    "title": "AlKoupon",
+    "originalTitle": "AlKoupon",
+    "type": "Coupon website, Arabic and English",
+    "tags": [
+      "UX/UI",
+      "Arabic + English",
+      "Web"
+    ],
+    "year": "2026",
+    "heroImage": "/work/alkoupon/hero.webp",
+    "thumbnail": "/work/alkoupon/thumbnail.webp",
+    "liveUrl": "https://alkoupon.com",
+    "overview": "A coupon website for Gulf shoppers, redesigned in Arabic and English so people find a code fast and know when it was last checked.",
+    "process": "",
+    "solution": "",
+    "outcomes": [
+      "Live on alkoupon.com in Arabic and English, on phone and desktop",
+      "110 stores and almost 200 offers in one card design (December 2026)",
+      "Three seasonal looks on the same system: White Friday, Year-End and Ramadan"
+    ],
+    "lede": "My own coupon website for shoppers in the Gulf. I redesigned it around one job: find a code, copy it and get back to checkout.",
+    "caseStudy": {
+      "oneLine": "Redesign of a live Arabic and English coupon website for the Gulf.",
+      "atGlance": {
+        "role": "Owner and product designer. I set the direction and made the design decisions, and used AI coding tools to build it.",
+        "scope": [
+          "Home, store, offer, category and all-codes pages",
+          "Arabic and English on every page",
+          "Store search, phone navigation and seasonal pages",
+          "Design tokens and a WordPress theme"
+        ],
+        "timeline": "October to December 2026. The first version went live in the middle of October.",
+        "team": "Me, with AI tools.",
+        "status": "Live at alkoupon.com"
+      },
+      "problemSpace": {
+        "narrative": [
+          "The old home page opened with three advertising banners and a slider. Someone who came for one store had to get past both before seeing a code.",
+          "The design is for a person with a full cart, usually on a phone, looking for one store. They need to know three things: does the code work in my country, what is the limit, and when was it last checked."
+        ],
+        "sidebarLabel": "What had to change",
+        "sidebar": [
+          "Banners and sliders came before the codes.",
+          "The page promised a “98% success rate guaranteed” with nothing to support it.",
+          "145 of 167 pages that search engines can list had no main heading (site audit, September 2026).",
+          "58 links inside the site led to missing pages (same audit)."
+        ]
+      },
+      "heroStories": [
+        {
+          "number": "01",
+          "total": "04",
+          "kicker": "Story",
+          "title": "Start with the store, not the banner",
+          "challenge": [
+            "Banners bring in money, but they answered a question nobody asked. The first screen had to serve the shopper first."
+          ],
+          "approach": [
+            "One question at the top: “Which store are you shopping at?”",
+            "Search understands store names in Arabic and English, on both versions of the site.",
+            "The top codes come straight after, with filters by category."
+          ],
+          "tradeoffLabel": "What I gave up",
+          "tradeoff": [
+            "The five display banners, the slider and the success-rate promise all left the home page."
+          ],
+          "outcome": [
+            "On a phone, the first code now shows on the first screen."
+          ],
+          "image": {
+            "src": "/work/alkoupon/before-after.webp",
+            "alt": "The old AlKoupon home page with banners and a slider, next to the new yellow home page with a store search",
+            "caption": "Before, October 2026, and after, December 2026",
+            "ratio": "16/10"
+          }
+        },
+        {
+          "number": "02",
+          "total": "04",
+          "kicker": "Story",
+          "title": "Three directions, one picked",
+          "challenge": [
+            "Coupon sites tend to look alike. I wanted one that feels like a friend who knows the codes."
+          ],
+          "approach": [
+            "Pocket Friend: a smiling ticket that talks to you in Gulf Arabic.",
+            "Souq Ticket: paper tickets and a market stamp.",
+            "Gulf Editorial: a daily newspaper of codes."
+          ],
+          "tradeoffLabel": "Why Pocket Friend",
+          "tradeoff": [
+            "It puts the search first and has the clearest voice. The other two looked rich, but asked people to read more before they could act."
+          ],
+          "outcome": [
+            "The ticket became the mascot, and its thick outline became the style of every card and button."
+          ],
+          "image": {
+            "src": "/work/alkoupon/concepts.webp",
+            "alt": "Three Arabic home page concepts: Pocket Friend in yellow, Souq Ticket in cream and Gulf Editorial as a newspaper",
+            "caption": "Pocket Friend, Souq Ticket and Gulf Editorial. Concepts use sample numbers",
+            "ratio": "16/10"
+          }
+        },
+        {
+          "number": "03",
+          "total": "04",
+          "kicker": "Story",
+          "title": "Arabic first, not flipped at the end",
+          "challenge": [
+            "Many Gulf shoppers read Arabic first. A translated English layout feels wrong to them straight away."
+          ],
+          "approach": [
+            "The concepts were drawn in Arabic, and English followed.",
+            "The Arabic is written the way people in the Gulf speak: “عطني الكود”, give me the code.",
+            "Offers show the saving, the countries they work in and the date they were last checked, whenever these are known.",
+            "On phones, the main links sit at the bottom, close to the thumb."
+          ],
+          "outcome": [
+            "Both languages use the same parts and the same offers, each in its own reading direction."
+          ],
+          "image": {
+            "src": "/work/alkoupon/phones.webp",
+            "alt": "Four phone screens: the home page and the Noon store page, each in Arabic and English",
+            "caption": "Home and store page in Arabic and English, live site, December 2026",
+            "ratio": "16/10"
+          }
+        },
+        {
+          "number": "04",
+          "total": "04",
+          "kicker": "Story",
+          "title": "A new season without a new website",
+          "challenge": [
+            "White Friday, Year-End and Ramadan each need their own mood. Three separate designs would be slow to make and hard to look after."
+          ],
+          "approach": [
+            "Each season changes the colours, the patterns and the headline font. The cards and buttons stay the same.",
+            "Ramadan uses deep red, cream and gold with Sadu, the woven pattern of the Gulf.",
+            "Offers are grouped by what families shop for: clothes, perfume, home, gifts and Eid shoes."
+          ],
+          "outcome": [
+            "The Ramadan 2027 pages went live in Arabic and English in December 2026, about six weeks before the season."
+          ],
+          "image": {
+            "src": "/work/alkoupon/ramadan.webp",
+            "alt": "The Ramadan offers page in English on desktop and in Arabic on a phone, in deep red with Sadu patterns",
+            "caption": "Ramadan 2027 page, English and Arabic",
+            "ratio": "16/10"
+          }
+        }
+      ],
+      "designSystemLabel": "The design system",
+      "designSystem": [
+        {
+          "title": "Colour",
+          "description": "Sun yellow for the stage, coral for action, dark ink for text and outlines, and cream for calm space."
+        },
+        {
+          "title": "Type",
+          "description": "Baloo Bhaijaan 2 for both Arabic and English, so the two versions share one voice. Lalezar for seasonal headlines."
+        },
+        {
+          "title": "Offer card",
+          "description": "One card for every offer: store, saving, countries, date checked and one button. It is used on every page that lists codes."
+        },
+        {
+          "title": "Touch and motion",
+          "description": "Touch areas start at 44 pixels, and movement is reduced for people who ask their device for less."
+        }
+      ],
+      "reflectionLabel": "What comes next",
+      "reflection": [
+        {
+          "title": "No growth number yet",
+          "body": "The new design is only a few months old and traffic is still small. I will add results here when there is enough real data to trust."
+        },
+        {
+          "title": "Speed is the next job",
+          "body": "Advertising and tracking scripts still slow the page down. Fonts and store logos are already lighter, and the scripts come next."
+        }
+      ]
+    }
   },
   {
     "id": "2",
@@ -20,7 +191,11 @@
     "title": "Fintech Platform",
     "originalTitle": "NDA — financial operations infrastructure platform",
     "type": "Web / Fintech / Design System",
-    "tags": ["Web", "Fintech", "Design System"],
+    "tags": [
+      "Web",
+      "Fintech",
+      "Design System"
+    ],
     "year": "2024",
     "heroImage": "",
     "thumbnail": "",
@@ -208,21 +383,33 @@
     "title": "AUC Student App",
     "originalTitle": "My AUC",
     "type": "Mobile / Education",
-    "tags": ["Mobile", "UX Design", "Education"],
+    "tags": [
+      "Mobile",
+      "UX Design",
+      "Education"
+    ],
     "year": "2022",
     "heroImage": "/work/auc-hero.jpg",
     "thumbnail": "/work/auc-thumb.jpg",
     "overview": "Designed the official mobile app for The American University in Cairo — a unified platform serving students, faculty, staff, and alumni with daily campus services and communication tools.",
     "process": "Mapped the full stakeholder journey across four distinct user groups. Conducted interviews to uncover friction in accessing academic and campus services. Focused on creating a single intuitive entry point to replace fragmented portals and manual processes.",
     "solution": "A clean, personalized mobile experience available on iOS and Android. Core features include academic grades, library services, bus tickets, a to-do module, and calendar integration — all designed to keep users closer to campus life every day.",
-    "outcomes": ["10K+ downloads on Google Play", "Serving students, faculty, staff, and alumni", "Reduced dependency on fragmented web portals"]
+    "outcomes": [
+      "10K+ downloads on Google Play",
+      "Serving students, faculty, staff, and alumni",
+      "Reduced dependency on fragmented web portals"
+    ]
   },
   {
     "id": "4",
     "slug": "grosy-app",
     "title": "Grosy",
     "type": "Concept / Mobile / E-commerce",
-    "tags": ["Concept", "Arabic + English", "E-commerce"],
+    "tags": [
+      "Concept",
+      "Arabic + English",
+      "E-commerce"
+    ],
     "year": "2026",
     "heroImage": "/work/grosy/thumbnail.jpg",
     "thumbnail": "/work/grosy/thumbnail.jpg",
@@ -240,13 +427,21 @@
     "title": "Techfuz",
     "originalTitle": "RiseUp Summit",
     "type": "Mobile / Event",
-    "tags": ["Mobile", "Brand", "Interaction"],
+    "tags": [
+      "Mobile",
+      "Brand",
+      "Interaction"
+    ],
     "year": "2022",
     "heroImage": "/work/techfuz-hero.jpg",
     "thumbnail": "/work/techfuz-thumb.jpg",
     "overview": "Designed the official mobile companion app for RiseUp Summit — MENA's largest entrepreneurship and innovation event, bringing together 400+ speakers, 300+ startups, and 100+ investors in Cairo.",
     "process": "Mapped the attendee journey from pre-event discovery to real-time navigation on the day. Designed an interactive agenda browser, speaker profiles, startup directory, and smart networking features to help thousands of attendees get the most out of the summit.",
     "solution": "A vibrant, high-energy event app that served as the digital backbone of the summit. Attendees could browse sessions, connect with speakers and founders, and navigate the venue — all in one place.",
-    "outcomes": ["Thousands of active users during the event", "Full agenda browsing and networking features", "Zero downtime across multi-day event"]
+    "outcomes": [
+      "Thousands of active users during the event",
+      "Full agenda browsing and networking features",
+      "Zero downtime across multi-day event"
+    ]
   }
 ]
