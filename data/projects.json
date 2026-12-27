@@ -220,17 +220,19 @@
   {
     "id": "4",
     "slug": "grosy-app",
-    "title": "Grosy App",
-    "originalTitle": "Drops",
-    "type": "Mobile / E-commerce",
-    "tags": ["Mobile", "E-commerce", "UI/UX"],
-    "year": "2022",
-    "heroImage": "/work/grosy-hero.jpg",
-    "thumbnail": "/work/grosy-thumb.jpg",
-    "overview": "Designed the mobile shopping experience for a large-scale online hypermarket — 90,000+ products across 20+ categories, serving thousands of daily shoppers.",
-    "process": "Tackled the core challenge of making a massive product catalog feel simple and fast. Designed intuitive category navigation, a streamlined checkout flow, and bilingual UI (English and Arabic). Iterated extensively on the search and filtering experience.",
-    "solution": "A fast, visually clean grocery app with express delivery, multiple payment options (Apple Pay, cash, credit cards, digital wallet), and a personalized home feed. The app earned a 4.3 App Store rating with over 1,300 reviews.",
-    "outcomes": ["4.3 App Store rating with 1,300+ reviews", "Bilingual UI supporting English and Arabic", "90,000+ products across 20+ categories"]
+    "title": "Grosy",
+    "type": "Concept / Mobile / E-commerce",
+    "tags": ["Concept", "Arabic + English", "E-commerce"],
+    "year": "2026",
+    "heroImage": "/work/grosy/thumbnail.jpg",
+    "thumbnail": "/work/grosy/thumbnail.jpg",
+    "overview": "A concept grocery app for Kuwait in Arabic and English, honest about stock, fees and delivery time before you pay.",
+    "process": "An AI-assisted analysis of 251 public App Store reviews, combined with published grocery usability research and right-to-left guidelines.",
+    "solution": "A coded, bilingual prototype with guest checkout, a one-tap usual basket, one choice for out-of-stock items, and a small design system.",
+    "outcomes": [
+      "Working prototype in Arabic and English",
+      "9 taps for a new guest to order three items, 3 for a returning shopper, counted in the prototype"
+    ]
   },
   {
     "id": "5",

@@ -43,13 +43,13 @@ export function FloatingNav() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: -100, opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-full bg-bg-surface border border-border-hairline flex items-center space-x-6 text-sm font-medium font-mono text-fg-secondary"
+          className="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-5 md:px-6 py-1 rounded-full bg-bg-surface border border-border-hairline flex items-center gap-5 md:gap-6 text-sm whitespace-nowrap font-medium font-mono text-fg-secondary"
         >
           {isCaseStudy && (
             <>
               <Link
                 href="/#work"
-                className="flex items-center gap-2 hover:text-accent transition-colors"
+                className="flex items-center gap-2 min-h-11 hover:text-accent transition-colors"
               >
                 <ArrowLeft size={14} aria-hidden="true" />
                 <span>All work</span>
@@ -58,21 +58,21 @@ export function FloatingNav() {
             </>
           )}
 
-          <button onClick={() => goToSection("work")} className="hover:text-accent transition-colors">
+          <button onClick={() => goToSection("work")} className={isCaseStudy ? "hidden md:block min-h-11 hover:text-accent transition-colors" : "min-h-11 hover:text-accent transition-colors"}>
             Work
           </button>
-          <button onClick={() => goToSection("about")} className="hover:text-accent transition-colors">
+          <button onClick={() => goToSection("about")} className="min-h-11 hover:text-accent transition-colors">
             About
           </button>
-          <button onClick={() => goToSection("contact")} className="hover:text-accent transition-colors">
+          <button onClick={() => goToSection("contact")} className="min-h-11 hover:text-accent transition-colors">
             Contact
           </button>
 
-          <div className="w-px h-4 bg-border-hairline" />
+          <div className="hidden md:block w-px h-4 bg-border-hairline" />
 
           <button
             onClick={() => goToSection("contact")}
-            className="flex items-center space-x-2 px-3 py-1.5 rounded-full transition-colors border border-border-hairline hover:border-border-strong"
+            className="hidden md:flex items-center space-x-2 min-h-11 px-3 rounded-full transition-colors border border-border-hairline hover:border-border-strong"
           >
             <span className="w-2 h-2 rounded-full bg-status-success animate-pulse" aria-hidden="true" />
             <span>Available for work</span>

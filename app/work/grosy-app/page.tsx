@@ -1,0 +1,100 @@
+import type { Metadata } from "next";
+import { Alexandria } from "next/font/google";
+
+import { FloatingNav } from "@/components/ui/FloatingNav";
+import { AppIcon } from "@/components/grosy/AppIcon";
+import { ComplaintTable } from "@/components/grosy/case-study/ComplaintTable";
+import { REVIEW_TOTAL, SOURCES } from "@/components/grosy/case-study/content";
+import { DesignSystem } from "@/components/grosy/case-study/DesignSystem";
+import { OnboardingShowcase } from "@/components/grosy/case-study/OnboardingShowcase";
+import { PrototypeLab } from "@/components/grosy/case-study/PrototypeLab";
+import { ScreenGallery } from "@/components/grosy/case-study/ScreenGallery";
+import { Section } from "@/components/grosy/case-study/Section";
+import { GrosyPhone } from "@/components/grosy/GrosyPhone";
+import { grosyTheme } from "@/components/grosy/tokens";
+import "@/components/grosy/grosy.css";
+
+const alexandria = Alexandria({ subsets: ["arabic", "latin"], variable: "--font-grosy", display: "swap" });
+const ICON_SIZES = [96, 60, 40, 24];
+const FACTS = [
+  { term: "Project", detail: "Self-initiated concept, 2026" },
+  { term: "Work", detail: "Research, UX, UI, icon, motion, coded prototype" },
+  { term: "Market", detail: "Kuwait, in Arabic and English" },
+  { term: "Built with", detail: "React and Motion, with AI assistance" },
+];
+const NEXT_TESTS = [
+  "Watch five to eight shoppers in Kuwait place an order, half of them in Arabic.",
+  "Check whether “Closest match” is the right default when something runs out.",
+  "Measure repeat orders, orders with a missing item, and support contacts per 100 orders.",
+];
+
+export const metadata: Metadata = {
+  title: "Grosy, a bilingual grocery app concept — Ahmed Adly",
+  description: "A concept grocery app for Kuwait in Arabic and English, with honest stock, totals and delivery times. Includes a working prototype.",
+};
+
+export default function GrosyCaseStudyPage() {
+  return (
+    <main className={`${alexandria.variable} min-h-screen bg-bg-canvas`} style={grosyTheme}>
+      <FloatingNav />
+      <header className="mx-auto max-w-[1100px] px-6 pt-32">
+        <div className="flex items-center gap-5 mb-8">
+          <AppIcon size={72} />
+          <p className="text-fg-secondary text-[15px] leading-relaxed">Grosy<br />Concept project</p>
+        </div>
+        <h1 className="text-[clamp(2.5rem,7vw,5.25rem)] font-extrabold tracking-[-0.035em] leading-[1.02] text-fg-primary font-syne text-balance max-w-[15ch]">Groceries, without the guessing</h1>
+        <p className="mt-8 mb-14 text-fg-secondary text-lg md:text-xl leading-[1.6] max-w-[56ch] text-pretty">
+          A grocery app for Kuwait, designed in Arabic and English together. It is honest about stock, fees and delivery time before you pay.
+        </p>
+      </header>
+      <div className="grosy-hero-phones">
+        <GrosyPhone lang="en" shopper="member" screen="home" stillLabel="Grosy home screen in English" />
+        <GrosyPhone lang="ar" shopper="member" screen="home" stillLabel="Grosy home screen in Arabic" />
+      </div>
+      <div className="mx-auto max-w-[1100px] px-6 pt-16 pb-32 space-y-28 md:space-y-40">
+        <dl className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {FACTS.map(({ term, detail }) => (
+            <div key={term}><dt className="text-fg-secondary text-[13px]">{term}</dt><dd className="mt-2 text-fg-primary text-[15px] leading-relaxed">{detail}</dd></div>
+          ))}
+        </dl>
+        <Section number="01" label="Research" title="Shoppers forgive a lot, but not surprises" intro={`This project started with an AI-assisted analysis of ${REVIEW_TOTAL} public App Store reviews, in Arabic and English, from five grocery and delivery apps used in the region. The complaints were rarely about how an app looks. They were about finding out too late.`}>
+          <ComplaintTable />
+          <p className="mt-8 text-fg-secondary text-[13px] leading-[1.7] max-w-[68ch]">
+            Limits: reviewers are often the unhappiest customers, some reviews are about restaurant orders, and themes were tagged once, from the opening lines of each review. These are patterns, not market figures. No interviews or usability tests were done. Collected 27 December 2026 from the Kuwait, UAE and Egypt stores.
+          </p>
+          <p className="mt-4 text-[13px] text-fg-secondary flex flex-wrap gap-x-6 gap-y-2">
+            {SOURCES.map(({ label, href }) => <a key={href} href={href} className="underline underline-offset-4 hover:text-fg-primary" target="_blank" rel="noreferrer">{label}</a>)}
+          </p>
+        </Section>
+        <Section number="02" label="Speed" title="Count the taps yourself" intro="A guest can order without creating an account. A returning shopper starts from their usual basket. The phone below works, so try both.">
+          <PrototypeLab />
+        </Section>
+        <Section number="03" label="App icon" title="A G you could pick from a tree" intro="The letter is one round stroke with a leaf at its opening. It keeps its shape at 24 pixels, and it isn’t mirrored in the Arabic app.">
+          <div className="grid md:grid-cols-[300px_1fr] gap-12 items-end">
+            <AppIcon size={300} hasGuides />
+            <div className="space-y-10">
+              <div className="flex flex-wrap items-end gap-6">{ICON_SIZES.map((size) => <AppIcon key={size} size={size} />)}</div>
+              <div className="flex flex-wrap gap-6"><AppIcon size={96} theme="light" /><AppIcon size={96} theme="mono" /></div>
+            </div>
+          </div>
+        </Section>
+        <Section number="04" label="Onboarding" title="A short film you can ignore" intro="Four scenes explain the promise. The start button is there from the first frame, so nobody has to watch.">
+          <OnboardingShowcase />
+        </Section>
+        <Section number="05" label="Key screens" title="Six moments, two directions">
+          <ScreenGallery />
+        </Section>
+        <Section number="06" label="Design system" title="Small enough to remember" intro="Every value below is the one used in the prototype.">
+          <DesignSystem />
+        </Section>
+        <Section number="07" label="Next" title="What I would test before launch" intro="This is a concept, so it has no results to report. These are the first questions I would put to real shoppers.">
+          <ol className="border-t border-border-hairline">
+            {NEXT_TESTS.map((test, index) => (
+              <li key={test} className="flex gap-6 py-5 border-b border-border-hairline text-fg-primary text-[15px] leading-relaxed"><span className="text-fg-secondary tabular-nums">{index + 1}</span>{test}</li>
+            ))}
+          </ol>
+        </Section>
+      </div>
+    </main>
+  );
+}

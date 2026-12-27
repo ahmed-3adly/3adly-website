@@ -1,0 +1,39 @@
+import { type Basket } from "../catalog";
+import type { ScreenName } from "../useGrosy";
+
+export const REVIEW_TOTAL = 251;
+export const CRITICAL_TOTAL = 135;
+
+export const COMPLAINTS = [
+  { theme: "Support can’t be reached, or doesn’t solve it", count: 44, answer: "Report a missing item and pick a refund from the order screen, or ask for a person." },
+  { theme: "Late, or the promised time changes", count: 29, answer: "The delivery hour is visible on Home and chosen before payment." },
+  { theme: "High or unexpected fees", count: 19, answer: "Delivery is inside the total from the first item." },
+  { theme: "Missing, wrong or out-of-stock items", count: 16, answer: "Low stock is flagged early, and one choice covers the whole basket." },
+  { theme: "Refund or payment problems", count: 15, answer: "The shopper decides where the money goes." },
+  { theme: "Search or browsing fails", count: 9, answer: "Search accepts Arabic and English in either version of the app." },
+];
+
+export const SOURCES = [
+  { label: "Baymard: grocery substitutions", href: "https://baymard.com/blog/grocery-substitutions" },
+  { label: "Baymard: online grocery UX 2026", href: "https://baymard.com/blog/online-grocery-ecommerce-ux-2026" },
+  { label: "Apple: right-to-left guidelines", href: "https://developer.apple.com/design/human-interface-guidelines/right-to-left" },
+];
+
+const SAMPLE_BASKET: Basket = { tomato: 2, milk: 1, eggs: 1 };
+
+interface ScreenStory {
+  screen: ScreenName;
+  title: string;
+  body: string;
+  basket: Basket;
+  shopper: "guest" | "member";
+}
+
+export const SCREEN_STORIES: ScreenStory[] = [
+  { screen: "home", title: "Home opens on the answer", body: "A returning shopper usually wants last week’s basket. It sits at the top with its full price, so the order can start with one tap. Guests see popular items in the same place.", basket: {}, shopper: "member" },
+  { screen: "search", title: "Search that adds", body: "Quantity changes happen in the list, so nobody has to open a product page to buy milk. The basket bar keeps the total with delivery in view.", basket: SAMPLE_BASKET, shopper: "guest" },
+  { screen: "product", title: "Low stock, said early", body: "If an item is running low, the page says so and offers the closest match next to it. The surprise moves from the doorstep to the shelf.", basket: { eggs: 1 }, shopper: "guest" },
+  { screen: "cart", title: "One choice for the whole basket", body: "Baymard found that 76% of test users had some difficulty with substitutions, often because they had to choose item by item. Here it is a single decision.", basket: { milk: 1, eggs: 1 }, shopper: "guest" },
+  { screen: "checkout", title: "Checkout on one page", body: "Where, when and how to pay. A guest gives a location and a mobile number. There is no password, birthday or email.", basket: SAMPLE_BASKET, shopper: "guest" },
+  { screen: "tracking", title: "Help lives on the order", body: "Tracking and problem solving share a screen. A guest can also save their details here, after the order, when an account finally has a benefit.", basket: SAMPLE_BASKET, shopper: "guest" },
+];

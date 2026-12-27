@@ -6,9 +6,12 @@ import { CaseStudyLayout } from "@/components/work/CaseStudyLayout";
 import { FloatingNav } from "@/components/ui/FloatingNav";
 
 const projects = projectsData as Project[];
+const SLUGS_WITH_OWN_PAGE = ["grosy-app"];
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return projects
+    .filter((p) => !SLUGS_WITH_OWN_PAGE.includes(p.slug))
+    .map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
