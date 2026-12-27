@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { getProduct, type Lang } from "../catalog";
 import { ChoiceGroup } from "../ChoiceGroup";
+import { ProductCard } from "../ProductCard";
 import { ProductRow } from "../ProductRow";
 import { GROSY_COLORS } from "../tokens";
 import { type SwapChoice, useGrosy } from "../useGrosy";
@@ -14,7 +15,7 @@ const COLORS = [
   { name: "Aubergine", hex: GROSY_COLORS.aubergine, text: GROSY_COLORS["on-dark"], use: "Actions, headers", span: "md:col-span-3" },
   { name: "Lemon", hex: GROSY_COLORS.lemon, text: GROSY_COLORS.aubergine, use: "The one thing to notice", span: "md:col-span-3" },
   { name: "Leaf", hex: GROSY_COLORS.leaf, text: GROSY_COLORS["on-dark"], use: "Done, saved", span: "md:col-span-2" },
-  { name: "Tomato", hex: GROSY_COLORS.tomato, text: GROSY_COLORS["on-dark"], use: "Errors only", span: "md:col-span-2" },
+  { name: "Tomato", hex: GROSY_COLORS.tomato, text: GROSY_COLORS["on-dark"], use: "Offers and errors", span: "md:col-span-2" },
   { name: "Shelf", hex: GROSY_COLORS.shelf, text: GROSY_COLORS.ink, use: "Background", span: "col-span-2" },
 ];
 const TYPE = [
@@ -25,14 +26,14 @@ const TYPE = [
 ];
 const SPACES = [4, 8, 12, 16, 24];
 const RTL_RULES = [
-  { title: "Mirror", body: "Layout, back arrows, progress and the delivery route." },
+  { title: "Mirror", body: "Layout, the side menu, back arrows, tabs and progress." },
   { title: "Never mirror", body: "Digits, phone numbers, the logo and product pictures." },
   { title: "Prices", body: "Three decimals, always read left to right. KD sits before the number in English, د.ك after it in Arabic." },
   { title: "Type", body: "Arabic gets taller lines and no letter spacing." },
 ];
 
 function ComponentBench({ lang }: { lang: Lang }) {
-  const grosy = useGrosy({ lang, shopper: "guest", screen: "home", basket: { tomato: 2 } });
+  const grosy = useGrosy({ lang, shopper: "guest", screen: "home", basket: { "nescafe-classic": 2 } });
   const { copy, swapChoice, setSwapChoice } = grosy;
   return (
     <div className="grosy grosy-bench" lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
@@ -41,7 +42,8 @@ function ComponentBench({ lang }: { lang: Lang }) {
         <button type="button" className="g-button g-button-lemon">{copy.start}</button>
         <button type="button" className="g-button g-button-quiet">{copy.clearSearch}</button>
       </div>
-      <ul className="g-list">{["tomato", "eggs"].map((id) => <ProductRow key={id} product={getProduct(id)} grosy={grosy} />)}</ul>
+      <ul className="g-list">{["nescafe-classic", "banana"].map((id) => <ProductRow key={id} product={getProduct(id)} grosy={grosy} />)}</ul>
+      <ul className="g-grid g-bench-cards">{["nutella", "lurpak"].map((id) => <ProductCard key={id} product={getProduct(id)} grosy={grosy} />)}</ul>
       <ChoiceGroup<SwapChoice> label={copy.runsOut} options={copy.swapOptions} value={swapChoice} onChange={setSwapChoice} />
       <label className="g-field">
         <span>{copy.mobile}</span>

@@ -7,16 +7,16 @@ import { ProductRow } from "../ProductRow";
 import type { GrosyState } from "../useGrosy";
 
 export function SearchScreen({ grosy, initialQuery = "" }: { grosy: GrosyState; initialQuery?: string }) {
-  const { copy, goTo } = grosy;
+  const { copy, goBack } = grosy;
   const [query, setQuery] = useState(initialQuery);
   const results = searchProducts(query);
   return (
     <>
       <header className="g-header">
-        <button type="button" className="g-icon-button" onClick={() => goTo("home")} aria-label={copy.back}>
+        <button type="button" className="g-icon-button" onClick={goBack} aria-label={copy.back}>
           <ChevronLeft size={22} className="g-flip" aria-hidden="true" />
         </button>
-        <input className="g-input" type="text" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={copy.search} aria-label={copy.search} />
+        <input className="g-input" type="text" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={copy.searchHint} aria-label={copy.search} />
       </header>
       <div className="g-scroll">
         {results.length > 0 ? (

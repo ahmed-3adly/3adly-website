@@ -9,7 +9,7 @@ import type { Shopper } from "../useGrosy";
 import { SegmentedControl } from "./SegmentedControl";
 
 const PATHS: Record<Shopper, { taps: number; steps: string[] }> = {
-  guest: { taps: 9, steps: ["Start shopping", "Add three items", "View basket", "Checkout", "Use my location", "Tap the number field and type 8 digits", "Place order"] },
+  guest: { taps: 9, steps: ["Start shopping", "Use my location", "Pick three products", "See my basket", "Checkout", "Tap the number field and type 8 digits", "Place order"] },
   member: { taps: 3, steps: ["Order the usual", "Checkout", "Place order"] },
 };
 
@@ -53,7 +53,7 @@ export function PrototypeLab() {
           </button>
         </div>
         <p className="mt-6 text-fg-secondary text-[13px] leading-relaxed max-w-[56ch]">
-          Tap counts come from this prototype, not from a study with shoppers. Products, prices and addresses are sample data, and nothing you type leaves the page.
+          Tap counts come from this prototype, not from a study with shoppers. The products are real, but prices, stock and addresses are sample data, and nothing you type leaves the page.
         </p>
       </div>
       <div className="flex justify-center" data-testid="prototype">

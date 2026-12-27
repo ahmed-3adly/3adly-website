@@ -9,9 +9,8 @@ import type { GrosyState, PayChoice, Slot } from "../useGrosy";
 const KUWAIT_MOBILE = /^\d{8}$/;
 
 export function CheckoutScreen({ grosy }: { grosy: GrosyState }) {
-  const { copy, shopper, slot, setSlot, payChoice, setPayChoice, goTo } = grosy;
+  const { copy, shopper, slot, setSlot, payChoice, setPayChoice, isLocated, locate, goBack, goTo } = grosy;
   const isGuest = shopper === "guest";
-  const [isLocated, setIsLocated] = useState(false);
   const [mobile, setMobile] = useState("");
   const [hasTried, setHasTried] = useState(false);
   const isMobileValid = KUWAIT_MOBILE.test(mobile);
@@ -24,13 +23,13 @@ export function CheckoutScreen({ grosy }: { grosy: GrosyState }) {
 
   return (
     <>
-      <ScreenHeader title={copy.checkout} backLabel={copy.back} onBack={() => goTo("cart")} />
+      <ScreenHeader title={copy.checkout} backLabel={copy.back} onBack={goBack} />
       <div className="g-scroll">
         <section className="g-section">
           <h4>{copy.where}</h4>
           {isGuest ? (
             <>
-              <button type="button" className="g-choice g-choice-wide" aria-pressed={isLocated} onClick={() => setIsLocated(true)}>
+              <button type="button" className="g-choice g-choice-wide" aria-pressed={isLocated} onClick={locate}>
                 {isLocated ? <Check size={18} aria-hidden="true" /> : <LocateFixed size={18} aria-hidden="true" />}
                 {isLocated ? copy.located : copy.useLocation}
               </button>

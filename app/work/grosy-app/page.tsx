@@ -6,7 +6,9 @@ import { AppIcon } from "@/components/grosy/AppIcon";
 import { ComplaintTable } from "@/components/grosy/case-study/ComplaintTable";
 import { REVIEW_TOTAL, SOURCES } from "@/components/grosy/case-study/content";
 import { DesignSystem } from "@/components/grosy/case-study/DesignSystem";
+import { NavigationStudy } from "@/components/grosy/case-study/NavigationStudy";
 import { OnboardingShowcase } from "@/components/grosy/case-study/OnboardingShowcase";
+import { PhotoCredits } from "@/components/grosy/case-study/PhotoCredits";
 import { PrototypeLab } from "@/components/grosy/case-study/PrototypeLab";
 import { ScreenGallery } from "@/components/grosy/case-study/ScreenGallery";
 import { Section } from "@/components/grosy/case-study/Section";
@@ -69,7 +71,10 @@ export default function GrosyCaseStudyPage() {
         <Section number="02" label="Speed" title="Count the taps yourself" intro="A guest can order without creating an account. A returning shopper starts from their usual basket. The phone below works, so try both.">
           <PrototypeLab />
         </Section>
-        <Section number="03" label="App icon" title="A G you could pick from a tree" intro="The letter is one round stroke with a leaf at its opening. It keeps its shape at 24 pixels, and it isn’t mirrored in the Arabic app.">
+        <Section number="03" label="Navigation" title="One screen for the whole shop" intro="A supermarket has more shelves than a phone has room. This is the main design problem in the project: how to reach any product without getting lost in category pages.">
+          <NavigationStudy />
+        </Section>
+        <Section number="04" label="App icon" title="A G you could pick from a tree" intro="The letter is one round stroke with a leaf at its opening. It keeps its shape at 24 pixels, and it isn’t mirrored in the Arabic app.">
           <div className="grid md:grid-cols-[300px_1fr] gap-12 items-end">
             <AppIcon size={300} hasGuides />
             <div className="space-y-10">
@@ -78,22 +83,23 @@ export default function GrosyCaseStudyPage() {
             </div>
           </div>
         </Section>
-        <Section number="04" label="Onboarding" title="A short film you can ignore" intro="Four scenes explain the promise. The start button is there from the first frame, so nobody has to watch.">
+        <Section number="05" label="Onboarding" title="Onboarding that fills a basket" intro="Most shoppers come back every week and need almost no setup, so I compared eight common onboarding patterns against that. Two fit: a single welcome screen, and letting the products do the talking.">
           <OnboardingShowcase />
         </Section>
-        <Section number="05" label="Key screens" title="Six moments, two directions">
+        <Section number="06" label="Key screens" title="Six moments, two directions">
           <ScreenGallery />
         </Section>
-        <Section number="06" label="Design system" title="Small enough to remember" intro="Every value below is the one used in the prototype.">
+        <Section number="07" label="Design system" title="Small enough to remember" intro="Every value below is the one used in the prototype.">
           <DesignSystem />
         </Section>
-        <Section number="07" label="Next" title="What I would test before launch" intro="This is a concept, so it has no results to report. These are the first questions I would put to real shoppers.">
+        <Section number="08" label="Next" title="What I would test before launch" intro="This is a concept, so it has no results to report. These are the first questions I would put to real shoppers.">
           <ol className="border-t border-border-hairline">
             {NEXT_TESTS.map((test, index) => (
               <li key={test} className="flex gap-6 py-5 border-b border-border-hairline text-fg-primary text-[15px] leading-relaxed"><span className="text-fg-secondary tabular-nums">{index + 1}</span>{test}</li>
             ))}
           </ol>
         </Section>
+        <PhotoCredits />
       </div>
     </main>
   );

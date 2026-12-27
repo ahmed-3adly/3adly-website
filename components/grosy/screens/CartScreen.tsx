@@ -6,11 +6,11 @@ import { ScreenHeader } from "../ScreenHeader";
 import type { GrosyState, SwapChoice } from "../useGrosy";
 
 export function CartScreen({ grosy }: { grosy: GrosyState }) {
-  const { basket, copy, goTo, swapChoice, setSwapChoice } = grosy;
+  const { basket, copy, goBack, goTo, swapChoice, setSwapChoice } = grosy;
   const isEmpty = countItems(basket) === 0;
   return (
     <>
-      <ScreenHeader title={copy.basket} backLabel={copy.back} onBack={() => goTo("home")} />
+      <ScreenHeader title={copy.basket} backLabel={copy.back} onBack={goBack} />
       {isEmpty ? (
         <div className="g-empty">
           <strong>{copy.emptyBasket}</strong>
