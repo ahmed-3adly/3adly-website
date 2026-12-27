@@ -32,15 +32,15 @@ export type Basket = Record<string, number>;
 export const FILS_PER_DINAR = 1000;
 export const DELIVERY_FILS = 500;
 
-interface Department { id: DepartmentId; name: Bilingual; cover: string; shelves: { id: ShelfId; name: Bilingual }[] }
+interface Department { id: DepartmentId; name: Bilingual; shelves: { id: ShelfId; name: Bilingual }[] }
 
 export const DEPARTMENTS: Department[] = [
-  { id: "fresh", name: { en: "Fresh", ar: "الطازج" }, cover: "strawberry", shelves: [{ id: "fruit", name: { en: "Fruit", ar: "فواكه" } }, { id: "vegetables", name: { en: "Vegetables", ar: "خضار" } }, { id: "bread-eggs", name: { en: "Bread and eggs", ar: "خبز وبيض" } }] },
-  { id: "dairy", name: { en: "Dairy", ar: "الألبان" }, cover: "puck", shelves: [{ id: "milk", name: { en: "Milk and laban", ar: "حليب ولبن" } }, { id: "cheese", name: { en: "Cheese", ar: "أجبان" } }, { id: "butter", name: { en: "Butter", ar: "زبدة" } }] },
-  { id: "hot-drinks", name: { en: "Hot drinks", ar: "مشروبات ساخنة" }, cover: "nescafe-classic", shelves: [{ id: "coffee", name: { en: "Coffee", ar: "قهوة" } }, { id: "tea", name: { en: "Tea", ar: "شاي" } }] },
-  { id: "cold-drinks", name: { en: "Cold drinks", ar: "مشروبات باردة" }, cover: "pepsi", shelves: [{ id: "soft-drinks", name: { en: "Soft drinks", ar: "مشروبات غازية" } }, { id: "water", name: { en: "Water", ar: "مياه" } }] },
-  { id: "pantry", name: { en: "Pantry", ar: "المؤونة" }, cover: "kelloggs", shelves: [{ id: "breakfast", name: { en: "Breakfast", ar: "الفطور" } }, { id: "pasta-rice", name: { en: "Pasta and rice", ar: "معكرونة وأرز" } }, { id: "sauces", name: { en: "Sauces", ar: "صلصات" } }] },
-  { id: "snacks", name: { en: "Snacks", ar: "سناكات" }, cover: "kitkat", shelves: [{ id: "chips", name: { en: "Chips", ar: "شيبس" } }, { id: "chocolate", name: { en: "Chocolate and biscuits", ar: "شوكولاتة وبسكويت" } }] },
+  { id: "fresh", name: { en: "Fresh", ar: "الطازج" }, shelves: [{ id: "fruit", name: { en: "Fruit", ar: "فواكه" } }, { id: "vegetables", name: { en: "Vegetables", ar: "خضار" } }, { id: "bread-eggs", name: { en: "Bread and eggs", ar: "خبز وبيض" } }] },
+  { id: "dairy", name: { en: "Dairy", ar: "الألبان" }, shelves: [{ id: "milk", name: { en: "Milk and laban", ar: "حليب ولبن" } }, { id: "cheese", name: { en: "Cheese", ar: "أجبان" } }, { id: "butter", name: { en: "Butter", ar: "زبدة" } }] },
+  { id: "hot-drinks", name: { en: "Hot drinks", ar: "مشروبات ساخنة" }, shelves: [{ id: "coffee", name: { en: "Coffee", ar: "قهوة" } }, { id: "tea", name: { en: "Tea", ar: "شاي" } }] },
+  { id: "cold-drinks", name: { en: "Cold drinks", ar: "مشروبات باردة" }, shelves: [{ id: "soft-drinks", name: { en: "Soft drinks", ar: "مشروبات غازية" } }, { id: "water", name: { en: "Water", ar: "مياه" } }] },
+  { id: "pantry", name: { en: "Pantry", ar: "المؤونة" }, shelves: [{ id: "breakfast", name: { en: "Breakfast", ar: "الفطور" } }, { id: "pasta-rice", name: { en: "Pasta and rice", ar: "معكرونة وأرز" } }, { id: "sauces", name: { en: "Sauces", ar: "صلصات" } }] },
+  { id: "snacks", name: { en: "Snacks", ar: "سناكات" }, shelves: [{ id: "chips", name: { en: "Chips", ar: "شيبس" } }, { id: "chocolate", name: { en: "Chocolate and biscuits", ar: "شوكولاتة وبسكويت" } }] },
 ];
 
 const KG = { en: "1 kg", ar: "1 كغ" };
@@ -114,8 +114,27 @@ export const BRANDS = [...new Set(PRODUCTS.flatMap(({ brand }) => brand ?? []))]
   .sort((a, b) => a.localeCompare(b, "en"))
   .map((name) => {
     const products = PRODUCTS.filter(({ brand }) => brand === name);
-    return { name, letter: /^[A-Z]/.test(name) ? name[0] : "#", product: products[0], count: products.length };
+    return { name, letter: /^[A-Z]/.test(name) ? name[0] : "#", count: products.length };
   });
+
+const RELATED_COUNT = 6;
+
+/** Same shelf first, then the rest of the department. */
+export function getRelated(product: Product): Product[] {
+  const others = PRODUCTS.filter(({ id, department }) => department === product.department && id !== product.id && id !== product.swapId);
+  const isSameShelf = ({ shelf }: Product) => shelf === product.shelf;
+  return [...others.filter(isSameShelf), ...others.filter((item) => !isSameShelf(item))].slice(0, RELATED_COUNT);
+}
+
+const UNITS = { g: { unit: "kg", perUnit: 1000 }, kg: { unit: "kg", perUnit: 1 }, ml: { unit: "litre", perUnit: 1000 }, L: { unit: "litre", perUnit: 1 } } as const;
+
+/** Null when the size is a count (6 pcs, 10 bags) or the product is already sold as one whole unit. */
+export function getUnitPrice({ size, fils }: Product) {
+  const [amount, measure] = size.en.split(" ");
+  const match = UNITS[measure as keyof typeof UNITS];
+  if (!match || Number(amount) === match.perUnit) return null;
+  return { unit: match.unit, fils: Math.round((fils / Number(amount)) * match.perUnit) };
+}
 
 export function getLines(basket: Basket) {
   return PRODUCTS.filter((product) => basket[product.id] > 0).map((product) => ({

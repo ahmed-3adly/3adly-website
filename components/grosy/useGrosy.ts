@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import { type Basket, type DepartmentId, type Lang, type ShelfId, USUAL_BASKET } from "./catalog";
 import { COPY, type GrosyCopy } from "./copy";
+import type { CouponCode } from "./coupons";
 import { type Filters, NO_FILTERS, type Scope, type SortKey } from "./listing";
 
 export type ScreenName = "onboarding" | "home" | "listing" | "brands" | "search" | "product" | "cart" | "checkout" | "tracking";
@@ -19,6 +20,9 @@ export interface Listing {
   sort: SortKey;
 }
 
+/** Each step keeps its own product and filters, so Back returns to exactly what was there. */
+interface Step { screen: ScreenName; productId: string; listing: Listing }
+
 const DEFAULT_LISTING: Listing = { scope: "all", department: "all", shelf: "all", filters: NO_FILTERS, sort: "popular" };
 
 export interface GrosyStart {
@@ -30,26 +34,32 @@ export interface GrosyStart {
   listing?: Partial<Listing>;
   isMenuOpen?: boolean;
   sheet?: Sheet;
+  coupon?: CouponCode;
 }
 
 export function useGrosy(start: GrosyStart) {
   const [lang, setLang] = useState<Lang>(start.lang);
-  const [trail, setTrail] = useState<ScreenName[]>([start.screen]);
+  const [trail, setTrail] = useState<Step[]>([{
+    screen: start.screen,
+    productId: start.productId ?? "nescafe-classic",
+    listing: { ...DEFAULT_LISTING, ...start.listing },
+  }]);
   const [shopper, setShopper] = useState<Shopper>(start.shopper);
   const [basket, setBasket] = useState<Basket>(start.basket ?? {});
-  const [productId, setProductId] = useState(start.productId ?? "nescafe-classic");
   const [swapChoice, setSwapChoice] = useState<SwapChoice>("swap");
   const [payChoice, setPayChoice] = useState<PayChoice>("knet");
   const [slot, setSlot] = useState<Slot>("slotToday");
-  const [listing, setListing] = useState<Listing>({ ...DEFAULT_LISTING, ...start.listing });
   const [isMenuOpen, setIsMenuOpen] = useState(start.isMenuOpen ?? false);
   const [sheet, setSheet] = useState<Sheet>(start.sheet ?? null);
   const [favourites, setFavourites] = useState<string[]>([]);
   const [alerts, setAlerts] = useState<string[]>([]);
+  const [coupon, setCoupon] = useState<CouponCode | null>(start.coupon ?? null);
   const [isLocated, setIsLocated] = useState(false);
 
-  function goTo(next: ScreenName) {
-    setTrail((current) => [...current, next]);
+  const step = trail[trail.length - 1];
+
+  function goTo(screen: ScreenName, change: Partial<Step> = {}) {
+    setTrail((current) => [...current, { ...current[current.length - 1], ...change, screen }]);
     setIsMenuOpen(false);
     setSheet(null);
   }
@@ -57,21 +67,25 @@ export function useGrosy(start: GrosyStart) {
   return {
     lang,
     copy: COPY[lang],
-    screen: trail[trail.length - 1],
+    screen: step.screen,
     shopper,
     basket,
-    productId,
+    productId: step.productId,
     swapChoice,
     payChoice,
     slot,
-    listing,
+    listing: step.listing,
     isMenuOpen,
     sheet,
     favourites,
     alerts,
     isLocated,
-    goTo,
-    goBack: () => setTrail((current) => (current.length > 1 ? current.slice(0, -1) : ["home"])),
+    coupon,
+    setCoupon,
+    /** Lists opened from a product or a brand lead back there. Lists opened from the menu do not. */
+    hasWayBack: ["product", "brands"].includes(trail[trail.length - 2]?.screen),
+    goTo: (screen: ScreenName) => goTo(screen),
+    goBack: () => setTrail((current) => (current.length > 1 ? current.slice(0, -1) : [{ ...current[0], screen: "home" }])),
     setLang,
     setSwapChoice,
     setPayChoice,
@@ -82,15 +96,10 @@ export function useGrosy(start: GrosyStart) {
     signIn: () => setShopper("member"),
     toggleFavourite: (id: string) => setFavourites((current) => toggleItem(current, id)),
     toggleAlert: (id: string) => setAlerts((current) => toggleItem(current, id)),
-    changeListing: (change: Partial<Listing>) => setListing((current) => ({ ...current, ...change })),
-    openListing: (change: Partial<Listing>) => {
-      setListing({ ...DEFAULT_LISTING, ...change });
-      goTo("listing");
-    },
-    openProduct: (id: string) => {
-      setProductId(id);
-      goTo("product");
-    },
+    changeListing: (change: Partial<Listing>) => 
+      setTrail((current) => [...current.slice(0, -1), { ...current[current.length - 1], listing: { ...current[current.length - 1].listing, ...change } }]),
+    openListing: (change: Partial<Listing>) => goTo("listing", { listing: { ...DEFAULT_LISTING, ...change } }),
+    openProduct: (id: string) => goTo("product", { productId: id }),
     changeQuantity: (id: string, delta: number) =>
       setBasket((current) => ({ ...current, [id]: Math.max(0, (current[id] ?? 0) + delta) })),
     fillBasket: (ids: string[]) => {

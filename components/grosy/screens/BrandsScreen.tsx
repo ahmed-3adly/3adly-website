@@ -1,9 +1,9 @@
 import { useRef } from "react";
 
 import { BRANDS } from "../catalog";
+import { BrandLogo } from "../BrandLogo";
 import { BasketBar } from "../BasketBar";
 import { NO_FILTERS } from "../listing";
-import { ProductPhoto } from "../ProductPhoto";
 import { TopBar } from "../TopBar";
 import type { GrosyState } from "../useGrosy";
 
@@ -24,10 +24,10 @@ export function BrandsScreen({ grosy }: { grosy: GrosyState }) {
       <div className="g-brands">
         <div className="g-scroll" ref={list}>
           <ul>
-            {BRANDS.map(({ name, letter, product, count }) => (
+            {BRANDS.map(({ name, letter, count }) => (
               <li key={name} data-letter={letter}>
                 <button type="button" onClick={() => openListing({ filters: { ...NO_FILTERS, brands: [name] } })}>
-                  <span className="g-disc"><ProductPhoto product={product} size={62} /></span>
+                  <BrandLogo brand={name} />
                   <bdi dir="ltr">{name}</bdi><span className="g-muted">{copy.countItems(count)}</span>
                 </button>
               </li>

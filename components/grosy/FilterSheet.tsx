@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
-import { X } from "lucide-react";
+import { Check, X } from "lucide-react";
 
-import { getProduct, PRODUCTS, toDinar } from "./catalog";
+import { BrandLogo } from "./BrandLogo";
+import { toDinar } from "./catalog";
 import { applyFilters, getScoped, NO_FILTERS, PRICE_CAPS, type SortKey } from "./listing";
-import { ProductPhoto } from "./ProductPhoto";
 import { type GrosyState, toggleItem } from "./useGrosy";
 
 function BottomSheet({ title, grosy, children }: { title: string; grosy: GrosyState; children: ReactNode }) {
@@ -34,9 +34,9 @@ export function FilterSheet({ grosy }: { grosy: GrosyState }) {
             <h5>{copy.brands}</h5>
             <div className="g-brand-picks">
               {brands.map((brand) => (
-                <button key={brand} type="button" aria-pressed={filters.brands.includes(brand)} onClick={() => setFilters({ brands: toggleItem(filters.brands, brand) })}>
-                  <span><ProductPhoto product={getBrandProduct(brand)} size={44} /></span>
-                  <bdi dir="ltr">{brand}</bdi>
+                <button key={brand} type="button" aria-label={brand} aria-pressed={filters.brands.includes(brand)} onClick={() => setFilters({ brands: toggleItem(filters.brands, brand) })}>
+                  <BrandLogo brand={brand} />
+                  {filters.brands.includes(brand) && <i><Check size={12} strokeWidth={3.5} aria-hidden="true" /></i>}
                 </button>
               ))}
             </div>
@@ -73,8 +73,4 @@ export function SortSheet({ grosy }: { grosy: GrosyState }) {
       </div>
     </BottomSheet>
   );
-}
-
-function getBrandProduct(brand: string) {
-  return getProduct(PRODUCTS.find((product) => product.brand === brand)?.id ?? "");
 }

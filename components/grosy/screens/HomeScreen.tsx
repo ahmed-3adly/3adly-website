@@ -1,6 +1,8 @@
+import Image from "next/image";
 import { ChevronRight, MapPin, Search } from "lucide-react";
 
 import { BasketBar } from "../BasketBar";
+import { BrandLogo } from "../BrandLogo";
 import { BRANDS, DELIVERY_FILS, DEPARTMENTS, getDiscount, getLines, getProduct, getSubtotal, MAX_DISCOUNT, PRODUCTS, USUAL_BASKET } from "../catalog";
 import { GrosyMark } from "../GrosyMark";
 import { NO_FILTERS, sortProducts } from "../listing";
@@ -20,9 +22,9 @@ export function HomeScreen({ grosy }: { grosy: GrosyState }) {
   const { copy, lang, shopper, slot, goTo, openListing, orderUsual, signIn } = grosy;
   const isMember = shopper === "member";
   const banners = [
-    { title: copy.bannerOffers, value: `${MAX_DISCOUNT}%`, art: ["coke", "nutella", "kelloggs"], tone: "aubergine", onClick: () => openListing({ scope: "offers" }) },
-    { title: copy.bannerCoffee, art: ["nescafe-gold", "nescafe-classic", "lipton"], tone: "lilac", onClick: () => openListing({ department: "hot-drinks" }) },
-    { title: copy.bannerFresh, art: ["orange", "strawberry", "banana"], tone: "lemon", onClick: () => openListing({ department: "fresh" }) },
+    { title: copy.bannerOffers, value: `${MAX_DISCOUNT}%`, art: "offers", tone: "aubergine", onClick: () => openListing({ scope: "offers" }) },
+    { title: copy.bannerCoffee, art: "coffee", tone: "lilac", onClick: () => openListing({ department: "hot-drinks" }) },
+    { title: copy.bannerFresh, art: "fresh", tone: "lemon", onClick: () => openListing({ department: "fresh" }) },
   ];
   return (
     <>
@@ -48,22 +50,22 @@ export function HomeScreen({ grosy }: { grosy: GrosyState }) {
           {banners.map(({ title, value, art, tone, onClick }) => (
             <button key={title} type="button" data-tone={tone} onClick={onClick}>
               <span><strong>{title}</strong>{value && <b><bdi dir="ltr">{value}</bdi></b>}<small>{copy.shopNow}<ChevronRight size={14} className="g-flip" aria-hidden="true" /></small></span>
-              <span className="g-banner-art">{art.map((id) => <ProductPhoto key={id} product={getProduct(id)} size={82} />)}</span>
+              <Image src={`/work/grosy/banners/${art}.webp`} alt="" width={858} height={450} unoptimized className="g-banner-art" />
             </button>
           ))}
         </div>
         <SectionTitle title={copy.departments} action={copy.viewAll} onClick={() => openListing({})} />
         <ul className="g-departments">
-          {DEPARTMENTS.map(({ id, name, cover }) => (
-            <li key={id}><button type="button" onClick={() => openListing({ department: id })}><span className="g-disc"><ProductPhoto product={getProduct(cover)} size={58} /></span>{name[lang]}</button></li>
+          {DEPARTMENTS.map(({ id, name }) => (
+            <li key={id}><button type="button" onClick={() => openListing({ department: id })}><span>{name[lang]}</span><Image src={`/work/grosy/departments/${id}.webp`} alt="" width={240} height={240} unoptimized /></button></li>
           ))}
         </ul>
         <SectionTitle title={copy.offers} action={copy.viewAll} onClick={() => openListing({ scope: "offers" })} />
         <ul className="g-rail">{offers.map((product) => <ProductCard key={product.id} product={product} grosy={grosy} />)}</ul>
         <SectionTitle title={copy.brands} action={copy.viewAll} onClick={() => goTo("brands")} />
-        <ul className="g-departments g-home-brands">
-          {BRANDS.filter(({ name }) => HOME_BRANDS.includes(name)).map(({ name, product }) => (
-            <li key={name}><button type="button" onClick={() => openListing({ filters: { ...NO_FILTERS, brands: [name] } })}><span className="g-disc"><ProductPhoto product={product} size={58} /></span><bdi dir="ltr">{name}</bdi></button></li>
+        <ul className="g-home-brands">
+          {BRANDS.filter(({ name }) => HOME_BRANDS.includes(name)).map(({ name }) => (
+            <li key={name}><button type="button" aria-label={name} onClick={() => openListing({ filters: { ...NO_FILTERS, brands: [name] } })}><BrandLogo brand={name} /></button></li>
           ))}
         </ul>
         <SectionTitle title={isMember ? copy.buyAgain : copy.popular} />
