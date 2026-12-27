@@ -10,6 +10,7 @@ import { FILM_END } from "../screens/OnboardingScreen";
 
 const LANGS: { value: Lang; name: string }[] = [{ value: "en", name: "English" }, { value: "ar", name: "Arabic" }];
 const STEPS = [
+  { title: "Open with the logo", body: "The G draws itself, the leaf opens and the name appears. Under two seconds, once, then it gets out of the way." },
   { title: "Show the shop", body: "Groceries burst out of a Grosy bag and familiar brands slide past, above one sentence and two buttons. Shoppers who already have an account leave from here." },
   { title: "Ask where", body: "Stock and delivery times depend on the area, so this is the only question. The answer is reused at checkout." },
   { title: "Pick what you buy", body: "Shoppers tap the things they buy most weeks. The price with delivery builds underneath, and the first basket is ready." },

@@ -227,8 +227,8 @@
     "heroImage": "/work/grosy/thumbnail.jpg",
     "thumbnail": "/work/grosy/thumbnail.jpg",
     "overview": "A concept grocery app for Kuwait in Arabic and English, honest about stock, fees and delivery time before you pay.",
-    "process": "An AI-assisted analysis of 251 public App Store reviews, combined with published grocery usability research and right-to-left guidelines.",
-    "solution": "A coded, bilingual prototype with guest checkout, a one-tap usual basket, one choice for out-of-stock items, and a small design system.",
+    "process": "An analysis of 251 public App Store reviews, combined with published grocery usability research and right-to-left guidelines.",
+    "solution": "A coded, bilingual prototype with guest checkout, an editable usual basket, product pages with nutrition, ingredients and allergens, home and lock screen widgets, and a small design system.",
     "outcomes": [
       "Working prototype in Arabic and English",
       "9 taps for a new guest to order three items, 3 for a returning shopper, counted in the prototype"

@@ -7,9 +7,9 @@ import { getLevel, LEVELLED_NUTRIENTS, type Nutrition, PRODUCT_DETAILS } from ".
 
 const NUTRIENT_ROWS: (keyof Nutrition)[] = ["kcal", "fat", "saturates", "carbs", "sugars", "protein", "salt"];
 
-interface ProductDetailsProps { product: Product; copy: GrosyCopy; lang: Lang }
+interface ProductDetailsProps { product: Product; copy: GrosyCopy; lang: Lang; /** Starts with nutrition and ingredients unfolded. */ isOpen?: boolean }
 
-export function ProductDetails({ product, copy, lang }: ProductDetailsProps) {
+export function ProductDetails({ product, copy, lang, isOpen }: ProductDetailsProps) {
   const { about, storage, nutrition, isDrink, ingredients, allergens, origin, source } = PRODUCT_DETAILS[product.id];
   const basis = isDrink ? copy.per100ml : copy.per100g;
   const packRows = [
@@ -37,7 +37,7 @@ export function ProductDetails({ product, copy, lang }: ProductDetailsProps) {
       )}
       <div className="g-folds">
         {nutrition && (
-          <Fold title={copy.nutritionTable}>
+          <Fold title={copy.nutritionTable} isOpen={isOpen}>
             <dl className="g-table">
               {NUTRIENT_ROWS.map((nutrient) => {
                 const amount = nutrition[nutrient];
@@ -48,7 +48,7 @@ export function ProductDetails({ product, copy, lang }: ProductDetailsProps) {
           </Fold>
         )}
         {(ingredients || allergens) && (
-          <Fold title={ingredients ? copy.ingredients : copy.allergens}>
+          <Fold title={ingredients ? copy.ingredients : copy.allergens} isOpen={isOpen}>
             {ingredients && <p>{ingredients[lang]}</p>}
             {allergens && <p><strong>{copy.contains}</strong> {allergens.map((allergen) => copy.allergenNames[allergen]).join(copy.listComma)}</p>}
             <p className="g-muted">{copy.checkPack}</p>
@@ -67,6 +67,6 @@ function Grams({ value, copy }: { value: number; copy: GrosyCopy }) {
   return <><bdi dir="ltr">{value}</bdi> {copy.gram}</>;
 }
 
-function Fold({ title, children }: { title: string; children: ReactNode }) {
-  return <details><summary>{title}<ChevronDown size={18} aria-hidden="true" /></summary><div>{children}</div></details>;
+function Fold({ title, isOpen, children }: { title: string; isOpen?: boolean; children: ReactNode }) {
+  return <details open={isOpen}><summary>{title}<ChevronDown size={18} aria-hidden="true" /></summary><div>{children}</div></details>;
 }

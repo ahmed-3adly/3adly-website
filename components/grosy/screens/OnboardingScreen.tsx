@@ -2,6 +2,7 @@ import { type CSSProperties, useEffect, useState } from "react";
 import { Check, ChevronLeft, LocateFixed, Plus } from "lucide-react";
 
 import { type Basket, DELIVERY_FILS, getProduct, getSubtotal } from "../catalog";
+import { LogoIntro } from "../LogoIntro";
 import { Price } from "../Price";
 import { ProductPhoto } from "../ProductPhoto";
 import { type GrosyState, toggleItem } from "../useGrosy";
@@ -14,14 +15,14 @@ interface Beat { at: number; step: Step; focus?: string; picks: string[] }
 /** The film plays the real screens: each beat is a state the shopper could reach by tapping. */
 const FILM: Beat[] = [
   { at: 0, step: "welcome", picks: [] },
-  { at: 3000, step: "welcome", focus: "start", picks: [] },
-  { at: 3500, step: "area", picks: [] },
-  { at: 5000, step: "area", focus: "locate", picks: [] },
-  { at: 5500, step: "pick", picks: [] },
-  { at: 6700, step: "pick", focus: "banana", picks: ["banana"] },
-  { at: 7400, step: "pick", focus: "nescafe-classic", picks: ["banana", "nescafe-classic"] },
-  { at: 8100, step: "pick", focus: "nutella", picks: ["banana", "nescafe-classic", "nutella"] },
-  { at: 9200, step: "pick", focus: "done", picks: ["banana", "nescafe-classic", "nutella"] },
+  { at: 5000, step: "welcome", focus: "start", picks: [] },
+  { at: 5500, step: "area", picks: [] },
+  { at: 7000, step: "area", focus: "locate", picks: [] },
+  { at: 7500, step: "pick", picks: [] },
+  { at: 8700, step: "pick", focus: "banana", picks: ["banana"] },
+  { at: 9400, step: "pick", focus: "nescafe-classic", picks: ["banana", "nescafe-classic"] },
+  { at: 10100, step: "pick", focus: "nutella", picks: ["banana", "nescafe-classic", "nutella"] },
+  { at: 11200, step: "pick", focus: "done", picks: ["banana", "nescafe-classic", "nutella"] },
 ];
 export const FILM_END = FILM.length - 1;
 
@@ -39,6 +40,7 @@ export function OnboardingScreen({ grosy, isFilm = false, holdBeat }: Onboarding
   const [step, setStep] = useState<Step>(first.step);
   const [picks, setPicks] = useState<string[]>(first.picks);
   const [focus, setFocus] = useState<string | undefined>();
+  const [hasIntro, setHasIntro] = useState(true);
 
   useEffect(() => {
     if (!isFilm || holdBeat !== undefined) return;
@@ -54,12 +56,13 @@ export function OnboardingScreen({ grosy, isFilm = false, holdBeat }: Onboarding
 
   if (step === "welcome") {
     return (
-      <div className="g-welcome">
+      <div className="g-welcome" data-intro={hasIntro}>
+        {hasIntro && <div className="g-splash"><LogoIntro name={copy.brand} /></div>}
         <WelcomeScene />
         <div className="g-welcome-panel">
           <h4>{copy.welcomeTitle}</h4>
           <p>{copy.welcomeBody}</p>
-          <button type="button" className="g-button g-button-lemon" data-focus={focus === "start"} onClick={() => setStep("area")}>{copy.start}</button>
+          <button type="button" className="g-button g-button-lemon" data-focus={focus === "start"} onClick={() => { setHasIntro(false); setStep("area"); }}>{copy.start}</button>
           <button type="button" className="g-text-button" onClick={() => { signIn(); goTo("home"); }}>{copy.haveAccount}</button>
         </div>
       </div>

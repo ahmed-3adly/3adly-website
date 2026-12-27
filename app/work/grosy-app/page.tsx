@@ -3,15 +3,18 @@ import { Alexandria } from "next/font/google";
 
 import { FloatingNav } from "@/components/ui/FloatingNav";
 import { AppIcon } from "@/components/grosy/AppIcon";
-import { ComplaintTable } from "@/components/grosy/case-study/ComplaintTable";
-import { REVIEW_TOTAL, SOURCES } from "@/components/grosy/case-study/content";
+import { REVIEW_TOTAL, SOURCES, WIDGET_SOURCES } from "@/components/grosy/case-study/content";
 import { DesignSystem } from "@/components/grosy/case-study/DesignSystem";
+import { IntroStage } from "@/components/grosy/case-study/IntroStage";
 import { NavigationStudy } from "@/components/grosy/case-study/NavigationStudy";
 import { OnboardingShowcase } from "@/components/grosy/case-study/OnboardingShowcase";
+import { PainPoints } from "@/components/grosy/case-study/PainPoints";
 import { PhotoCredits } from "@/components/grosy/case-study/PhotoCredits";
+import { ProductFacts } from "@/components/grosy/case-study/ProductFacts";
 import { PrototypeLab } from "@/components/grosy/case-study/PrototypeLab";
 import { ScreenGallery } from "@/components/grosy/case-study/ScreenGallery";
 import { Section } from "@/components/grosy/case-study/Section";
+import { WidgetShowcase } from "@/components/grosy/case-study/WidgetShowcase";
 import { GrosyPhone } from "@/components/grosy/GrosyPhone";
 import { grosyTheme } from "@/components/grosy/tokens";
 import "@/components/grosy/grosy.css";
@@ -20,9 +23,9 @@ const alexandria = Alexandria({ subsets: ["arabic", "latin"], variable: "--font-
 const ICON_SIZES = [96, 60, 40, 24];
 const FACTS = [
   { term: "Project", detail: "Self-initiated concept, 2026" },
-  { term: "Work", detail: "Research, UX, UI, icon, motion, coded prototype" },
+  { term: "Work", detail: "Research, UX, UI, icon, motion, prototype" },
   { term: "Market", detail: "Kuwait, in Arabic and English" },
-  { term: "Built with", detail: "React and Motion, with AI assistance" },
+  { term: "Built with", detail: "React and Motion" },
 ];
 const NEXT_TESTS = [
   "Watch five to eight shoppers in Kuwait place an order, half of them in Arabic.",
@@ -59,8 +62,8 @@ export default function GrosyCaseStudyPage() {
             <div key={term}><dt className="text-fg-secondary text-[13px]">{term}</dt><dd className="mt-2 text-fg-primary text-[15px] leading-relaxed">{detail}</dd></div>
           ))}
         </dl>
-        <Section number="01" label="Research" title="Shoppers forgive a lot, but not surprises" intro={`This project started with an AI-assisted analysis of ${REVIEW_TOTAL} public App Store reviews, in Arabic and English, from five grocery and delivery apps used in the region. The complaints were rarely about how an app looks. They were about finding out too late.`}>
-          <ComplaintTable />
+        <Section number="01" label="Research" title="Shoppers forgive a lot, but not surprises" intro={`This project started with an analysis of ${REVIEW_TOTAL} public App Store reviews, in Arabic and English, from five grocery and delivery apps used in the region. The complaints were rarely about how an app looks. They were about finding out too late.`}>
+          <PainPoints />
           <p className="mt-8 text-fg-secondary text-[13px] leading-[1.7] max-w-[68ch]">
             Limits: reviewers are often the unhappiest customers, some reviews are about restaurant orders, and themes were tagged once, from the opening lines of each review. These are patterns, not market figures. No interviews or usability tests were done. Collected 27 December 2026 from the Kuwait, UAE and Egypt stores.
           </p>
@@ -74,7 +77,16 @@ export default function GrosyCaseStudyPage() {
         <Section number="03" label="Navigation" title="One screen for the whole shop" intro="A supermarket has more shelves than a phone has room. This is the main design problem in the project: how to reach any product without getting lost in category pages.">
           <NavigationStudy />
         </Section>
-        <Section number="04" label="App icon" title="A G you could pick from a tree" intro="The letter is one round stroke with a leaf at its opening. It keeps its shape at 24 pixels, and it isn’t mirrored in the Arabic app.">
+        <Section number="04" label="Product facts" title="Turn the pack over" intro="In a shop, people pick a product up and read the back. Online, a photo and a price leave them guessing. The product page answers the same questions the pack does.">
+          <ProductFacts />
+        </Section>
+        <Section number="05" label="Widgets" title="Useful before the app opens" intro="Apple suggests starting live tracking as soon as a delivery order is placed, and Instacart already lets shoppers choose replacements from it. Grosy uses that idea for its two most common moments. Both widgets below respond to taps.">
+          <WidgetShowcase />
+          <p className="mt-10 text-[13px] text-fg-secondary flex flex-wrap gap-x-6 gap-y-2">
+            {WIDGET_SOURCES.map(({ label, href }) => <a key={href} href={href} className="underline underline-offset-4 hover:text-fg-primary" target="_blank" rel="noreferrer">{label}</a>)}
+          </p>
+        </Section>
+        <Section number="06" label="Logo and intro" title="A G you could pick from a tree" intro="The letter is one round stroke with a leaf at its opening. It keeps its shape at 24 pixels, and it isn’t mirrored in the Arabic app.">
           <div className="grid md:grid-cols-[300px_1fr] gap-12 items-end">
             <AppIcon size={300} hasGuides />
             <div className="space-y-10">
@@ -82,17 +94,18 @@ export default function GrosyCaseStudyPage() {
               <div className="flex flex-wrap gap-6"><AppIcon size={96} theme="light" /><AppIcon size={96} theme="mono" /></div>
             </div>
           </div>
+          <IntroStage />
         </Section>
-        <Section number="05" label="Onboarding" title="Onboarding that fills a basket" intro="Most shoppers come back every week and need almost no setup, so I compared eight common onboarding patterns against that. Two fit: a single welcome screen, and letting the products do the talking.">
+        <Section number="07" label="Onboarding" title="Onboarding that fills a basket" intro="Most shoppers come back every week and need almost no setup, so I compared eight common onboarding patterns against that. Two fit: a single welcome screen, and letting the products do the talking.">
           <OnboardingShowcase />
         </Section>
-        <Section number="06" label="Key screens" title="Six moments, two directions">
+        <Section number="08" label="Key screens" title="Six moments, two directions">
           <ScreenGallery />
         </Section>
-        <Section number="07" label="Design system" title="Small enough to remember" intro="Every value below is the one used in the prototype.">
+        <Section number="09" label="Design system" title="Small enough to remember" intro="Every value below is the one used in the prototype.">
           <DesignSystem />
         </Section>
-        <Section number="08" label="Next" title="What I would test before launch" intro="This is a concept, so it has no results to report. These are the first questions I would put to real shoppers.">
+        <Section number="10" label="Next" title="What I would test before launch" intro="This is a concept, so it has no results to report. These are the first questions I would put to real shoppers.">
           <ol className="border-t border-border-hairline">
             {NEXT_TESTS.map((test, index) => (
               <li key={test} className="flex gap-6 py-5 border-b border-border-hairline text-fg-primary text-[15px] leading-relaxed"><span className="text-fg-secondary tabular-nums">{index + 1}</span>{test}</li>

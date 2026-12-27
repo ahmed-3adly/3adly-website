@@ -65,7 +65,7 @@ export const PRODUCTS: Product[] = [
   { id: "kelloggs", brand: "Kellogg's", name: { en: "Kellogg's Special K Chocolatey Delight", ar: "سبيشال كي بالشوكولاتة من كيلوقز" }, short: { en: "Special K", ar: "سبيشال كي" }, size: { en: "524 g", ar: "524 غ" }, department: "pantry", shelf: "breakfast", fils: 1990, wasFils: 2490 },
   { id: "indomie", brand: "Indomie", name: { en: "Indomie Mi Goreng", ar: "إندومي مي جورينج" }, short: { en: "Indomie", ar: "إندومي" }, size: { en: "85 g", ar: "85 غ" }, department: "pantry", shelf: "pasta-rice", fils: 120 },
   { id: "doritos-nacho", brand: "Doritos", name: { en: "Doritos Nacho Cheese", ar: "دوريتوس ناتشو" }, size: { en: "28 g", ar: "28 غ" }, department: "snacks", shelf: "chips", fils: 150, wasFils: 190 },
-  { id: "nescafe-gold", brand: "Nescafé", name: { en: "Nescafé Gold", ar: "نسكافيه جولد" }, size: { en: "200 g", ar: "200 غ" }, department: "hot-drinks", shelf: "coffee", fils: 3950 },
+  { id: "nescafe-gold", brand: "Nescafé", name: { en: "Nescafé Gold", ar: "نسكافيه جولد" }, size: { en: "200 g", ar: "200 غ" }, department: "hot-drinks", shelf: "coffee", fils: 2650 },
   { id: "kitkat", brand: "KitKat", name: { en: "KitKat", ar: "كيت كات" }, size: { en: "55 g", ar: "55 غ" }, department: "snacks", shelf: "chocolate", fils: 200 },
   { id: "orange", name: { en: "Oranges", ar: "برتقال" }, size: KG, department: "fresh", shelf: "fruit", fils: 590, wasFils: 690 },
   { id: "kdd-milk", brand: "KDD", name: { en: "KDD lactose free milk", ar: "حليب كي دي دي خالي اللاكتوز" }, size: { en: "250 ml", ar: "250 مل" }, department: "dairy", shelf: "milk", fils: 190 },
