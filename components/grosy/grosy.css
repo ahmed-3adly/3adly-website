@@ -49,14 +49,16 @@
 .g-menu b { margin-inline-start: auto; min-width: 24px; padding-inline: 6px; border-radius: 12px; background: var(--g-paper); color: var(--g-aubergine); text-align: center; font-size: 12px; line-height: 24px; }
 
 .g-topbar { display: flex; align-items: center; padding: 26px var(--g-1) var(--g-1); background: var(--g-paper); }
-.g-topbar-title { flex: 1; font-size: 17px; padding-inline-start: var(--g-1); }
+/* The title and the address below it start on the same line, 48px from the edge. */
+.g-topbar-title { flex: 1; font-size: 17px; }
 /* The G is centred on the letters: on the capital in English, on the whole word in Arabic, which hangs below its line. */
 .g-brand { display: flex; align-items: baseline; gap: 6px; font-size: 22px; line-height: 1.6; }
 .g-brand svg { position: relative; top: 3px; flex-shrink: 0; height: 26px; width: auto; }
+.g-brand:lang(ar) { translate: 0 -6px; }
 .g-brand:lang(ar) svg { top: 9px; }
 .g-topbar-basket { position: relative; }
 .g-topbar-basket > span { position: absolute; top: 3px; inset-inline-end: 1px; min-width: 19px; height: 19px; padding-inline: 4px; border-radius: 10px; background: var(--g-lemon); font-size: 11px; font-weight: 700; line-height: 19px; text-align: center; }
-.g-address { display: flex; align-items: center; gap: var(--g-2); min-height: 48px; padding-inline: var(--g-4); background: var(--g-paper); }
+.g-address { display: flex; align-items: center; gap: 14px; min-height: 48px; padding-inline: var(--g-4); background: var(--g-paper); }
 .g-address > svg { flex-shrink: 0; }
 .g-address > span { display: grid; flex: 1; line-height: 1.5; }
 .g-address > span > span { font-size: 12px; color: var(--g-muted); }
