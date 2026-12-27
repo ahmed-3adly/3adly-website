@@ -57,11 +57,11 @@ export function Contact() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          href="mailto:hello@ahmedadly.com"
+          href="mailto:info@3adly.com"
           className="inline-flex items-center gap-3 px-8 py-4 rounded-full font-semibold text-fg-primary text-base bg-accent hover:bg-accent-strong transition-colors duration-200 mb-12 font-syne"
         >
           <Mail size={18} aria-hidden="true" />
-          hello@ahmedadly.com
+          info@3adly.com
         </motion.a>
 
         <motion.div
