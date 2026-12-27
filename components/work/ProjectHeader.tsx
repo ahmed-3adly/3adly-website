@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
 import { Project } from "@/types";
 
 interface ProjectHeaderProps {
@@ -19,7 +18,7 @@ const FADE_UP = {
 };
 
 export function ProjectHeader({ project }: ProjectHeaderProps) {
-  const showHeroImage = !!project.heroImage;
+  const showHeroImage = !project.caseStudy && !!project.heroImage;
 
   return (
     <div className="relative pt-32 pb-16 px-6 overflow-hidden">
@@ -80,23 +79,7 @@ export function ProjectHeader({ project }: ProjectHeaderProps) {
           </motion.p>
         )}
 
-        {project.liveUrl && (
-          <motion.a
-            custom={0.3}
-            variants={FADE_UP}
-            initial="hidden"
-            animate="visible"
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 min-h-11 px-5 mb-12 rounded-full border border-border-strong text-fg-primary font-medium hover:border-accent hover:text-accent transition-colors duration-200"
-          >
-            Visit the live site
-            <ArrowUpRight size={18} aria-hidden="true" />
-          </motion.a>
-        )}
-
-        {/* Hero image */}
+        {/* Hero image — simple layout only */}
         {showHeroImage && (
           <motion.div
             custom={0.3}

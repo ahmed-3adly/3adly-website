@@ -13,7 +13,6 @@ export interface Project {
   solution: string;
   outcomes: string[];
   lede?: string;
-  liveUrl?: string;
   caseStudy?: CaseStudyContent;
 }
 
