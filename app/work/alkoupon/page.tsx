@@ -120,7 +120,7 @@ export default function AlkouponCaseStudyPage() {
           <p className="mt-4 text-sm text-fg-secondary">Early concepts, with sample numbers.</p>
         </Section>
 
-        <Section number="09" label="Design system" title="One set of parts for every page" intro="Colours, type and components are decided once and used everywhere. New pages come together faster, and Arabic and English always match.">
+        <Section id="design-system" number="09" label="Design system" title="One set of parts for every page" intro="Colours, type and components are decided once and used everywhere. New pages come together faster, and Arabic and English always match.">
           <DesignSystem />
         </Section>
 

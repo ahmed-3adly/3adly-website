@@ -3,6 +3,10 @@
 import { motion } from "framer-motion";
 import { Mail, ExternalLink } from "lucide-react";
 
+import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
+
+const EMAIL = "info@3adly.com";
+
 const FADE_UP = {
   hidden: { opacity: 0, y: 30 },
   visible: (delay: number) => ({
@@ -24,7 +28,7 @@ export function Contact() {
           viewport={{ once: true, margin: "-100px" }}
           className="text-[11px] font-semibold tracking-[0.2em] uppercase text-accent mb-4 font-mono"
         >
-          06 — Contact
+          07 — Contact
         </motion.p>
 
         <motion.h2
@@ -33,11 +37,9 @@ export function Contact() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="text-[clamp(2.5rem,7vw,6rem)] font-black tracking-tighter leading-none text-fg-primary mb-4 font-syne"
+          className="text-[clamp(2.25rem,6vw,4.5rem)] font-bold tracking-[-0.03em] leading-[1.05] text-balance text-fg-primary mb-6 font-syne"
         >
-          Available
-          <br />
-          <span className="text-accent">for work</span>
+          Tell me what you need
         </motion.h2>
 
         <motion.p
@@ -48,21 +50,23 @@ export function Contact() {
           viewport={{ once: true, margin: "-100px" }}
           className="text-fg-secondary text-[1.0625rem] max-w-xl mx-auto mb-12 leading-relaxed"
         >
-          Open to full-time roles and freelance projects. Let&apos;s build something great together.
+          Send a link to your website or app, or a few lines about your idea. Write in Arabic or English. I take freelance projects and I am open to full-time roles.
         </motion.p>
 
-        <motion.a
+        <motion.div
           custom={0.35}
           variants={FADE_UP}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          href="mailto:info@3adly.com"
-          className="inline-flex items-center gap-3 px-8 py-4 rounded-full font-semibold text-fg-primary text-base bg-accent hover:bg-accent-strong transition-colors duration-200 mb-12 font-syne"
+          className="flex flex-wrap items-center justify-center gap-3 mb-12"
         >
-          <Mail size={18} aria-hidden="true" />
-          info@3adly.com
-        </motion.a>
+          <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("New project")}`} className="inline-flex items-center gap-3 min-h-12 px-6 rounded-full font-semibold text-fg-primary bg-accent-strong hover:brightness-110 transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+            <Mail size={18} aria-hidden="true" />
+            {EMAIL}
+          </a>
+          <CopyEmailButton email={EMAIL} />
+        </motion.div>
 
         <motion.div
           custom={0.45}

@@ -7,7 +7,7 @@ const STATS = [
   { value: "19+", label: "Years of experience" },
   { value: "50+", label: "Products shipped" },
   { value: "10+", label: "Design systems built" },
-  { value: "∞", label: "Problems solved" },
+  { value: "2", label: "Languages, Arabic and English" },
 ];
 
 const FADE_UP = {
@@ -35,7 +35,7 @@ function StatCard({ value, label, index }: { value: string; label: string; index
       <span className="text-5xl font-black tracking-tight text-fg-primary tabular-nums font-syne">
         {value}
       </span>
-      <span className="text-[11px] text-fg-muted uppercase tracking-[0.18em] font-mono">
+      <span className="text-[11px] text-center md:text-left text-fg-muted uppercase tracking-[0.18em] font-mono">
         {label}
       </span>
     </motion.div>
@@ -47,7 +47,7 @@ export function About() {
   const inView = useInView(sectionRef, { once: true, margin: "-80px" });
 
   return (
-    <section id="about" ref={sectionRef} className="relative py-32 px-6">
+    <section id="about" ref={sectionRef} className="relative py-32 px-6 md:px-10">
       <div className="relative z-10 max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
         {/* Left — avatar + stats */}
         <div className="flex flex-col items-center md:items-start gap-12">
@@ -78,7 +78,7 @@ export function About() {
             animate={inView ? "visible" : "hidden"}
             className="text-[11px] text-accent uppercase tracking-[0.2em] font-semibold font-mono"
           >
-            03 — About me
+            04 — About me
           </motion.p>
 
           <motion.h2

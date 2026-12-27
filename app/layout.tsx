@@ -10,9 +10,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ahmed Adly | Product Designer & AI Builder",
+  title: "Ahmed Adly | App, website and online store design in Arabic and English",
   description:
-    "Product Designer who builds with AI. Turning complex ideas into shipped products.",
+    "I design apps, websites and online stores in Arabic and English. 19+ years of experience and 50+ products shipped.",
 };
 
 export default function RootLayout({

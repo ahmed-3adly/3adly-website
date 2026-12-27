@@ -36,8 +36,8 @@ const FADE_UP = {
 
 export function Skills() {
   return (
-    <section id="skills" className="relative py-32 px-6">
-      <div className="max-w-5xl mx-auto">
+    <section id="skills" className="relative py-32 px-6 md:px-10">
+      <div className="max-w-6xl mx-auto">
         <motion.p
           custom={0}
           variants={FADE_UP}
@@ -46,7 +46,7 @@ export function Skills() {
           viewport={{ once: true, margin: "-100px" }}
           className="text-[11px] font-semibold tracking-[0.2em] uppercase text-accent mb-4 font-mono"
         >
-          04 — Skills & Tools
+          05 — Skills & Tools
         </motion.p>
 
         <motion.h2

@@ -10,22 +10,18 @@ export function FloatingNav() {
   const pathname = usePathname();
   const router = useRouter();
   const isCaseStudy = pathname?.startsWith("/work/") ?? false;
-  const [isVisible, setIsVisible] = useState(false);
+  const [hasScrolled, setHasScrolled] = useState(false);
+  // Case study pages have no first screen to scroll past.
+  const isVisible = isCaseStudy || hasScrolled;
 
   useEffect(() => {
-    // On case study pages, show immediately (no hero to scroll past).
-    if (isCaseStudy) {
-      setIsVisible(true);
-      return;
-    }
-
     const handleScroll = () => {
-      setIsVisible(window.scrollY > 200);
+      setHasScrolled(window.scrollY > 200);
     };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [isCaseStudy]);
+  }, []);
 
   const goToSection = (id: string) => {
     if (pathname === "/") {
@@ -58,6 +54,9 @@ export function FloatingNav() {
             </>
           )}
 
+          <button onClick={() => goToSection("services")} className={isCaseStudy ? "hidden md:block min-h-11 hover:text-accent transition-colors" : "min-h-11 hover:text-accent transition-colors"}>
+            Services
+          </button>
           <button onClick={() => goToSection("work")} className={isCaseStudy ? "hidden md:block min-h-11 hover:text-accent transition-colors" : "min-h-11 hover:text-accent transition-colors"}>
             Work
           </button>

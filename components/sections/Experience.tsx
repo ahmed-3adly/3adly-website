@@ -17,8 +17,8 @@ const FADE_UP = {
 
 export function Experience() {
   return (
-    <section id="experience" className="relative py-32 px-6">
-      <div className="max-w-5xl mx-auto">
+    <section id="experience" className="relative py-32 px-6 md:px-10">
+      <div className="max-w-6xl mx-auto">
         <motion.p
           custom={0}
           variants={FADE_UP}
@@ -27,7 +27,7 @@ export function Experience() {
           viewport={{ once: true, margin: "-100px" }}
           className="text-[11px] font-semibold tracking-[0.2em] uppercase text-accent mb-4 font-mono"
         >
-          05 — Experience
+          06 — Experience
         </motion.p>
 
         <motion.h2

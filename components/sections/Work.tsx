@@ -5,7 +5,8 @@ import { ProjectCard } from "@/components/ui/ProjectCard";
 import projectsData from "@/data/projects.json";
 import { Project } from "@/types";
 
-const projects = projectsData as Project[];
+// Projects without a picture yet go last.
+const projects = (projectsData as Project[]).toSorted((a, b) => Number(!a.thumbnail) - Number(!b.thumbnail));
 
 const FADE_UP = {
   hidden: { opacity: 0, y: 30 },
@@ -18,8 +19,8 @@ const FADE_UP = {
 
 export function Work() {
   return (
-    <section id="work" className="relative py-32 px-6">
-      <div className="max-w-5xl mx-auto">
+    <section id="work" className="relative py-32 px-6 md:px-10">
+      <div className="max-w-6xl mx-auto">
         <motion.p
           custom={0}
           variants={FADE_UP}
@@ -28,7 +29,7 @@ export function Work() {
           viewport={{ once: true, margin: "-100px" }}
           className="text-[11px] font-semibold tracking-[0.2em] uppercase text-accent mb-4 font-mono"
         >
-          02 — Selected Work
+          03 — Work
         </motion.p>
 
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-16">
@@ -40,9 +41,7 @@ export function Work() {
             viewport={{ once: true, margin: "-100px" }}
             className="text-[clamp(2rem,5vw,3.5rem)] font-black tracking-tight text-fg-primary leading-none font-syne"
           >
-            Things I&apos;ve
-            <br />
-            shipped
+            Selected projects
           </motion.h2>
 
           <motion.p
@@ -53,7 +52,7 @@ export function Work() {
             viewport={{ once: true, margin: "-100px" }}
             className="text-fg-secondary max-w-xs text-sm leading-relaxed"
           >
-            A selection of product design and AI-powered work from the last few years.
+            Apps, websites and platforms, in Arabic and English.
           </motion.p>
         </div>
 
