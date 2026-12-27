@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Baloo_Bhaijaan_2, Lalezar } from "next/font/google";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -136,19 +135,19 @@ export default function AlkouponCaseStudyPage() {
           </ul>
         </Section>
 
-        <div className="grid lg:grid-cols-[1.5fr_1fr] gap-4">
+        <div className="space-y-4">
           <section className="bg-(--ak-sun) text-(--ak-ink) rounded-2xl p-8 md:p-14">
             <h2 className="font-syne font-bold text-[clamp(2rem,4.5vw,3rem)] leading-[1.08] tracking-[-0.02em] text-balance max-w-[16ch]">Want this for your online store?</h2>
-            <p className="mt-5 text-copy leading-[1.6] max-w-[44ch] text-pretty">Send me a link to your store. I will tell you the first three things I would improve, in Arabic and in English.</p>
-            <Link href="/#contact" className={`${BUTTON} mt-8 bg-(--ak-ink) text-(--ak-on-ink) focus-visible:outline-(--ak-ink)`}>Send your link<ArrowRight size={18} aria-hidden="true" /></Link>
+            <p className="mt-5 text-copy font-medium leading-[1.6] max-w-[44ch] text-pretty">Send me a link to your store. I will tell you the first three things I would improve, in Arabic and in English.</p>
+            <Link href="/#contact" className={`${BUTTON} mt-8 bg-(--ak-ink) text-(--ak-white) focus-visible:outline-(--ak-ink)`}>Send your link<ArrowRight size={18} aria-hidden="true" /></Link>
           </section>
-          <Link href={`/work/${NEXT_PROJECT.slug}`} className="group flex flex-col justify-end gap-6 p-8 rounded-2xl bg-bg-surface text-fg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
-            {NEXT_PROJECT.thumbnail && <Image src={NEXT_PROJECT.thumbnail} alt="" width={800} height={600} className="w-full aspect-[4/3] object-cover rounded-xl" />}
+          <Link href={`/work/${NEXT_PROJECT.slug}`} className="group flex items-center justify-between gap-6 px-8 py-7 md:px-14 rounded-2xl bg-bg-surface text-fg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
             <span>
               <span className="block text-sm text-fg-secondary">Next project</span>
-              <span className="mt-1 flex items-center justify-between gap-4 font-syne font-bold text-2xl group-hover:underline underline-offset-4">{NEXT_PROJECT.title}<ArrowRight size={20} aria-hidden="true" /></span>
+              <span className="mt-1 block font-syne font-bold text-2xl group-hover:underline underline-offset-4">{NEXT_PROJECT.title}</span>
               <span className="block mt-1 text-sm text-fg-secondary">{NEXT_PROJECT.type}</span>
             </span>
+            <ArrowRight size={24} aria-hidden="true" className="shrink-0" />
           </Link>
         </div>
       </div>

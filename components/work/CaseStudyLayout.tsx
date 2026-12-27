@@ -30,7 +30,7 @@ function BackLink() {
     <motion.div custom={0} variants={FADE_UP} initial="hidden" animate="visible">
       <Link
         href="/#work"
-        className="inline-flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-fg-muted hover:text-fg-primary transition-colors duration-200 mb-12 font-mono"
+        className="inline-flex items-center gap-2 min-h-11 text-[11px] tracking-[0.2em] uppercase text-fg-muted hover:text-fg-primary transition-colors duration-200 mb-12 font-mono"
       >
         <ArrowLeft size={14} aria-hidden="true" />
         All work

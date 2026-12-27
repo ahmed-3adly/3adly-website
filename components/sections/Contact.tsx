@@ -76,7 +76,7 @@ export function Contact() {
             href="https://www.linkedin.com/in/3adly/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-fg-secondary hover:text-fg-primary transition-colors duration-200 text-sm font-medium group"
+            className="flex items-center gap-2 min-h-11 text-fg-secondary hover:text-fg-primary transition-colors duration-200 text-sm font-medium group"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
@@ -91,7 +91,7 @@ export function Contact() {
             href="https://www.behance.net/3adly"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-fg-secondary hover:text-fg-primary transition-colors duration-200 text-sm font-medium group"
+            className="flex items-center gap-2 min-h-11 text-fg-secondary hover:text-fg-primary transition-colors duration-200 text-sm font-medium group"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 1.2.836 1.9 2.189 1.9.823 0 1.45-.42 1.592-1.04l3.975.1zM15.998 13h4.462c-.075-1.4-.857-2.1-2.17-2.1-1.35 0-2.098.7-2.292 2.1zM4.512 8.771H1.5v2.084H4.5c1.196 0 1.714-.569 1.714-1.041 0-.502-.519-1.043-1.702-1.043zm-3.012 4.85h1.5c1.25 0 2.044.6 2.044 1.6 0 1-.798 1.6-2.044 1.6H1.5v-3.2zM7.5 7h-7v10h7c3.5 0 4.5-1.6 4.5-3 0-1.4-.8-2.4-2-2.8.9-.4 1.5-1.2 1.5-2.2 0-1.8-1.5-2-4-2z" />
@@ -107,7 +107,7 @@ export function Contact() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="mt-20 text-fg-disabled text-xs tracking-wider font-mono"
+          className="mt-20 text-fg-muted text-xs tracking-wider font-mono"
         >
           © {new Date().getFullYear()} Ahmed Adly. Designed & built with AI.
         </motion.p>

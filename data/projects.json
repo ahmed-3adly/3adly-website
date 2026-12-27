@@ -222,8 +222,8 @@
       "Education"
     ],
     "year": "2022",
-    "heroImage": "/work/auc-hero.jpg",
-    "thumbnail": "/work/auc-thumb.jpg",
+    "heroImage": "",
+    "thumbnail": "",
     "overview": "Designed the official mobile app for The American University in Cairo — a unified platform serving students, faculty, staff, and alumni with daily campus services and communication tools.",
     "process": "Mapped the full stakeholder journey across four distinct user groups. Conducted interviews to uncover friction in accessing academic and campus services. Focused on creating a single intuitive entry point to replace fragmented portals and manual processes.",
     "solution": "A clean, personalized mobile experience available on iOS and Android. Core features include academic grades, library services, bus tickets, a to-do module, and calendar integration — all designed to keep users closer to campus life every day.",
