@@ -2,17 +2,21 @@
   {
     "id": "1",
     "slug": "alkoupon",
-    "title": "Alkoupon",
-    "originalTitle": "Alkoupon",
-    "type": "Web / AI",
-    "tags": ["Design", "AI", "Web"],
-    "year": "2025",
-    "heroImage": "/work/alkoupon-hero.jpg",
-    "thumbnail": "/work/alkoupon-thumb.jpg",
-    "overview": "Redesigned the core e-commerce coupon aggregation platform to simplify the user journey and integrate AI-driven personalized recommendations.",
-    "process": "Conducted extensive user research to identify friction points in the checkout process. Iterated through rapid wireframing and prototyping, testing with real users. Leveraged AI to build a dynamic recommendation engine.",
-    "solution": "A streamlined, modern web experience that intuitively guides users to the best deals. The AI integration increased user engagement and conversion rates significantly.",
-    "outcomes": ["Increased conversion rate by 25%", "Reduced bounce rate", "Successfully integrated AI recommendation engine"]
+    "title": "AlKoupon",
+    "originalTitle": "AlKoupon",
+    "type": "Shopping website, Arabic and English",
+    "tags": [
+      "UX/UI",
+      "Arabic + English",
+      "Web"
+    ],
+    "year": "2026",
+    "heroImage": "/work/alkoupon/hero.webp",
+    "thumbnail": "/work/alkoupon/thumbnail.webp",
+    "overview": "A shopping website for six Gulf countries, in Arabic and English. Built to help people find an offer, trust it and use it.",
+    "process": "",
+    "solution": "",
+    "outcomes": []
   },
   {
     "id": "2",
@@ -20,7 +24,11 @@
     "title": "Fintech Platform",
     "originalTitle": "NDA — financial operations infrastructure platform",
     "type": "Web / Fintech / Design System",
-    "tags": ["Web", "Fintech", "Design System"],
+    "tags": [
+      "Web",
+      "Fintech",
+      "Design System"
+    ],
     "year": "2024",
     "heroImage": "",
     "thumbnail": "",
@@ -208,21 +216,33 @@
     "title": "AUC Student App",
     "originalTitle": "My AUC",
     "type": "Mobile / Education",
-    "tags": ["Mobile", "UX Design", "Education"],
+    "tags": [
+      "Mobile",
+      "UX Design",
+      "Education"
+    ],
     "year": "2022",
-    "heroImage": "/work/auc-hero.jpg",
-    "thumbnail": "/work/auc-thumb.jpg",
+    "heroImage": "",
+    "thumbnail": "",
     "overview": "Designed the official mobile app for The American University in Cairo — a unified platform serving students, faculty, staff, and alumni with daily campus services and communication tools.",
     "process": "Mapped the full stakeholder journey across four distinct user groups. Conducted interviews to uncover friction in accessing academic and campus services. Focused on creating a single intuitive entry point to replace fragmented portals and manual processes.",
     "solution": "A clean, personalized mobile experience available on iOS and Android. Core features include academic grades, library services, bus tickets, a to-do module, and calendar integration — all designed to keep users closer to campus life every day.",
-    "outcomes": ["10K+ downloads on Google Play", "Serving students, faculty, staff, and alumni", "Reduced dependency on fragmented web portals"]
+    "outcomes": [
+      "10K+ downloads on Google Play",
+      "Serving students, faculty, staff, and alumni",
+      "Reduced dependency on fragmented web portals"
+    ]
   },
   {
     "id": "4",
     "slug": "grosy-app",
     "title": "Grosy",
     "type": "Concept / Mobile / E-commerce",
-    "tags": ["Concept", "Arabic + English", "E-commerce"],
+    "tags": [
+      "Concept",
+      "Arabic + English",
+      "E-commerce"
+    ],
     "year": "2026",
     "heroImage": "/work/grosy/thumbnail.jpg",
     "thumbnail": "/work/grosy/thumbnail.jpg",
@@ -240,13 +260,21 @@
     "title": "Techfuz",
     "originalTitle": "RiseUp Summit",
     "type": "Mobile / Event",
-    "tags": ["Mobile", "Brand", "Interaction"],
+    "tags": [
+      "Mobile",
+      "Brand",
+      "Interaction"
+    ],
     "year": "2022",
     "heroImage": "/work/techfuz-hero.jpg",
     "thumbnail": "/work/techfuz-thumb.jpg",
     "overview": "Designed the official mobile companion app for RiseUp Summit — MENA's largest entrepreneurship and innovation event, bringing together 400+ speakers, 300+ startups, and 100+ investors in Cairo.",
     "process": "Mapped the attendee journey from pre-event discovery to real-time navigation on the day. Designed an interactive agenda browser, speaker profiles, startup directory, and smart networking features to help thousands of attendees get the most out of the summit.",
     "solution": "A vibrant, high-energy event app that served as the digital backbone of the summit. Attendees could browse sessions, connect with speakers and founders, and navigate the venue — all in one place.",
-    "outcomes": ["Thousands of active users during the event", "Full agenda browsing and networking features", "Zero downtime across multi-day event"]
+    "outcomes": [
+      "Thousands of active users during the event",
+      "Full agenda browsing and networking features",
+      "Zero downtime across multi-day event"
+    ]
   }
 ]

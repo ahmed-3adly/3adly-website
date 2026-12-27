@@ -181,7 +181,7 @@ export function Hero() {
           >
             <button
               onClick={scrollToWork}
-              className="px-6 py-2.5 text-[0.82rem] font-semibold text-fg-primary rounded-full bg-accent hover:bg-accent-strong transition-colors duration-200 font-syne"
+              className="px-6 py-2.5 text-[0.82rem] font-semibold text-fg-primary rounded-full bg-accent-strong hover:bg-accent transition-colors duration-200 font-syne"
               style={{ letterSpacing: "0.02em" }}
             >
               View Work

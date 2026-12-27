@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 
 const STATS = [
-  { value: "15+", label: "Years of experience" },
+  { value: "19+", label: "Years of experience" },
   { value: "50+", label: "Products shipped" },
   { value: "10+", label: "Design systems built" },
   { value: "∞", label: "Problems solved" },
@@ -98,7 +98,7 @@ export function About() {
             animate={inView ? "visible" : "hidden"}
             className="text-fg-secondary leading-relaxed text-[1.0625rem]"
           >
-            I&apos;m a Product Designer with 15+ years of experience turning complex
+            I&apos;m a Product Designer with 19+ years of experience turning complex
             problems into clean, intuitive digital experiences. My work lives at
             the intersection of design thinking and modern technology — especially AI.
           </motion.p>
