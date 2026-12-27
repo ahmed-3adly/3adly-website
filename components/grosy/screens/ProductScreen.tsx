@@ -6,6 +6,7 @@ import { BRANDS, DELIVERY_FILS, getDiscount, getProduct, getRelated, getUnitPric
 import { NO_FILTERS } from "../listing";
 import { Price } from "../Price";
 import { ProductCard } from "../ProductCard";
+import { ProductDetails } from "../ProductDetails";
 import { ProductPhoto } from "../ProductPhoto";
 import { ProductRow } from "../ProductRow";
 import { QuantityStepper } from "../QuantityStepper";
@@ -39,6 +40,7 @@ export function ProductScreen({ grosy }: { grosy: GrosyState }) {
           <Price fils={product.fils} wasFils={product.wasFils} lang={lang} />
           <QuantityStepper product={product} grosy={grosy} />
         </div>
+        <ProductDetails product={product} copy={copy} lang={lang} />
         {brand && (
           <button type="button" className="g-brand-link" onClick={() => openListing({ filters: { ...NO_FILTERS, brands: [brand.name] } })}>
             <BrandLogo brand={brand.name} />

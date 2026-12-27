@@ -106,8 +106,8 @@ export function useGrosy(start: GrosyStart) {
       setBasket(Object.fromEntries(ids.map((id) => [id, 1])));
       goTo("cart");
     },
-    orderUsual: () => {
-      setBasket(USUAL_BASKET);
+    orderUsual: (usual: Basket = USUAL_BASKET) => {
+      setBasket(usual);
       goTo("cart");
     },
   };

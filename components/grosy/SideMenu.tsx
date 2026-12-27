@@ -27,7 +27,7 @@ export function SideMenu({ grosy }: { grosy: GrosyState }) {
       label: copy.you,
       items: [
         shopper === "member"
-          ? { label: copy.usualTitle, Icon: RotateCcw, onClick: orderUsual }
+          ? { label: copy.usualTitle, Icon: RotateCcw, onClick: () => orderUsual() }
           : { label: copy.signIn, Icon: UserRound, onClick: () => { signIn(); goTo("home"); } },
         { label: copy.otherLanguage, Icon: Languages, onClick: () => { setLang(lang === "en" ? "ar" : "en"); setIsMenuOpen(false); } },
         { label: isChatOpen ? copy.talkDone : copy.talk, Icon: MessageCircle, onClick: () => setIsChatOpen(true) },

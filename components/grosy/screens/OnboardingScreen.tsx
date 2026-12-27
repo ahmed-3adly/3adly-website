@@ -2,17 +2,12 @@ import { type CSSProperties, useEffect, useState } from "react";
 import { Check, ChevronLeft, LocateFixed, Plus } from "lucide-react";
 
 import { type Basket, DELIVERY_FILS, getProduct, getSubtotal } from "../catalog";
-import { GrosyMark } from "../GrosyMark";
 import { Price } from "../Price";
 import { ProductPhoto } from "../ProductPhoto";
 import { type GrosyState, toggleItem } from "../useGrosy";
+import { WelcomeScene } from "../WelcomeScene";
 
 type Step = "welcome" | "area" | "pick";
-const WALL = [
-  ["nescafe-classic", "strawberry", "kiri-jar", "pepsi"],
-  ["banana", "nutella", "coke", "tomato"],
-  ["lipton", "orange", "almarai-laban", "kelloggs"],
-];
 const PICKS = ["banana", "almarai-laban", "nescafe-classic", "tomato", "nutella", "lipton", "puck", "bread", "coke", "kelloggs", "strawberry", "indomie"];
 
 interface Beat { at: number; step: Step; focus?: string; picks: string[] }
@@ -60,15 +55,8 @@ export function OnboardingScreen({ grosy, isFilm = false, holdBeat }: Onboarding
   if (step === "welcome") {
     return (
       <div className="g-welcome">
-        <div className="g-wall" aria-hidden="true">
-          {WALL.map((column, index) => (
-            <div key={column[0]} style={{ "--g-column": index } as CSSProperties}>
-              {[...column, ...column].map((id, position) => <span key={`${id}-${position}`}><ProductPhoto product={getProduct(id)} size="fill" /></span>)}
-            </div>
-          ))}
-        </div>
+        <WelcomeScene />
         <div className="g-welcome-panel">
-          <GrosyMark size={52} color="var(--g-lemon)" />
           <h4>{copy.welcomeTitle}</h4>
           <p>{copy.welcomeBody}</p>
           <button type="button" className="g-button g-button-lemon" data-focus={focus === "start"} onClick={() => setStep("area")}>{copy.start}</button>

@@ -1,65 +1,5 @@
 [
   {
-    "id": "banana",
-    "by": "Augustus Binu : flickr",
-    "license": "CC BY-SA 3.0",
-    "href": "https://commons.wikimedia.org/wiki/File:Bananas_white_background_DS.jpg"
-  },
-  {
-    "id": "orange",
-    "by": "Evan-Amos",
-    "license": "CC BY-SA 3.0",
-    "href": "https://commons.wikimedia.org/wiki/File:Orange-Whole-%26-Split.jpg"
-  },
-  {
-    "id": "strawberry",
-    "by": "Rlaferla at English Wikipedia",
-    "license": "CC BY-SA 3.0",
-    "href": "https://commons.wikimedia.org/wiki/File:PerfectStrawberry.jpg"
-  },
-  {
-    "id": "apple",
-    "by": "Abhijit Tembhekar from Mumbai, India",
-    "license": "CC BY 2.0",
-    "href": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg"
-  },
-  {
-    "id": "lemon",
-    "by": "André Karwath aka Aka",
-    "license": "CC BY-SA 2.5",
-    "href": "https://commons.wikimedia.org/wiki/File:Lemon.jpg"
-  },
-  {
-    "id": "avocado",
-    "by": "Ivar Leidus",
-    "license": "CC BY-SA 4.0",
-    "href": "https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg"
-  },
-  {
-    "id": "tomato",
-    "by": "Softeis",
-    "license": "CC BY-SA 3.0",
-    "href": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg"
-  },
-  {
-    "id": "carrot",
-    "by": "Evan-Amos",
-    "license": "Public domain",
-    "href": "https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg"
-  },
-  {
-    "id": "bread",
-    "by": "FranHogan",
-    "license": "CC BY-SA 4.0",
-    "href": "https://commons.wikimedia.org/wiki/File:Fresh_made_bread_05.jpg"
-  },
-  {
-    "id": "eggs",
-    "by": "Andy / Andrew Fogg from near Cambridge, UK",
-    "license": "CC BY 2.0",
-    "href": "https://commons.wikimedia.org/wiki/File:6_eggs_carton_class_A_(2114717507).jpg"
-  },
-  {
     "id": "almarai-laban",
     "by": "Open Food Facts contributors",
     "license": "CC BY-SA 3.0",
@@ -72,58 +12,16 @@
     "href": "https://world.openfoodfacts.org/product/6271002107927"
   },
   {
-    "id": "kdd-chocolate",
-    "by": "Open Food Facts contributors",
-    "license": "CC BY-SA 3.0",
-    "href": "https://world.openfoodfacts.org/product/0850004498026"
-  },
-  {
-    "id": "kiri-jar",
-    "by": "Open Food Facts contributors",
-    "license": "CC BY-SA 3.0",
-    "href": "https://world.openfoodfacts.org/product/3073780976466"
-  },
-  {
-    "id": "puck",
-    "by": "Open Food Facts contributors",
-    "license": "CC BY-SA 3.0",
-    "href": "https://world.openfoodfacts.org/product/0661706051156"
-  },
-  {
-    "id": "lavache",
-    "by": "Open Food Facts contributors",
-    "license": "CC BY-SA 3.0",
-    "href": "https://world.openfoodfacts.org/product/3073781159226"
-  },
-  {
-    "id": "lurpak",
-    "by": "Open Food Facts contributors",
-    "license": "CC BY-SA 3.0",
-    "href": "https://world.openfoodfacts.org/product/5740900805309"
-  },
-  {
     "id": "president",
     "by": "Open Food Facts contributors",
     "license": "CC BY-SA 3.0",
     "href": "https://world.openfoodfacts.org/product/0077901421425"
   },
   {
-    "id": "nescafe-classic",
-    "by": "Open Food Facts contributors",
-    "license": "CC BY-SA 3.0",
-    "href": "https://world.openfoodfacts.org/product/7891000367483"
-  },
-  {
     "id": "nescafe-gold",
     "by": "Open Food Facts contributors",
     "license": "CC BY-SA 3.0",
     "href": "https://world.openfoodfacts.org/product/8801055709038"
-  },
-  {
-    "id": "nescafe-red",
-    "by": "Open Food Facts contributors",
-    "license": "CC BY-SA 3.0",
-    "href": "https://world.openfoodfacts.org/product/89080146"
   },
   {
     "id": "coke-can",
@@ -144,58 +42,16 @@
     "href": "https://world.openfoodfacts.org/product/4062139017416"
   },
   {
-    "id": "fanta",
-    "by": "Open Food Facts contributors",
-    "license": "CC BY-SA 3.0",
-    "href": "https://world.openfoodfacts.org/product/5000112650723"
-  },
-  {
-    "id": "7up",
-    "by": "Open Food Facts contributors",
-    "license": "CC BY-SA 3.0",
-    "href": "https://world.openfoodfacts.org/product/4060800309884"
-  },
-  {
-    "id": "evian",
-    "by": "Open Food Facts contributors",
-    "license": "CC BY-SA 3.0",
-    "href": "https://world.openfoodfacts.org/product/3068320055008"
-  },
-  {
     "id": "volvic",
     "by": "Open Food Facts contributors",
     "license": "CC BY-SA 3.0",
     "href": "https://world.openfoodfacts.org/product/42279877"
   },
   {
-    "id": "nutella",
-    "by": "Open Food Facts contributors",
-    "license": "CC BY-SA 3.0",
-    "href": "https://world.openfoodfacts.org/product/0009800895007"
-  },
-  {
-    "id": "barilla-farfalle",
-    "by": "Open Food Facts contributors",
-    "license": "CC BY-SA 3.0",
-    "href": "https://world.openfoodfacts.org/product/0076809535470"
-  },
-  {
     "id": "barilla-sauce",
     "by": "Open Food Facts contributors",
     "license": "CC BY-SA 3.0",
     "href": "https://world.openfoodfacts.org/product/8076809513722"
-  },
-  {
-    "id": "heinz",
-    "by": "Open Food Facts contributors",
-    "license": "CC BY-SA 3.0",
-    "href": "https://world.openfoodfacts.org/product/0868715655003"
-  },
-  {
-    "id": "doritos-nacho",
-    "by": "Open Food Facts contributors",
-    "license": "CC BY-SA 3.0",
-    "href": "https://world.openfoodfacts.org/product/0028400650618"
   },
   {
     "id": "kitkat",
@@ -216,28 +72,10 @@
     "href": "https://world.openfoodfacts.org/product/6221048702747"
   },
   {
-    "id": "kelloggs",
-    "by": "Open Food Facts contributors",
-    "license": "CC BY-SA 3.0",
-    "href": "https://world.openfoodfacts.org/product/4003994112427"
-  },
-  {
     "id": "galaxy",
     "by": "Open Food Facts contributors",
     "license": "CC BY-SA 3.0",
     "href": "https://world.openfoodfacts.org/product/8902433003707"
-  },
-  {
-    "id": "kiri",
-    "by": "Open Food Facts contributors",
-    "license": "CC BY-SA 3.0",
-    "href": "https://world.openfoodfacts.org/product/3073786863111"
-  },
-  {
-    "id": "indomie",
-    "by": "Open Food Facts contributors",
-    "license": "CC BY-SA 3.0",
-    "href": "https://world.openfoodfacts.org/product/5285000397373"
   },
   {
     "id": "tilda",
@@ -246,27 +84,123 @@
     "href": "https://world.openfoodfacts.org/product/5011157994604"
   },
   {
-    "id": "twinings",
-    "by": "Open Food Facts contributors",
-    "license": "CC BY-SA 3.0",
-    "href": "https://world.openfoodfacts.org/product/0070177169961"
-  },
-  {
     "id": "almarai-cream",
     "by": "Open Food Facts contributors",
     "license": "CC BY-SA 3.0",
     "href": "https://world.openfoodfacts.org/product/6281007031226"
   },
   {
-    "id": "tabasco",
-    "by": "Open Food Facts contributors",
-    "license": "CC BY-SA 3.0",
-    "href": "https://world.openfoodfacts.org/product/0011210222038"
-  },
-  {
     "id": "quaker",
     "by": "Open Food Facts contributors",
     "license": "CC BY-SA 3.0",
     "href": "https://world.openfoodfacts.org/product/3168930009078"
+  },
+  {
+    "id": "heinz",
+    "by": "Open Food Facts contributors",
+    "license": "CC BY-SA 3.0",
+    "href": "https://world.openfoodfacts.org/product/8696362805364"
+  },
+  {
+    "id": "kelloggs",
+    "by": "Open Food Facts contributors",
+    "license": "CC BY-SA 3.0",
+    "href": "https://world.openfoodfacts.org/product/0038000143632"
+  },
+  {
+    "id": "kiri-jar",
+    "by": "Open Food Facts contributors",
+    "license": "CC BY-SA 3.0",
+    "href": "https://world.openfoodfacts.org/product/3073780976466"
+  },
+  {
+    "id": "lavache",
+    "by": "Open Food Facts contributors",
+    "license": "CC BY-SA 3.0",
+    "href": "https://world.openfoodfacts.org/product/3073781149838"
+  },
+  {
+    "id": "lurpak",
+    "by": "Open Food Facts contributors",
+    "license": "CC BY-SA 3.0",
+    "href": "https://world.openfoodfacts.org/product/5740900403635"
+  },
+  {
+    "id": "nescafe-classic",
+    "by": "Open Food Facts contributors",
+    "license": "CC BY-SA 3.0",
+    "href": "https://world.openfoodfacts.org/product/9556001118752"
+  },
+  {
+    "id": "nutella",
+    "by": "Open Food Facts contributors",
+    "license": "CC BY-SA 3.0",
+    "href": "https://world.openfoodfacts.org/product/7898024395232"
+  },
+  {
+    "id": "puck",
+    "by": "Open Food Facts contributors",
+    "license": "CC BY-SA 3.0",
+    "href": "https://world.openfoodfacts.org/product/5711953139802"
+  },
+  {
+    "id": "twinings",
+    "by": "Open Food Facts contributors",
+    "license": "CC BY-SA 3.0",
+    "href": "https://world.openfoodfacts.org/product/0070177173302"
+  },
+  {
+    "id": "7up",
+    "by": "Open Food Facts contributors",
+    "license": "CC BY-SA 3.0",
+    "href": "https://world.openfoodfacts.org/product/3168930159773"
+  },
+  {
+    "id": "evian",
+    "by": "Open Food Facts contributors",
+    "license": "CC BY-SA 3.0",
+    "href": "https://world.openfoodfacts.org/product/3068320014067"
+  },
+  {
+    "id": "red-bull",
+    "by": "Open Food Facts contributors",
+    "license": "CC BY-SA 3.0",
+    "href": "https://world.openfoodfacts.org/product/90433917"
+  },
+  {
+    "id": "kiri",
+    "by": "Open Food Facts contributors",
+    "license": "CC BY-SA 3.0",
+    "href": "https://world.openfoodfacts.org/product/3073781131963"
+  },
+  {
+    "id": "barilla-pasta",
+    "by": "Open Food Facts contributors",
+    "license": "CC BY-SA 3.0",
+    "href": "https://world.openfoodfacts.org/product/8076809571586"
+  },
+  {
+    "id": "doritos-nacho",
+    "by": "Open Food Facts contributors",
+    "license": "CC BY-SA 3.0",
+    "href": "https://world.openfoodfacts.org/product/30061320"
+  },
+  {
+    "id": "indomie",
+    "by": "Open Food Facts contributors",
+    "license": "CC BY-SA 3.0",
+    "href": "https://world.openfoodfacts.org/product/8994963003876"
+  },
+  {
+    "id": "sprite",
+    "by": "Open Food Facts contributors",
+    "license": "CC BY-SA 3.0",
+    "href": "https://world.openfoodfacts.org/product/5449000012203"
+  },
+  {
+    "id": "tabasco",
+    "by": "Open Food Facts contributors",
+    "license": "CC BY-SA 3.0",
+    "href": "https://world.openfoodfacts.org/product/0011210002173"
   }
 ]

@@ -3,13 +3,13 @@ import { ChevronRight, MapPin, Search } from "lucide-react";
 
 import { BasketBar } from "../BasketBar";
 import { BrandLogo } from "../BrandLogo";
-import { BRANDS, DELIVERY_FILS, DEPARTMENTS, getDiscount, getLines, getProduct, getSubtotal, MAX_DISCOUNT, PRODUCTS, USUAL_BASKET } from "../catalog";
+import { BRANDS, DEPARTMENTS, getDiscount, getProduct, MAX_DISCOUNT, PRODUCTS } from "../catalog";
 import { GrosyMark } from "../GrosyMark";
 import { NO_FILTERS, sortProducts } from "../listing";
 import { Price } from "../Price";
 import { ProductCard } from "../ProductCard";
-import { ProductPhoto } from "../ProductPhoto";
 import { TopBar } from "../TopBar";
+import { UsualBasket } from "../UsualBasket";
 import type { GrosyState } from "../useGrosy";
 
 const POPULAR_IDS = ["banana", "almarai-laban", "nescafe-classic", "nutella", "tomato", "kiri"];
@@ -19,7 +19,7 @@ const RAIL_SIZE = 6;
 const offers = sortProducts(PRODUCTS.filter((product) => getDiscount(product) > 0), "discount").slice(0, RAIL_SIZE);
 
 export function HomeScreen({ grosy }: { grosy: GrosyState }) {
-  const { copy, lang, shopper, slot, goTo, openListing, orderUsual, signIn } = grosy;
+  const { copy, lang, shopper, slot, goTo, openListing, signIn } = grosy;
   const isMember = shopper === "member";
   const banners = [
     { title: copy.bannerOffers, value: `${MAX_DISCOUNT}%`, art: "offers", tone: "aubergine", onClick: () => openListing({ scope: "offers" }) },
@@ -36,16 +36,7 @@ export function HomeScreen({ grosy }: { grosy: GrosyState }) {
           {!isMember && <button type="button" className="g-text-button" onClick={signIn}>{copy.signIn}</button>}
         </div>
         <button type="button" className="g-search" onClick={() => goTo("search")}><Search size={18} aria-hidden="true" />{copy.searchHint}</button>
-        {isMember && (
-          <section className="g-usual">
-            <h4>{copy.usualTitle}</h4>
-            <div className="g-usual-art">{getLines(USUAL_BASKET).map(({ product }) => <ProductPhoto key={product.id} product={product} size={52} />)}</div>
-            <button type="button" className="g-button" onClick={orderUsual}>
-              <span>{copy.usualAction}</span>
-              <Price fils={getSubtotal(USUAL_BASKET) + DELIVERY_FILS} lang={lang} />
-            </button>
-          </section>
-        )}
+        {isMember && <UsualBasket grosy={grosy} />}
         <div className="g-banners">
           {banners.map(({ title, value, art, tone, onClick }) => (
             <button key={title} type="button" data-tone={tone} onClick={onClick}>
