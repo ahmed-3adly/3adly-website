@@ -4,7 +4,7 @@ import { ChevronRight, MapPin, Search } from "lucide-react";
 import { BasketBar } from "../BasketBar";
 import { BrandLogo } from "../BrandLogo";
 import { BRANDS, DEPARTMENTS, getDiscount, getProduct, MAX_DISCOUNT, PRODUCTS } from "../catalog";
-import { GrosyMark } from "../GrosyMark";
+import { GrosyLogo } from "../GrosyLogo";
 import { NO_FILTERS, sortProducts } from "../listing";
 import { Price } from "../Price";
 import { ProductCard } from "../ProductCard";
@@ -28,7 +28,7 @@ export function HomeScreen({ grosy }: { grosy: GrosyState }) {
   ];
   return (
     <>
-      <TopBar grosy={grosy}><span className="g-brand"><GrosyMark size={26} color="var(--g-aubergine)" /><strong>{copy.brand}</strong></span></TopBar>
+      <TopBar grosy={grosy}><GrosyLogo name={copy.brand} /></TopBar>
       <div className="g-scroll">
         <div className="g-address">
           <MapPin size={18} aria-hidden="true" />

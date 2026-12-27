@@ -6,7 +6,21 @@ import { GrosyMark } from "./GrosyMark";
 
 const BAG = { width: 720, height: 866 };
 const ITEM_PX = 240;
-const STRIP_BRANDS = ["Nescafé", "Almarai", "Pepsi", "Nutella", "KDD", "Kiri", "Lipton", "Coca-Cola", "Puck", "KitKat", "Heinz", "Oreo"];
+/** Widths and heights give every logo about the same visual weight; the gap between them is always equal. */
+const STRIP_BRANDS = [
+  { brand: "Nescafé", width: 74, height: 20 },
+  { brand: "Almarai", width: 49, height: 31 },
+  { brand: "Pepsi", width: 34, height: 34 },
+  { brand: "Nutella", width: 72, height: 21 },
+  { brand: "KDD", width: 54, height: 28 },
+  { brand: "Kiri", width: 36, height: 34 },
+  { brand: "Lipton", width: 34, height: 34 },
+  { brand: "Coca-Cola", width: 69, height: 22 },
+  { brand: "Puck", width: 44, height: 33 },
+  { brand: "KitKat", width: 48, height: 31 },
+  { brand: "Heinz", width: 61, height: 25 },
+  { brand: "Oreo", width: 64, height: 23 },
+];
 
 /** x is measured from the middle of the stage and y from its top, both to the item's centre. */
 const ITEMS = [
@@ -35,7 +49,7 @@ export function WelcomeScene() {
         </div>
       </div>
       <div className="g-brand-strip" dir="ltr">
-        <div>{[...STRIP_BRANDS, ...STRIP_BRANDS].map((brand, index) => <BrandLogo key={`${brand}-${index}`} brand={brand} />)}</div>
+        <div>{[...STRIP_BRANDS, ...STRIP_BRANDS].map(({ brand, width, height }, index) => <span key={`${brand}-${index}`} style={{ width, height }}><BrandLogo brand={brand} /></span>)}</div>
       </div>
     </div>
   );

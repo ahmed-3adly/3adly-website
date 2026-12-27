@@ -29,7 +29,7 @@ export function Reflection({ items }: ReflectionProps) {
             <h4 className="text-2xl md:text-[28px] leading-snug text-fg-primary font-syne font-bold italic">
               {item.title}
             </h4>
-            <p className="text-fg-secondary text-[1.0625rem] leading-relaxed max-w-[60ch] font-mono">
+            <p className="text-fg-secondary text-[1.0625rem] leading-relaxed max-w-[60ch]">
               {item.body}
             </p>
           </div>

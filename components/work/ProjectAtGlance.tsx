@@ -13,7 +13,7 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
       <p className="text-[11px] tracking-[0.2em] uppercase text-fg-muted pt-1 font-mono">
         {label}
       </p>
-      <div className="text-fg-primary text-[1.0625rem] leading-relaxed font-mono">
+      <div className="text-fg-primary text-[1.0625rem] leading-relaxed">
         {children}
       </div>
     </div>

@@ -24,7 +24,7 @@ function Block({
       {paragraphs.map((p, i) => (
         <p
           key={i}
-          className="text-fg-secondary text-base md:text-[1.0625rem] leading-[1.7] font-mono"
+          className="text-fg-secondary text-base md:text-[1.0625rem] leading-[1.7]"
         >
           {p}
         </p>
@@ -71,7 +71,7 @@ export function HeroStory({ story }: HeroStoryProps) {
               {story.approach.map((item, i) => (
                 <li
                   key={i}
-                  className="flex gap-4 text-fg-secondary text-base md:text-[1.0625rem] leading-[1.7] font-mono"
+                  className="flex gap-4 text-fg-secondary text-base md:text-[1.0625rem] leading-[1.7]"
                 >
                   <span
                     className="text-[11px] text-accent tabular-nums pt-1.5 shrink-0 font-mono"

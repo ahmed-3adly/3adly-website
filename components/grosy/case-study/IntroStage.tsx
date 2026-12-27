@@ -18,8 +18,8 @@ export function IntroStage() {
         {isInView && NAMES.map(({ lang, name }) => <div key={`${lang}-${run}`} className="grosy" lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}><LogoIntro name={name} size={150} /></div>)}
       </div>
       <div className="mt-6 flex flex-wrap items-center justify-between gap-6">
-        <p className="text-fg-secondary text-[15px] leading-[1.7] max-w-[56ch]">The app opens with the logo being drawn in one stroke, the way the letter was designed. It takes under two seconds, then lifts to reveal the welcome screen.</p>
-        <button type="button" onClick={() => setRun((current) => current + 1)} className="inline-flex items-center gap-2 min-h-11 px-4 border border-border-strong text-[13px] text-fg-primary cursor-pointer hover:bg-bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"><RotateCcw size={14} aria-hidden="true" />Play intro</button>
+        <p className="text-fg-secondary text-copy leading-[1.6] max-w-[56ch]">The app opens with the logo being drawn in one stroke, the way the letter was designed. It takes under two seconds, then lifts to reveal the welcome screen.</p>
+        <button type="button" onClick={() => setRun((current) => current + 1)} className="inline-flex items-center gap-2 min-h-11 px-4 border border-border-strong text-sm text-fg-primary cursor-pointer hover:bg-bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"><RotateCcw size={14} aria-hidden="true" />Play intro</button>
       </div>
     </div>
   );

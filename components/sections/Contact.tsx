@@ -46,7 +46,7 @@ export function Contact() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="text-fg-secondary text-[1.0625rem] max-w-xl mx-auto mb-12 leading-relaxed font-mono"
+          className="text-fg-secondary text-[1.0625rem] max-w-xl mx-auto mb-12 leading-relaxed"
         >
           Open to full-time roles and freelance projects. Let&apos;s build something great together.
         </motion.p>

@@ -1,6 +1,5 @@
-import { type Basket } from "../catalog";
-import type { CouponCode } from "../coupons";
-import type { ScreenName } from "../useGrosy";
+import { type Basket, getProduct } from "../catalog";
+import type { PhoneStory } from "./PhoneStories";
 
 export const REVIEW_TOTAL = 251;
 export const CRITICAL_TOTAL = 135;
@@ -24,22 +23,13 @@ export const SOURCES = [
 
 const SAMPLE_BASKET: Basket = { banana: 1, "nescafe-classic": 1, nutella: 1 };
 
-interface ScreenStory {
-  screen: ScreenName;
-  title: string;
-  body: string;
-  basket: Basket;
-  shopper: "guest" | "member";
-  coupon?: CouponCode;
-}
+export const FACTS_PRODUCT = getProduct("nutella");
 
-export const SCREEN_STORIES: ScreenStory[] = [
-  { screen: "home", title: "Home opens on the answer", body: "A returning shopper usually wants last week’s basket. It sits at the top with its full price. They untick what is still at home, or order it all in one tap. Offers, departments and brands follow for everyone who came to browse.", basket: {}, shopper: "member" },
-  { screen: "search", title: "Search that adds", body: "Quantity changes happen in the list, so nobody has to open a product page to buy milk. The basket bar keeps the total with delivery in view.", basket: SAMPLE_BASKET, shopper: "guest" },
-  { screen: "product", title: "Low stock, said early", body: "If an item is running low, the page says so before the order and offers the closest match. Delivery time, unit price and the refund route sit on the same page, so the surprise does not wait at the door.", basket: { "nescafe-classic": 1 }, shopper: "guest" },
-  { screen: "cart", title: "One choice for the whole basket", body: "Baymard found that 76% of test users had some difficulty with substitutions, often because they had to choose item by item. Here it is a single decision.", basket: { "almarai-laban": 1, "nescafe-classic": 1 }, shopper: "guest" },
-  { screen: "checkout", title: "A checkout that is already filled in", body: "Each answer takes one line and opens only to be changed. The best coupon for the basket is offered without a code hunt, and the saving shows in the total. A guest adds a location and a mobile number, and the main button always names the next missing step.", basket: SAMPLE_BASKET, shopper: "member", coupon: "GROSY10" },
-  { screen: "tracking", title: "Help lives on the order", body: "Tracking and problem solving share a screen. A guest can also save their details here, after the order, when an account finally has a benefit.", basket: SAMPLE_BASKET, shopper: "guest" },
+export const SCREEN_STORIES: PhoneStory[] = [
+  { title: "Search that adds", body: "Quantity changes happen in the list, so nobody has to open a product page to buy milk. The basket bar keeps the total with delivery in view.", start: { screen: "search", basket: SAMPLE_BASKET, shopper: "guest" } },
+  { title: "One choice for the whole basket", body: "Baymard found that 76% of test users had some difficulty with substitutions, often because they had to choose item by item. Here it is a single decision.", start: { screen: "cart", basket: { "almarai-laban": 1, "nescafe-classic": 1 }, shopper: "guest" } },
+  { title: "A checkout that is already filled in", body: "Each answer takes one line and opens only to be changed. The best coupon for the basket is offered without a code hunt, and the saving shows in the total. A guest adds a location and a mobile number, and the main button always names the next missing step.", start: { screen: "checkout", basket: SAMPLE_BASKET, shopper: "member", coupon: "GROSY10" } },
+  { title: "Help lives on the order", body: "Tracking and problem solving share a screen. A guest can also save their details here, after the order, when an account finally has a benefit.", start: { screen: "tracking", basket: SAMPLE_BASKET, shopper: "guest" } },
 ];
 
 export const WIDGET_SOURCES = [

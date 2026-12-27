@@ -39,20 +39,20 @@ export function PrototypeLab() {
         </p>
         <ol className="mt-5 border-t border-border-hairline">
           {path.steps.map((step, index) => (
-            <li key={step} className="flex gap-4 py-3 border-b border-border-hairline text-fg-secondary text-[15px]">
-              <span className="text-fg-muted tabular-nums">{index + 1}</span>{step}
+            <li key={step} className="flex gap-4 py-3 border-b border-border-hairline text-fg-secondary text-copy">
+              <span className="text-fg-secondary tabular-nums">{index + 1}</span>{step}
             </li>
           ))}
         </ol>
         <div className="flex flex-wrap items-center justify-between gap-4 mt-8">
-          <p role="status" className="text-fg-primary text-[15px] tabular-nums" data-testid="tap-count">
+          <p role="status" className="text-fg-primary text-copy tabular-nums" data-testid="tap-count">
             {finalTaps === null ? `Your taps: ${taps}` : `Order placed in ${finalTaps} taps`}
           </p>
-          <button type="button" onClick={restart} className="inline-flex items-center gap-2 min-h-11 px-4 border border-border-strong text-[13px] text-fg-primary cursor-pointer hover:bg-bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+          <button type="button" onClick={restart} className="inline-flex items-center gap-2 min-h-11 px-4 border border-border-strong text-sm text-fg-primary cursor-pointer hover:bg-bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
             <RotateCcw size={14} aria-hidden="true" />Start again
           </button>
         </div>
-        <p className="mt-6 text-fg-secondary text-[13px] leading-relaxed max-w-[56ch]">
+        <p className="mt-6 text-fg-secondary text-sm leading-relaxed max-w-[56ch]">
           Tap counts come from this prototype, not from a study with shoppers. The products are real, but prices, stock and addresses are sample data, and nothing you type leaves the page.
         </p>
       </div>

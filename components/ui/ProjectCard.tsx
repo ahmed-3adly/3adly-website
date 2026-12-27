@@ -40,7 +40,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
           {/* Hover overlay */}
           <div className="absolute inset-0 bg-bg-canvas/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-6 text-center z-20">
-            <p className="text-fg-primary text-sm font-medium leading-relaxed translate-y-4 group-hover:translate-y-0 transition-transform duration-300 font-mono">
+            <p className="text-fg-primary text-sm font-medium leading-relaxed translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
               {project.overview.substring(0, 90)}...
             </p>
           </div>

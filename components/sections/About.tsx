@@ -96,7 +96,7 @@ export function About() {
             variants={FADE_UP}
             initial="hidden"
             animate={inView ? "visible" : "hidden"}
-            className="text-fg-secondary leading-relaxed text-[1.0625rem] font-mono"
+            className="text-fg-secondary leading-relaxed text-[1.0625rem]"
           >
             I&apos;m a Product Designer with 15+ years of experience turning complex
             problems into clean, intuitive digital experiences. My work lives at
@@ -108,7 +108,7 @@ export function About() {
             variants={FADE_UP}
             initial="hidden"
             animate={inView ? "visible" : "hidden"}
-            className="text-fg-muted leading-relaxed font-mono"
+            className="text-fg-muted leading-relaxed"
           >
             I don&apos;t just design screens — I collaborate with engineering,
             prototype with code, and ship products end to end. Currently at{" "}

@@ -14,7 +14,7 @@ export function SegmentedControl<T extends string>({ label, options, value, onCh
           type="button"
           aria-pressed={option.value === value}
           onClick={() => onChange(option.value)}
-          className="min-h-11 px-4 text-[13px] text-fg-secondary cursor-pointer transition-colors duration-150 hover:text-fg-primary aria-pressed:bg-fg-primary aria-pressed:text-bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="min-h-11 px-4 text-sm text-fg-secondary cursor-pointer transition-colors duration-150 hover:text-fg-primary aria-pressed:bg-fg-primary aria-pressed:text-bg-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {option.label}
         </button>

@@ -32,15 +32,15 @@ export function OnboardingShowcase() {
           {STEPS.map((step) => (
             <li key={step.title} className="max-w-[42ch]">
               <strong className="block text-fg-primary font-syne text-xl">{step.title}</strong>
-              <span className="block mt-1 text-fg-secondary text-[15px] leading-relaxed">{step.body}</span>
+              <span className="block mt-1 text-fg-secondary text-copy leading-relaxed">{step.body}</span>
             </li>
           ))}
         </ol>
-        <h3 className="mt-10 pt-6 border-t border-border-hairline text-fg-secondary text-[13px]">Considered and left out</h3>
-        <dl className="mt-3 space-y-3 max-w-[42ch] text-[15px] leading-relaxed">
+        <h3 className="mt-10 pt-6 border-t border-border-hairline text-fg-secondary text-sm">Considered and left out</h3>
+        <dl className="mt-3 space-y-3 max-w-[42ch] text-copy leading-relaxed">
           {REJECTED.map(({ title, body }) => <div key={title}><dt className="text-fg-primary">{title}</dt><dd className="text-fg-secondary">{body}</dd></div>)}
         </dl>
-        <button type="button" onClick={() => setRun((current) => current + 1)} className="mt-8 inline-flex items-center gap-2 min-h-11 px-4 border border-border-strong text-[13px] text-fg-primary cursor-pointer hover:bg-bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+        <button type="button" onClick={() => setRun((current) => current + 1)} className="mt-8 inline-flex items-center gap-2 min-h-11 px-4 border border-border-strong text-sm text-fg-primary cursor-pointer hover:bg-bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
           <RotateCcw size={14} aria-hidden="true" />Play again
         </button>
       </div>

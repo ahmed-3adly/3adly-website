@@ -3,10 +3,14 @@
 @theme {
   /* ── fonts ───────────────────────────────────── */
   /* Display face: General Sans (loaded via Fontshare @import above). */
+  /* Reading text uses General Sans too. Mono is only for small labels, years and numbers. */
   /* Mono face:    Geist Mono (loaded via next/font, sets --font-mono-stack on <html>). */
   /* The `font-syne` Tailwind utility is kept as the display role name; the underlying face is General Sans. */
   --font-syne: "General Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: var(--font-mono-stack), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── type ────────────────────────────────────── */
+  --text-copy: 1.0625rem;
 
   /* ── surfaces ────────────────────────────────── */
   --color-bg-canvas: #0a0a0f;
@@ -62,7 +66,7 @@ html {
 body {
   background-color: var(--color-bg-canvas);
   color: var(--color-fg-primary);
-  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-syne);
   margin: 0;
   padding: 0;
   overflow-x: hidden;

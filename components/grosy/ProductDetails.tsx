@@ -7,9 +7,9 @@ import { getLevel, LEVELLED_NUTRIENTS, type Nutrition, PRODUCT_DETAILS } from ".
 
 const NUTRIENT_ROWS: (keyof Nutrition)[] = ["kcal", "fat", "saturates", "carbs", "sugars", "protein", "salt"];
 
-interface ProductDetailsProps { product: Product; copy: GrosyCopy; lang: Lang; /** Starts with nutrition and ingredients unfolded. */ isOpen?: boolean }
+interface ProductDetailsProps { product: Product; copy: GrosyCopy; lang: Lang; /** Starts with ingredients and allergens unfolded. */ isIngredientsOpen?: boolean }
 
-export function ProductDetails({ product, copy, lang, isOpen }: ProductDetailsProps) {
+export function ProductDetails({ product, copy, lang, isIngredientsOpen }: ProductDetailsProps) {
   const { about, storage, nutrition, isDrink, ingredients, allergens, origin, source } = PRODUCT_DETAILS[product.id];
   const basis = isDrink ? copy.per100ml : copy.per100g;
   const packRows = [
@@ -37,7 +37,7 @@ export function ProductDetails({ product, copy, lang, isOpen }: ProductDetailsPr
       )}
       <div className="g-folds">
         {nutrition && (
-          <Fold title={copy.nutritionTable} isOpen={isOpen}>
+          <Fold title={copy.nutritionTable}>
             <dl className="g-table">
               {NUTRIENT_ROWS.map((nutrient) => {
                 const amount = nutrition[nutrient];
@@ -48,9 +48,9 @@ export function ProductDetails({ product, copy, lang, isOpen }: ProductDetailsPr
           </Fold>
         )}
         {(ingredients || allergens) && (
-          <Fold title={ingredients ? copy.ingredients : copy.allergens} isOpen={isOpen}>
+          <Fold title={ingredients ? copy.ingredients : copy.allergens} isOpen={isIngredientsOpen}>
             {ingredients && <p>{ingredients[lang]}</p>}
-            {allergens && <p><strong>{copy.contains}</strong> {allergens.map((allergen) => copy.allergenNames[allergen]).join(copy.listComma)}</p>}
+            {allergens && <p data-fact="allergens"><strong>{copy.contains}</strong> {allergens.map((allergen) => copy.allergenNames[allergen]).join(copy.listComma)}</p>}
             <p className="g-muted">{copy.checkPack}</p>
           </Fold>
         )}

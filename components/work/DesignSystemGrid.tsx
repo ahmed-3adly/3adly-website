@@ -30,7 +30,7 @@ export function DesignSystemGrid({ items }: DesignSystemGridProps) {
               {item.title}
             </h4>
           </div>
-          <p className="text-fg-secondary text-sm leading-relaxed font-mono">
+          <p className="text-fg-secondary text-sm leading-relaxed">
             {item.description}
           </p>
         </motion.div>

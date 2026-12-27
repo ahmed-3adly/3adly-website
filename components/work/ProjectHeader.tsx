@@ -73,7 +73,7 @@ export function ProjectHeader({ project }: ProjectHeaderProps) {
             variants={FADE_UP}
             initial="hidden"
             animate="visible"
-            className="text-xl md:text-[22px] leading-[1.5] text-fg-secondary max-w-[60ch] mb-10 font-mono"
+            className="text-xl md:text-[22px] leading-[1.5] text-fg-secondary max-w-[60ch] mb-10"
           >
             {project.lede}
           </motion.p>

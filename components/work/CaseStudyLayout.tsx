@@ -104,19 +104,19 @@ function SimpleLayout({ project }: { project: Project }) {
   return (
     <>
       <SimpleSection label="Overview" delay={0.1}>
-        <p className="text-fg-secondary text-[1.0625rem] leading-relaxed max-w-[60ch] font-mono">
+        <p className="text-fg-secondary text-[1.0625rem] leading-relaxed max-w-[60ch]">
           {project.overview}
         </p>
       </SimpleSection>
 
       <SimpleSection label="Process" delay={0.15}>
-        <p className="text-fg-secondary text-[1.0625rem] leading-relaxed max-w-[60ch] font-mono">
+        <p className="text-fg-secondary text-[1.0625rem] leading-relaxed max-w-[60ch]">
           {project.process}
         </p>
       </SimpleSection>
 
       <SimpleSection label="Solution" delay={0.2}>
-        <p className="text-fg-secondary text-[1.0625rem] leading-relaxed max-w-[60ch] mb-8 font-mono">
+        <p className="text-fg-secondary text-[1.0625rem] leading-relaxed max-w-[60ch] mb-8">
           {project.solution}
         </p>
 
@@ -129,7 +129,7 @@ function SimpleLayout({ project }: { project: Project }) {
                   className="shrink-0 mt-0.5 text-accent"
                   aria-hidden="true"
                 />
-                <span className="text-fg-secondary text-sm leading-relaxed font-mono">
+                <span className="text-fg-secondary text-sm leading-relaxed">
                   {outcome}
                 </span>
               </li>
@@ -196,7 +196,7 @@ function RichLayout({ project }: { project: Project }) {
                   className="shrink-0 mt-0.5 text-accent"
                   aria-hidden="true"
                 />
-                <span className="text-fg-secondary text-base leading-relaxed font-mono">
+                <span className="text-fg-secondary text-base leading-relaxed">
                   {outcome}
                 </span>
               </li>

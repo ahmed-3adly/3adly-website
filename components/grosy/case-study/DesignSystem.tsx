@@ -57,25 +57,25 @@ function ComponentBench({ lang }: { lang: Lang }) {
 export function DesignSystem() {
   const [lang, setLang] = useState<Lang>("en");
   return (
-    <div className="space-y-20">
+    <div className="space-y-14">
       <div>
         <h3 className="text-fg-primary font-syne font-bold text-xl mb-6">Colour</h3>
         <ul className="grid grid-cols-2 md:grid-cols-6 gap-px">
           {COLORS.map(({ name, hex, text, use, span }) => (
-            <li key={name} className={`${span} flex flex-col justify-between min-h-40 p-5`} style={{ background: hex, color: text }}>
-              <strong className="font-syne text-lg">{name}</strong>
-              <span className="text-[13px] leading-relaxed">{use}<br />{hex}, text {getContrast(hex, text).toFixed(1)}:1</span>
+            <li key={name} className={`${span} flex flex-col justify-between min-h-32 p-5`} style={{ background: hex, color: text }}>
+              <strong className="font-syne text-xl">{name}</strong>
+              <span className="text-sm leading-relaxed">{use}<br />{hex}, text {getContrast(hex, text).toFixed(1)}:1</span>
             </li>
           ))}
         </ul>
       </div>
       <div>
         <h3 className="text-fg-primary font-syne font-bold text-xl mb-3">Type</h3>
-        <p className="text-fg-secondary text-[15px] leading-[1.7] max-w-[60ch] mb-6">Alexandria covers Arabic and Latin in one family, so both versions of the app carry the same weight and voice.</p>
+        <p className="text-fg-secondary text-copy leading-[1.6] max-w-[54ch] mb-6">Alexandria covers Arabic and Latin in one family, so both versions of the app carry the same weight and voice.</p>
         <ul className="grosy-type">
           {TYPE.map(({ size, weight, en, ar, use }) => (
             <li key={use} className="grid md:grid-cols-[7rem_1fr_1fr] items-baseline gap-x-6 gap-y-2 py-4 border-t border-border-hairline text-fg-primary" style={{ fontSize: size, fontWeight: weight }}>
-              <span className="text-[12px] font-normal text-fg-secondary font-mono">{use}</span>
+              <span className="text-sm font-normal text-fg-secondary">{use}</span>
               <span>{en}</span>
               <span lang="ar" dir="rtl" className="leading-[1.6]">{ar}</span>
             </li>
@@ -86,25 +86,25 @@ export function DesignSystem() {
         <h3 className="text-fg-primary font-syne font-bold text-xl mb-6">Spacing</h3>
         <ul className="flex flex-wrap items-end gap-8">
           {SPACES.map((space) => (
-            <li key={space} className="text-[13px] text-fg-secondary tabular-nums"><span className="block mb-3 bg-(--g-lemon)" style={{ width: space * 2, height: space * 2 }} aria-hidden="true" />{space} px</li>
+            <li key={space} className="text-sm text-fg-secondary tabular-nums"><span className="block mb-3 bg-(--g-lemon)" style={{ width: space * 2, height: space * 2 }} aria-hidden="true" />{space} px</li>
           ))}
         </ul>
-        <p className="mt-4 text-fg-secondary text-[13px]">Shown at twice their size. Tap targets are at least 44 px.</p>
+        <p className="mt-4 text-fg-secondary text-sm">Shown at twice their size. Tap targets are at least 44 px.</p>
       </div>
-      <div>
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-          <h3 className="text-fg-primary font-syne font-bold text-xl">Components</h3>
+      <details>
+        <summary className="min-h-11 text-fg-primary font-syne font-bold text-xl cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Components</summary>
+        <div className="mt-4 mb-6">
           <SegmentedControl<Lang> label="Component language" value={lang} onChange={setLang} options={[{ value: "en", label: "English" }, { value: "ar", label: "العربية" }]} />
         </div>
         <ComponentBench key={lang} lang={lang} />
-      </div>
+      </details>
       <div>
         <h3 className="text-fg-primary font-syne font-bold text-xl mb-6">Arabic and RTL rules</h3>
         <dl className="grid md:grid-cols-2 gap-x-12">
           {RTL_RULES.map(({ title, body }) => (
             <div key={title} className="py-5 border-t border-border-hairline">
-              <dt className="text-fg-primary font-semibold text-[15px]">{title}</dt>
-              <dd className="mt-1 text-fg-secondary text-[15px] leading-[1.7]">{body}</dd>
+              <dt className="text-fg-primary font-semibold text-copy">{title}</dt>
+              <dd className="mt-1 text-fg-secondary text-copy leading-[1.6] text-pretty">{body}</dd>
             </div>
           ))}
         </dl>

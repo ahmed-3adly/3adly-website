@@ -165,7 +165,7 @@ export function Hero() {
             variants={FADE}
             initial="hidden"
             animate="visible"
-            className="text-[0.95rem] text-fg-secondary max-w-xs leading-relaxed font-mono"
+            className="text-[0.95rem] text-fg-secondary max-w-xs leading-relaxed"
           >
             Turning complex ideas into{" "}
             <span className="text-fg-primary">shipped products</span> — at the

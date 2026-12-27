@@ -20,7 +20,7 @@ export function ProblemSpace({ data }: ProblemSpaceProps) {
         {data.narrative.map((p, i) => (
           <p
             key={i}
-            className="text-[1.0625rem] leading-[1.7] text-fg-secondary font-mono"
+            className="text-[1.0625rem] leading-[1.7] text-fg-secondary"
           >
             {p}
           </p>
@@ -33,7 +33,7 @@ export function ProblemSpace({ data }: ProblemSpaceProps) {
         </p>
         <ul className="space-y-4">
           {data.sidebar.map((item, i) => (
-            <li key={i} className="flex gap-3 text-sm leading-relaxed text-fg-secondary font-mono">
+            <li key={i} className="flex gap-3 text-sm leading-relaxed text-fg-secondary">
               <span
                 className="text-[11px] text-fg-muted tabular-nums pt-1 shrink-0"
                 aria-hidden="true"

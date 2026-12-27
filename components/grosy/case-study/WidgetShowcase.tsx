@@ -42,7 +42,7 @@ function Board({ title, body, lang, tone, children }: { title: string; body: str
         {children}
       </div>
       <h3 className="mt-6 text-fg-primary font-syne font-bold text-xl leading-snug text-balance">{title}</h3>
-      <p className="mt-3 text-fg-secondary text-[15px] leading-[1.7] max-w-[52ch] text-pretty">{body}</p>
+      <p className="mt-3 text-fg-secondary text-copy leading-[1.6] max-w-[52ch] text-pretty">{body}</p>
     </article>
   );
 }
