@@ -35,9 +35,9 @@ export function SourcesView({ onNavigate, newSources = [], onAddSource }: ViewPr
         <DataTable caption="Data sources" rows={sources} getKey={({ id }) => id} selectedKey={selected.id} columns={[
           { label: "Source", render: ({ id, name, category }) => <button type="button" className="tl-rowlink" aria-pressed={id === selected.id} onClick={() => setSelectedId(id)}><span className="tl-source-name"><SourceIcon category={category} />{name}</span></button> },
           { label: "Category", render: ({ category }) => category },
-          { label: "Last sync", render: ({ sync }) => sync },
-          { label: "Rows", isNumber: true, render: ({ rows }) => formatCount(rows) },
-          { label: "Status", render: ({ status }) => <StatusMark status={status} /> },
+          { label: "Last sync", stacked: "labelled", render: ({ sync }) => sync },
+          { label: "Rows", isNumber: true, stacked: "labelled", render: ({ rows }) => formatCount(rows) },
+          { label: "Status", stacked: "lead", render: ({ status }) => <StatusMark status={status} /> },
         ]} />
       </div>
       <SourceDetail source={selected} onNavigate={onNavigate} />

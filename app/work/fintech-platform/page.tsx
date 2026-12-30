@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Barlow } from "next/font/google";
 import { ArrowRight } from "lucide-react";
 
+import { Assistant } from "@/components/throughline/Assistant";
 import { CreateReconciliation } from "@/components/throughline/CreateReconciliation";
 import { Frame } from "@/components/throughline/Frame";
 import { BrandBoard } from "@/components/throughline/story/BrandBoard";
@@ -28,7 +29,7 @@ const NEXT_PROJECT = projects[(projects.findIndex(({ slug }) => slug === SLUG) +
 
 export const metadata: Metadata = {
   title: "Throughline, fintech case study — Ahmed Adly",
-  description: "How I designed a platform that reconciles any two money sources across several bank accounts: the money flow, the hard decisions, the disagreements and a working product to try.",
+  description: "How I designed a platform where AI reconciles any two money sources across several bank accounts: the money flow, the hard decisions, the disagreements and a working product to try.",
 };
 
 export default function ThroughlineCaseStudyPage() {
@@ -38,7 +39,7 @@ export default function ThroughlineCaseStudyPage() {
       <div className="mx-auto max-w-[1280px] px-6 pt-32 pb-32">
         <header className="mb-14 grid lg:grid-cols-[1.5fr_1fr] items-end gap-8 lg:gap-20">
           <h1 className="text-[clamp(2.6rem,6.6vw,5.5rem)] font-extrabold tracking-[-0.045em] leading-[0.98] text-fg-primary font-syne text-balance">Follow the money, from every source</h1>
-          <p className="text-fg-secondary text-xl leading-[1.55] text-pretty">Throughline lines up sales records, payment providers, several bank accounts and the ledger, and shows where two of them disagree. Open any menu below, the product works.</p>
+          <p className="text-fg-secondary text-xl leading-[1.55] text-pretty">Throughline lines up sales records, payment providers, several bank accounts and the ledger, then AI matches the payments and explains the gaps. Open any menu below, the product works.</p>
         </header>
         <Workspace />
 
@@ -61,7 +62,7 @@ export default function ThroughlineCaseStudyPage() {
             <FeatureNetwork />
           </Stop>
 
-          <Stop title="All the data, or the important data?" intro="We disagreed about this one. Switch between both versions of the same table, then open a row to follow one payment.">
+          <Stop title="Then real data arrived" intro="The first phase ran on sample data, so I controlled what every table showed. Real bank accounts and transactions broke that. Switch between key data and all data: both fit, and nothing scrolls sideways.">
             <Frame label="Transactions table, working"><TransactionsView /></Frame>
             <div className="tl-route-text mt-14 grid md:grid-cols-2 gap-x-16 gap-y-12">
               {DEBATES.map(({ topic, theirs, mine, result }) => (
@@ -74,19 +75,23 @@ export default function ThroughlineCaseStudyPage() {
             </div>
           </Stop>
 
-          <Stop title="“Matched” needs a reason" intro="Older tools said that a payment was matched and stopped there, so people checked it again in a spreadsheet. Here you see Source A, Source B and the evidence. Untick a payout and Approve locks.">
+          <Stop title="“Matched” needs a reason" intro="AI suggests the match, but a finance person signs for it. So every suggestion shows Source A, Source B and the evidence. Untick a payout and Approve locks.">
             <Frame label="Match review, working"><ReviewView /></Frame>
+          </Stop>
+
+          <Stop title="Ask the agent that did the work" intro="Conductor built the ledger and ran the matching, so it can answer for both. It names the data it checked, and says so when it does not know. Pick a question or type a word.">
+            <Frame label="AI agent, working"><Assistant /></Frame>
           </Stop>
 
           <Stop title="Ask only what the file can’t answer" intro="A wrong date format breaks every match after it. The system fills in the clear columns and stops where a value could mean two things.">
             <Frame label="File mapping, working"><MappingView /></Frame>
           </Stop>
 
-          <Stop title="Every automatic match leaves a trail" intro="An auditor can pick any pair and see which rule ran, what it matched, what it left for a person, and why the two totals differ.">
+          <Stop title="Every automatic match leaves a trail" intro="The AI matches most payments alone. An auditor can pick any pair and see which step ran, what it matched, what it left for a person, and why the two totals differ.">
             <Frame label="Run audit"><RunView /></Frame>
           </Stop>
 
-          <Stop title="Setup draws your own map" intro="Four short questions. Pick your sources and your bank accounts, and the map grows with each answer. People understand the product before they connect anything.">
+          <Stop title="The AI agent builds the books" intro="People answer two questions. Then Conductor builds the accounts and the ledger, and runs the first reconciliation. The map grows with each step, and nothing is created before a person approves it.">
             <Setup />
           </Stop>
 

@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, type ComponentType } from "react";
+import { useRef, useState, type ComponentType, type KeyboardEvent } from "react";
 import { Moon, Sun } from "lucide-react";
 
+import { ASSISTANT_NAME } from "./answers";
+import { Assistant } from "./Assistant";
 import { getOpenCount, getTotal, type Source } from "./network";
 import { ThroughlineLogo } from "./ThroughlineLogo";
 import { THEMES, type Theme } from "./tokens";
@@ -57,10 +59,14 @@ export function Workspace() {
   const [newPairs, setNewPairs] = useState<NewPair[]>([]);
   const [newSources, setNewSources] = useState<Source[]>([]);
   const [theme, setTheme] = useState<Theme>("light");
+  const [isAsking, setIsAsking] = useState(false);
+  const askRef = useRef<HTMLButtonElement>(null);
   const view = VIEWS.find(({ id }) => id === viewId) ?? VIEWS[0];
   const place = MENU.find(({ views }) => views.includes(view)) ?? MENU[0];
   const otherTheme: Theme = theme === "light" ? "dark" : "light";
   const handleNavigate = (nextId: ViewId, nextReconciliationId?: string) => setPlace({ viewId: nextId, reconciliationId: nextReconciliationId });
+  const handleClose = () => { setIsAsking(false); askRef.current?.focus(); };
+  const handleKeyDown = ({ key }: KeyboardEvent) => { if (key === "Escape") handleClose(); };
 
   return (
     <div className="tl tl-app" style={THEMES[theme]} role="group" aria-label="Throughline, working product">
@@ -69,10 +75,17 @@ export function Workspace() {
         <nav aria-label="Throughline menu">
           {MENU.map(({ label, views }) => <button key={label} type="button" aria-current={label === place.label ? "true" : undefined} onClick={() => handleNavigate(views[0].id)}>{label}</button>)}
         </nav>
+        <button ref={askRef} type="button" className="tl-ask-button" aria-expanded={isAsking} onClick={() => setIsAsking(!isAsking)}>Ask {ASSISTANT_NAME}</button>
         <button type="button" className="tl-theme" aria-label={`Switch to ${otherTheme} theme`} onClick={() => setTheme(otherTheme)}>
           {theme === "light" ? <Moon size={ICON_SIZE} aria-hidden="true" /> : <Sun size={ICON_SIZE} aria-hidden="true" />}
         </button>
       </header>
+      {isAsking && (
+        <aside className="tl-help" aria-label={ASSISTANT_NAME} onKeyDown={handleKeyDown}>
+          <Assistant key={`${viewId}-${reconciliationId}`} viewId={viewId} reconciliationId={reconciliationId} onClose={handleClose}
+            onNavigate={(nextId, nextReconciliationId) => { handleNavigate(nextId, nextReconciliationId); handleClose(); }} />
+        </aside>
+      )}
       <div className="tl-place">
         <h3>{view.title ?? view.label}</h3>
         {place.views.length > 1

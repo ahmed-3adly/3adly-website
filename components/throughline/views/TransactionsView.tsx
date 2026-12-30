@@ -13,24 +13,16 @@ import { TransactionPanel } from "./TransactionPanel";
 type Density = "key" | "all";
 
 const FILTERS: ("all" | Status)[] = ["all", "review", "partial", "exception", "matched"];
-const COLUMNS: (Column<Transaction> & { isKey?: boolean })[] = [
-  { label: "Date", isKey: true, render: ({ date }) => date },
-  { label: "Transaction ID", render: ({ id }) => <code>{id}</code> },
-  { label: "Account", isKey: true, render: ({ account }) => account },
-  { label: "Other account", render: ({ counterAccount }) => counterAccount },
-  { label: "Type", render: ({ type }) => type },
-  { label: "Currency", render: ({ currency }) => currency },
-  { label: "Gross", isNumber: true, render: ({ netCents, feeCents }) => formatMoney(netCents + feeCents) },
-  { label: "Fee", isNumber: true, render: ({ feeCents }) => formatMoney(feeCents) },
-  { label: "Amount", isKey: true, isNumber: true, render: ({ netCents }) => formatMoney(netCents) },
-  { label: "Source", isKey: true, render: ({ source, line }) => <LineName line={line}>{source}</LineName> },
-  { label: "Reference", render: ({ reference }) => <code>{reference}</code> },
-  { label: "Batch", render: ({ batch }) => <code>{batch}</code> },
-  { label: "Confidence", isNumber: true, render: ({ confidence }) => confidence ? `${confidence}%` : "None" },
-  { label: "Status", isKey: true, render: ({ status }) => <StatusMark status={status} /> },
+/** Every field of a transaction, two to a cell, so that all of them fit without scrolling sideways. */
+const COLUMNS: (Column<Transaction> & { renderMore: (row: Transaction) => string })[] = [
+  { label: "Date", render: ({ date }) => date, renderMore: ({ type, currency }) => `${type}, ${currency}` },
+  { label: "Account", render: ({ account }) => account, renderMore: ({ counterAccount }) => `Other: ${counterAccount}` },
+  { label: "Amount", isNumber: true, stacked: "lead", render: ({ netCents }) => formatMoney(netCents), renderMore: ({ netCents, feeCents }) => feeCents > 0 ? `${formatMoney(netCents + feeCents)} less ${formatMoney(feeCents)} fee` : "No fee" },
+  { label: "Source", render: ({ source, line }) => <LineName line={line}>{source}</LineName>, renderMore: ({ reference, batch }) => [reference, batch].filter((value) => value !== "None").join(", ") || "No reference" },
+  { label: "Status", render: ({ status }) => <StatusMark status={status} />, renderMore: ({ confidence }) => confidence ? `${confidence}% sure` : "No confidence yet" },
 ];
-const KEY_COUNT = COLUMNS.filter(({ isKey }) => isKey).length + 1;
-const ALL_COUNT = COLUMNS.length + 1;
+const KEY_COUNT = 6;
+const ALL_COUNT = 15;
 
 export function TransactionsView() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -43,10 +35,16 @@ export function TransactionsView() {
   const rows = TRANSACTIONS.filter(({ status, description, id, reference }) =>
     (filter === "all" || status === filter) && [description, id, reference].some((value) => value.toLowerCase().includes(text)));
   const opened = TRANSACTIONS.find(({ id }) => id === openId);
-  const nameColumn: Column<Transaction> = {
+  const nameColumn: (typeof COLUMNS)[number] = {
     label: "Description",
     render: ({ id, description }) => <button type="button" className="tl-rowlink" data-row={id} onClick={() => setOpenId(id)}>{description}</button>,
+    renderMore: ({ id }) => id,
   };
+
+  const columns = [nameColumn, ...COLUMNS].map(({ render, renderMore, ...column }) => ({
+    ...column,
+    render: (row: Transaction) => density === "key" ? render(row) : <>{render(row)}<small className="tl-more">{renderMore(row)}</small></>,
+  }));
 
   const handleClose = () => {
     rootRef.current?.querySelector<HTMLButtonElement>(`[data-row="${openId}"]`)?.focus();
@@ -60,13 +58,13 @@ export function TransactionsView() {
         <div className="tl-chips" role="group" aria-label="Status">
           {FILTERS.map((option) => <button key={option} type="button" aria-pressed={option === filter} onClick={() => setFilter(option)}>{option === "all" ? "All" : getStatusLabel(option)}</button>)}
         </div>
-        <div className="tl-switch" role="group" aria-label="Columns">
+        <div className="tl-switch" role="group" aria-label="Fields">
           <button type="button" aria-pressed={density === "key"} onClick={() => setDensity("key")}>Key data<span>{KEY_COUNT}</span></button>
           <button type="button" aria-pressed={density === "all"} onClick={() => setDensity("all")}>All data<span>{ALL_COUNT}</span></button>
         </div>
       </div>
       <div className="tl-sheet" data-density={density}>
-        <DataTable caption="Transactions" columns={[nameColumn, ...COLUMNS.filter(({ isKey }) => isKey || density === "all")]} rows={rows} getKey={({ id }) => id} selectedKey={openId} />
+        <DataTable caption="Transactions" columns={columns} rows={rows} getKey={({ id }) => id} selectedKey={openId} />
         {rows.length === 0 && <p className="tl-empty">No transaction fits this search. Try another status or word.</p>}
       </div>
       {opened && <TransactionPanel key={opened.id} transaction={opened} onClose={handleClose} />}

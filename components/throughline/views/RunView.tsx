@@ -37,11 +37,11 @@ export function RunView({ reconciliationId = MAIN_RECONCILIATION_ID, onNavigate 
       </div>
       <dl className="tl-facts" aria-live="polite">{Object.entries(facts).map(([term, detail]) => <div key={term}><dt>{term}</dt><dd>{detail}</dd></div>)}</dl>
       <ol className="tl-waterfall" key={`${id}-${runCount}`}>
-        {rules.map(({ id: ruleId, name, detail, matched, milliseconds }, index) => {
+        {rules.map(({ id: ruleId, isAi, name, detail, matched, milliseconds }, index) => {
           const before = rules.slice(0, index).reduce((sum, rule) => sum + rule.matched, 0);
           return (
             <li key={ruleId}>
-              <span><strong>{name}</strong>{detail}</span>
+              <span><strong>{name}{isAi && <em className="tl-ai">AI</em>}</strong>{detail}</span>
               <span className="tl-track" aria-hidden="true"><i style={{ marginInlineStart: toPercent(before, total), width: toPercent(matched, total) }} /></span>
               <span><b>{formatCount(matched)}</b> matched in {milliseconds} ms</span>
               <span>{formatCount(total - before - matched)} left</span>
@@ -50,7 +50,7 @@ export function RunView({ reconciliationId = MAIN_RECONCILIATION_ID, onNavigate 
         })}
         {openCount > 0 && (
           <li data-people>
-            <span><strong>You decide</strong>Less than {LIMITS.matched}% sure</span>
+            <span><strong>You decide</strong>AI is less than {LIMITS.matched}% sure</span>
             <span className="tl-track" aria-hidden="true"><i style={{ marginInlineStart: toPercent(matchedCount, total), width: toPercent(openCount, total) }} /></span>
             <span><b>{openCount}</b> still open</span>
             {onNavigate ? <button type="button" className="tl-textlink" onClick={() => onNavigate("review", id)}>Review them</button> : <span>{toPercent(openCount, total)} of the run</span>}

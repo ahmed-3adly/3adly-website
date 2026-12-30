@@ -1,13 +1,6 @@
-import { getLineColor, type Line, type LineId } from "../lines";
+import { getLineColor, type Line } from "../lines";
+import { getBankIndex, type Bank } from "./books";
 
-export interface Bank {
-  id: string;
-  name: string;
-  detail: string;
-}
-
-const HOME_BANK: Record<LineId, string> = { cards: "operating", shop: "operating", app: "collections", invoices: "euro" };
-const FALLBACK_BANK: Partial<Record<LineId, string>> = { invoices: "collections" };
 const MAP = { width: 520, height: 340, nameX: 0, startX: 130, bankX: 350, booksX: 500, bundle: 9 };
 const PADDING = 44;
 const LINE_END = 310;
@@ -22,7 +15,7 @@ interface GrowingMapProps {
 
 /** Lines are sorted by the bank they end in, so routes never cross. */
 export function GrowingMap({ lines, banks, hasBooks }: GrowingMapProps) {
-  const toBankIndex = ({ id }: Line) => Math.max(0, [HOME_BANK[id], FALLBACK_BANK[id]].map((bankId) => banks.findIndex((bank) => bank.id === bankId)).find((index) => index >= 0) ?? 0);
+  const toBankIndex = ({ id }: Line) => getBankIndex(id, banks);
   const sorted = [...lines].sort((first, second) => toBankIndex(first) - toBankIndex(second));
   const toY = (index: number, count: number) => PADDING + ((index + 0.5) / count) * (MAP.height - PADDING);
   const label = `Map: ${lines.map(({ name }) => name).join(", ") || "no source yet"}${banks.length > 0 ? `, to ${banks.map(({ name }) => name).join(", ")}` : ""}${hasBooks ? " and the ledger" : ""}`;

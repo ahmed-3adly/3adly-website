@@ -38,11 +38,11 @@ export function ReconciliationsView({ onNavigate, newPairs = [], onAddPair }: Vi
       ]} />
       <DataTable<Row> caption="Reconciliations" rows={[...newPairs, ...RECONCILIATIONS]} getKey={({ a, b }) => `${a}-${b}`} columns={[
         { label: "Source A : Source B", render: (row) => hasRun(row) ? <button type="button" className="tl-rowlink" onClick={() => onNavigate?.("run", row.id)}><PairName {...row} /></button> : <PairName {...row} /> },
-        { label: "Runs", render: ({ frequency }) => frequency },
-        { label: "Last run", render: (row) => hasRun(row) ? row.lastRun : "Not yet" },
-        { label: "Matched", render: (row) => hasRun(row) && <MatchedShare reconciliation={row} /> },
-        { label: "Not explained", isNumber: true, render: (row) => hasRun(row) && formatMoney(row.unexplainedCents) },
-        { label: "Open", isNumber: true, render: (row) => hasRun(row) ? getOpenCount(row) : <StatusMark status="waiting" /> },
+        { label: "Runs", stacked: "labelled", render: ({ frequency }) => frequency },
+        { label: "Last run", stacked: "labelled", render: (row) => hasRun(row) ? row.lastRun : "Not yet" },
+        { label: "Matched", stacked: "lead", render: (row) => hasRun(row) && <MatchedShare reconciliation={row} /> },
+        { label: "Not explained", isNumber: true, stacked: "labelled", render: (row) => hasRun(row) && formatMoney(row.unexplainedCents) },
+        { label: "Open", isNumber: true, stacked: "labelled", render: (row) => hasRun(row) ? getOpenCount(row) : <StatusMark status="waiting" /> },
       ]} />
     </div>
   );

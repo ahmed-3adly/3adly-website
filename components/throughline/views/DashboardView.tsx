@@ -56,7 +56,7 @@ export function DashboardView({ onNavigate }: ViewProps) {
         <div className="tl-section-head"><h4>Data sources</h4><button type="button" className="tl-textlink" onClick={() => onNavigate?.("sources")}>All {SOURCES.length} sources</button></div>
         <DataTable caption="Data sources" rows={TOP_SOURCES} getKey={({ id }) => id} columns={[
           { label: "Source", render: ({ id }) => <SourceName id={id} /> },
-          { label: "Last sync", render: (source) => needsAttention(source) ? <StatusMark status={source.status} /> : source.sync },
+          { label: "Last sync", stacked: "lead", render: (source) => needsAttention(source) ? <StatusMark status={source.status} /> : source.sync },
         ]} />
       </section>
     </div>

@@ -9,6 +9,8 @@ const MS_PER_MATCH = { reference: 0.15, other: 2.4 };
 
 export interface RuleResult {
   id: string;
+  /** Equal references need no AI. Everything else does. */
+  isAi: boolean;
   name: string;
   detail: string;
   matched: number;
@@ -24,10 +26,10 @@ export function getRuleResults(reconciliation: Reconciliation): RuleResult[] {
     { id: "currency", name: "Exchange rate", detail: "Equal after conversion at the day’s rate", isUsed: currencyCents > 0, share: SHARES.currency },
   ].filter(({ isUsed }) => isUsed).map(({ id, name, detail, share }) => {
     const count = Math.round(matched * share);
-    return { id, name, detail, matched: count, milliseconds: Math.round(count * MS_PER_MATCH.other) };
+    return { id, isAi: true, name, detail, matched: count, milliseconds: Math.round(count * MS_PER_MATCH.other) };
   });
   const rest = matched - extras.reduce((sum, rule) => sum + rule.matched, 0);
-  return [{ id: "reference", name: "Same reference", detail: "Both sources carry the same ID", matched: rest, milliseconds: Math.round(rest * MS_PER_MATCH.reference) }, ...extras];
+  return [{ id: "reference", isAi: false, name: "Same reference", detail: "Both sources carry the same ID", matched: rest, milliseconds: Math.round(rest * MS_PER_MATCH.reference) }, ...extras];
 }
 
 /** What usually makes two kinds of source disagree. */

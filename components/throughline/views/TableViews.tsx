@@ -33,9 +33,9 @@ export function EntriesView() {
   return <Wrap><DataTable caption="Entries" rows={ENTRIES} getKey={({ id }) => id} columns={[
     { label: "Account", render: ({ account }) => account },
     { label: "Date", render: ({ date }) => date },
-    { label: "Entry", render: ({ id }) => <code>{id}</code> },
-    { label: "Debit", isNumber: true, render: ({ debit }) => debit > 0 && formatMoney(debit) },
-    { label: "Credit", isNumber: true, render: ({ credit }) => credit > 0 && formatMoney(credit) },
+    { label: "Entry", stacked: "labelled", render: ({ id }) => <code>{id}</code> },
+    { label: "Debit", isNumber: true, stacked: "labelled", render: ({ debit }) => debit > 0 && formatMoney(debit) },
+    { label: "Credit", isNumber: true, stacked: "labelled", render: ({ credit }) => credit > 0 && formatMoney(credit) },
   ]} /></Wrap>;
 }
 
@@ -43,8 +43,8 @@ export function ApiKeysView() {
   return <Wrap><DataTable caption="API keys" rows={API_KEYS} getKey={({ key }) => key} columns={[
     { label: "Name", render: ({ name }) => name },
     { label: "Key", render: ({ key }) => <code>{key}</code> },
-    { label: "Created", render: ({ created }) => created },
-    { label: "Last used", render: ({ used }) => used },
+    { label: "Created", stacked: "labelled", render: ({ created }) => created },
+    { label: "Last used", stacked: "labelled", render: ({ used }) => used },
     { label: "Status", render: ({ status }) => <StatusMark status={status} /> },
   ]} /></Wrap>;
 }
@@ -52,8 +52,8 @@ export function ApiKeysView() {
 export function UsersView() {
   return <Wrap><DataTable caption="Users" rows={USERS} getKey={({ name }) => name} columns={[
     { label: "Name", render: ({ name }) => name },
-    { label: "Role", render: ({ role }) => role },
-    { label: "Can", render: ({ access }) => access },
+    { label: "Role", stacked: "lead", render: ({ role }) => role },
+    { label: "Can", stacked: "labelled", render: ({ access }) => access },
     { label: "Status", render: ({ status }) => <StatusMark status={status} /> },
   ]} /></Wrap>;
 }
@@ -61,8 +61,8 @@ export function UsersView() {
 export function AuditView() {
   return <Wrap><DataTable caption="Audit log" rows={AUDIT} getKey={({ time, person }) => time + person} columns={[
     { label: "Action", render: ({ action }) => action },
-    { label: "On", render: ({ target }) => <code>{target}</code> },
-    { label: "By", render: ({ person }) => person },
+    { label: "On", stacked: "labelled", render: ({ target }) => <code>{target}</code> },
+    { label: "By", stacked: "labelled", render: ({ person }) => person },
     { label: "Time", render: ({ time }) => time },
   ]} /></Wrap>;
 }

@@ -6,11 +6,11 @@ export const FACTS = [
 ];
 
 export const FEATURES = [
-  { menu: "Dashboard", items: ["Map of every source", "Reconciliation status", "Ledger overview", "Source health"] },
-  { menu: "Accounts", items: ["Parent and sub accounts", "Starting balance", "Debit and credit", "Manual transactions"] },
+  { menu: "Dashboard", items: ["Map of every source", "Reconciliation status", "Ledger overview", "Source health", "Questions to the AI agent"] },
+  { menu: "Accounts", items: ["Parent and sub accounts", "Starting balance", "Debit and credit", "Manual transactions", "Built by the AI agent"] },
   { menu: "Ledger", items: ["Transactions", "Debit and credit entries", "Raw data", "Transaction log", "Filters and export"] },
   { menu: "Data sources", items: ["Bank accounts, many", "Payment providers", "ERP, ledger, database", "File upload and mapping", "API keys"] },
-  { menu: "Reconciliation", items: ["Any two sources", "One to one, one to many", "Partial and exceptions", "Rules and confidence", "Run audit"] },
+  { menu: "Reconciliation", items: ["Any two sources", "One to one, one to many", "Partial and exceptions", "AI matching and limits", "Run audit"] },
   { menu: "Organization", items: ["Users and roles", "Company profile", "Login and security", "Audit log"] },
 ];
 
@@ -18,8 +18,8 @@ export const DEBATES = [
   {
     topic: "Transaction tables",
     theirs: "The product manager wanted every field in the table.",
-    mine: "I argued for only the important data, because people compare rows and lose their place in a wide table.",
-    result: "The table keeps the fields people compare. Everything else opens beside the row.",
+    mine: "With real data that meant scrolling sideways to read one row. I defended the UX rule: people must compare rows without losing their place.",
+    result: "In this concept no table scrolls sideways. Key data shows what people compare. All data puts the other fields under them, and one click opens the full record.",
   },
   {
     topic: "The dashboard",
@@ -30,6 +30,7 @@ export const DEBATES = [
 ];
 
 export const CHANGES = [
+  { change: "Sample data became real client data", effect: "First I designed on sample data I could control. Then we ran demos with real clients, bank accounts and transactions. Data mapping and the changes below came from there." },
   { change: "Clients use several banks and providers", effect: "A reconciliation became a named pair: any Source A against any Source B, each with its own schedule and rules." },
   { change: "One deposit can hold many payments", effect: "Matching grew from one to one into one to many, then partial matches." },
   { change: "Clients connect in different ways", effect: "Bank connections, file uploads and API keys share one list and one status." },
@@ -38,7 +39,7 @@ export const CHANGES = [
 ];
 
 export const LESSONS = [
-  { title: "Prototype the argument", text: "We discussed table density for too long. A switch like the one on this page would have settled it on day one." },
+  { title: "Design with real data sooner", text: "My first tables looked clean because I chose what was in them. A real bank export in the first phase would have shown the problem early." },
   { title: "Meet the users earlier", text: "Most feedback reached me through the product manager. Two direct talks with finance users would have saved several rounds." },
   { title: "One screen, many states", text: "I drew matching as separate screens. Here it is one screen that handles every case." },
 ];

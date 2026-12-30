@@ -126,7 +126,7 @@ function getApproveLabel({ gap }: Match, difference: number): string {
 function Evidence({ match: { confidence, advice, signals } }: { match: Match }) {
   return (
     <div className="tl-evidence">
-      <h4>{confidence ? "Why this match" : "Why there is no match"}</h4>
+      <h4>{confidence ? "Why the AI suggests this" : "Why the AI found no match"}</h4>
       <p>{confidence ? `${confidence}% sure` : "No match"}<span>{advice}</span></p>
       <ul>
         {signals.map(({ label, detail, isPassed }) => (
