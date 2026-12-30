@@ -41,7 +41,7 @@ export default function RiseupCaseStudyPage() {
             <Image src="/work/riseup/logo-white.webp" alt="RiseUp Summit" width={720} height={327} priority className="w-[230px] h-auto" />
             <h1>A three-day summit in your pocket</h1>
             <p>RiseUp Summit runs three stages at the same time. I designed the app that helps people choose a session, find the stage and book a seat. The phone works, with the real 2023 program.</p>
-            <p className="ru-note">This is the 2022 app, rebuilt in code. The filter, the timeline and the overlap warnings are new: I designed them for this page.</p>
+            <p className="ru-note">This is the 2022 app, rebuilt in code. The filter, the timeline, the overlap warnings and the museum photo are new: I added them for this page.</p>
           </div>
           <EventPhone label="RiseUp app, working" />
         </div>

@@ -5,28 +5,30 @@ import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import Image from "next/image";
 
 const SUMMITS = [
-  { year: "2021", note: "The Pyramids and “Timeless Innovation”. Remade here with a photo from the event." },
-  { year: "2022", note: "Ten years of RiseUp. This is the original screen." },
+  { year: "2021", name: "RiseUp Summit ’21", theme: "Timeless Innovation", photo: "/work/riseup/intro-2021.webp", width: 698, height: 1512, hasTenYears: false, note: "The Pyramids of Giza. Remade here with a photo from the event." },
+  { year: "2022", name: "RiseUp Summit ’22", theme: "The Summit of the Decade", photo: "/work/riseup/venue-hall.webp", width: 960, height: 1280, hasTenYears: true, note: "The Grand Egyptian Museum. Remade here with a photo of the museum; the original had a photo of the crowd." },
 ] as const;
-type Year = (typeof SUMMITS)[number]["year"];
+type Summit = (typeof SUMMITS)[number];
 
 const REVEAL = { duration: 0.55, ease: [0.2, 0.8, 0.2, 1] } as const;
 
-function PyramidsIntro() {
+function SummitIntro({ summit }: { summit: Summit }) {
   return (
     <>
-      <Image src="/work/riseup/intro-2021.webp" width={698} height={1512} alt="" className="ru-intro-photo" />
+      <Image src={summit.photo} width={summit.width} height={summit.height} alt="" className="ru-intro-photo" />
       <svg viewBox="0 0 414 896" aria-hidden="true"><path d="M440 60 332 168l108 108M-40 520 50 630l-90 110" /></svg>
       <div className="ru-intro-text">
         <Image src="/work/riseup/logo-white.webp" width={720} height={327} alt="RiseUp Summit" />
-        <p><strong>RiseUp Summit ’21</strong>Timeless Innovation</p>
+        <p><strong>{summit.name}</strong>{summit.theme}</p>
       </div>
+      {summit.hasTenYears && <p className="ru-ten"><span>10</span>Years</p>}
     </>
   );
 }
 
 export function TwoIntros() {
-  const [year, setYear] = useState<Year>("2021");
+  const [year, setYear] = useState<Summit["year"]>("2021");
+  const active = SUMMITS.find((summit) => summit.year === year) ?? SUMMITS[0];
   return (
     <MotionConfig reducedMotion="user">
       <div className="ru-intros" role="group" aria-label="App intro for each summit">
@@ -36,11 +38,11 @@ export function TwoIntros() {
         <div className="ru-phone ru-intro">
           <AnimatePresence initial={false}>
             <motion.div key={year} className="ru-intro-screen" initial={{ clipPath: "inset(100% 0 0 0)" }} animate={{ clipPath: "inset(0% 0 0 0)" }} exit={{ opacity: 0.99 }} transition={REVEAL}>
-              {year === "2021" ? <PyramidsIntro /> : <Image src="/work/riseup/intro-2022.webp" width={414} height={896} alt="The 2022 intro: the RiseUp Summit logo, “The summit of the decade” and a large “10 years” over a photo of the crowd" className="ru-intro-original" />}
+              <SummitIntro summit={active} />
             </motion.div>
           </AnimatePresence>
         </div>
-        <p className="ru-intro-note" aria-live="polite">{SUMMITS.find((summit) => summit.year === year)?.note}</p>
+        <p className="ru-intro-note" aria-live="polite">{active.note}</p>
       </div>
     </MotionConfig>
   );
