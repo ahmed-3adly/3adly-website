@@ -82,25 +82,24 @@
   },
   {
     "id": "5",
-    "slug": "techfuz",
-    "title": "Techfuz",
-    "originalTitle": "RiseUp Summit",
+    "slug": "riseup-summit",
+    "title": "RiseUp Summit",
     "type": "Mobile / Event",
     "tags": [
       "Mobile",
       "Brand",
       "Interaction"
     ],
-    "year": "2022",
-    "heroImage": "/work/techfuz-hero.jpg",
-    "thumbnail": "/work/techfuz-thumb.jpg",
-    "overview": "Designed the official mobile companion app for RiseUp Summit — MENA's largest entrepreneurship and innovation event, bringing together 400+ speakers, 300+ startups, and 100+ investors in Cairo.",
-    "process": "Mapped the attendee journey from pre-event discovery to real-time navigation on the day. Designed an interactive agenda browser, speaker profiles, startup directory, and smart networking features to help thousands of attendees get the most out of the summit.",
-    "solution": "A vibrant, high-energy event app that served as the digital backbone of the summit. Attendees could browse sessions, connect with speakers and founders, and navigate the venue — all in one place.",
+    "year": "2021 to 2023",
+    "heroImage": "/work/riseup/thumbnail.webp",
+    "thumbnail": "/work/riseup/thumbnail.webp",
+    "overview": "The event app for RiseUp Summit in Cairo, on iPhone and Android, for two summits. People choose sessions, find the stage and book a seat.",
+    "process": "Worked with a project manager, a mobile developer and a backend developer. Tried three versions of the session page, and fitted one design to the limits of iOS and Android.",
+    "solution": "One color for each stage, a personal agenda, and small sessions that show how many seats are left.",
     "outcomes": [
-      "Thousands of active users during the event",
-      "Full agenda browsing and networking features",
-      "Zero downtime across multi-day event"
+      "Two summits with one design, 2021 and 2022",
+      "iPhone and Android",
+      "App icon and store pictures included"
     ]
   }
 ]
