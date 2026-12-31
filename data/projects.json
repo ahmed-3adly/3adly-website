@@ -19,6 +19,24 @@
     "outcomes": []
   },
   {
+    "id": "7",
+    "slug": "short-video",
+    "title": "Short films",
+    "type": "UGC, motion and AI video",
+    "tags": [
+      "AI video",
+      "UGC",
+      "Motion"
+    ],
+    "year": "2026",
+    "heroImage": "/work/short-video/thumbnail.webp",
+    "thumbnail": "/work/short-video/thumbnail.webp",
+    "overview": "16 short films in Arabic and English, the raw AI clips behind them, and what I changed when people stopped watching after two seconds.",
+    "process": "",
+    "solution": "",
+    "outcomes": []
+  },
+  {
     "id": "2",
     "slug": "fintech-platform",
     "title": "Throughline",
