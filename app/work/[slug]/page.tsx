@@ -6,7 +6,7 @@ import { CaseStudyLayout } from "@/components/work/CaseStudyLayout";
 import { FloatingNav } from "@/components/ui/FloatingNav";
 
 const projects = projectsData as Project[];
-const SLUGS_WITH_OWN_PAGE = ["alkoupon", "fintech-platform", "grosy-app", "riseup-summit", "music-rights-platform"];
+const SLUGS_WITH_OWN_PAGE = ["alkoupon", "fintech-platform", "grosy-app", "riseup-summit", "music-rights-platform", "campus-app"];
 
 export function generateStaticParams() {
   return projects

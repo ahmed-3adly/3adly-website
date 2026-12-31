@@ -4,8 +4,11 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
-  // The project was published as "techfuz" first, and that link was shared.
-  redirects: async () => [{ source: "/work/techfuz", destination: "/work/riseup-summit", permanent: true }],
+  // Both pages were public before, so old links still need a place to go.
+  redirects: async () => [
+    { source: "/work/techfuz", destination: "/work/riseup-summit", permanent: true },
+    { source: "/work/auc-student-app", destination: "/#work", permanent: true },
+  ],
 };
 
 export default nextConfig;
