@@ -19,7 +19,7 @@ export function RawWall() {
           <li key={id}>
             <div>
               {isOpen
-                ? <video src={src} poster={poster} autoPlay playsInline data-film onPlay={(e) => document.querySelectorAll<HTMLVideoElement>("video[data-film]").forEach((video) => { if (video !== e.currentTarget) video.pause(); })} onEnded={() => setOpenId(null)} aria-label={`${title}, raw clip with its own sound`} />
+                ? <video src={src} poster={poster} autoPlay muted playsInline data-film onPlay={(e) => document.querySelectorAll<HTMLVideoElement>("video[data-film]").forEach((video) => { if (video !== e.currentTarget) video.pause(); })} onEnded={() => setOpenId(null)} aria-label={`${title}, raw clip without sound`} />
                 : <Image src={poster} alt="" width={360} height={640} sizes="(min-width: 1024px) 200px, 45vw" />}
               <button type="button" onClick={() => setOpenId(isOpen ? null : id)} aria-label={`${isOpen ? "Close" : "Play"} the raw clip of ${title}`}>{isOpen ? <X size={20} aria-hidden="true" /> : <Play size={20} aria-hidden="true" />}</button>
             </div>

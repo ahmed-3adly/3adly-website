@@ -2,7 +2,7 @@ export const FACTS = [
   { term: "What", detail: "15 short films for AlKoupon, my coupon website for the Gulf, and one film for Extreme Solution, a software company." },
   { term: "When", detail: "October to December 2026." },
   { term: "What I did", detail: "Ideas, scripts, direction, choosing the takes, edit and motion." },
-  { term: "Tools", detail: "Seedance and Veo for the clips with people, Nano Banana for the drawings, ElevenLabs for voices and music. The motion is code, written with Claude in Remotion." },
+  { term: "Tools", detail: "Seedance and Veo for the clips with people, Nano Banana for the drawings, ElevenLabs for voices, music and lip sync. The motion is code, written with Claude in Remotion." },
   { term: "The people", detail: "Made with AI. No real person appears in the films for AlKoupon, and no one here is a real customer." },
   { term: "The brands", detail: "They are offers on AlKoupon. They are not my clients." },
 ];
@@ -10,7 +10,7 @@ export const FACTS = [
 export interface RawClip { id: string; title: string; note: string }
 
 export const RAW_CLIPS: RawClip[] = [
-  { id: "dkny-alya", title: "DKNY, the beige bag", note: "The first half of the film, before the cards." },
+  { id: "dkny-alya", title: "DKNY, the beige bag", note: "Count the hands after second 12. I covered this part in the film." },
   { id: "honor", title: "HONOR 600", note: "The orange phone is the real color of the product." },
   { id: "eyewa", title: "Eyewa", note: "She moves closer three times. That was in the plan." },
   { id: "kashta", title: "Noon, the broken tent", note: "The phone screen is empty here. The real one goes in later." },
@@ -20,7 +20,7 @@ export const RAW_CLIPS: RawClip[] = [
 
 export const UGC_RULES = [
   { title: "Both hands on the bag", text: "An earlier film had a selfie shot, and it gave the creator three hands. Since then the phone stands on a tripod and both hands hold the product." },
-  { title: "No prices in the speech", text: "AI voices read numbers badly. The creator talks about the bag, and the price is a card that I add." },
+  { title: "A new voice", text: "The picture was good, but the voice in the clip said simple Arabic words wrong. I made every line again with a Saudi AI voice, then a lip sync tool moved her mouth to match." },
   { title: "Only what you can see", text: "She can say the gold looks good on black. She can never say she used it for a week, or that she saved money." },
   { title: "Check the small letters", text: "The DKNY logo came out mirrored, twice. I flipped the whole clip, and it reads right. That cost nothing. A new clip would have." },
 ];

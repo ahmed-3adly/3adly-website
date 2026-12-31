@@ -47,7 +47,7 @@ export default function ShortVideoCaseStudyPage() {
         </header>
 
         <FilmRoom />
-        <p className="vf-hint">Three films have a second button that shows the raw clip at the same moment. The room is a plain gray on purpose. A colored background changes how you see the colors in a film.</p>
+        <p className="vf-hint">Three films have a second button that shows the raw clip at the same moment, without sound. The room is a plain gray on purpose. A colored background changes how you see the colors in a film.</p>
 
         <dl className="vf-facts">
           {FACTS.map(({ term, detail }) => <div key={term}><dt>{term}</dt><dd>{detail}</dd></div>)}
@@ -57,7 +57,7 @@ export default function ShortVideoCaseStudyPage() {
           <StayedChart />
         </Reel>
 
-        <Reel title="From a raw clip to a film" intro="The clip on the left is what the AI gave me. Everything a buyer needs comes after it: the country, the price, the code and the words. Press play and watch both.">
+        <Reel title="From a raw clip to a film" intro="The clip on the left is what the AI gave me. Everything a buyer needs comes after it: a new voice, the country, the price and the code. Press play and watch both.">
           <Player title={CONNIE.title} seconds={CONNIE.seconds} final={getMedia(CONNIE.id)} raw={getMedia(CONNIE.id, "raw")} isSideBySide>
             <h3 className="font-syne">What I asked for</h3>
             <blockquote>
@@ -71,7 +71,7 @@ export default function ShortVideoCaseStudyPage() {
           </ul>
         </Reel>
 
-        <Reel title="Six more raw clips" intro="No cards, no words and no music from me. Press play to hear the voices as they came.">
+        <Reel title="Six more raw clips" intro="No cards, no words and no sound. This is only the picture that the AI gave me.">
           <RawWall />
         </Reel>
 
