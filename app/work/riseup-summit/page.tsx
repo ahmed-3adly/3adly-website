@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -16,16 +15,15 @@ import { StoreShelf } from "@/components/riseup/story/StoreShelf";
 import { TwoIntros } from "@/components/riseup/story/TwoIntros";
 import { FloatingNav } from "@/components/ui/FloatingNav";
 import projects from "@/data/projects.json";
+import { poppins } from "@/lib/fonts/poppins";
 import "@/components/riseup/riseup.css";
-
-const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-poppins", display: "swap" });
 
 const SLUG = "riseup-summit";
 const LINKEDIN_URL = "https://www.linkedin.com/in/3adly/";
 const NEXT_PROJECT = projects[(projects.findIndex(({ slug }) => slug === SLUG) + 1) % projects.length];
 
 export const metadata: Metadata = {
-  title: "RiseUp Summit, event app case study — Ahmed Adly",
+  title: "RiseUp Summit, event app case study | Ahmed Adly",
   description: "How I designed the RiseUp Summit app for iPhone and Android, for two summits: clear stages, a smarter filter, limited seats and a working version with the real 2023 program.",
 };
 

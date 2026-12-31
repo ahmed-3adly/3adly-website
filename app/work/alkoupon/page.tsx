@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Baloo_Bhaijaan_2, Lalezar } from "next/font/google";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import {
@@ -13,17 +12,15 @@ import { alkouponTheme } from "@/components/alkoupon/tokens";
 import { Section } from "@/components/grosy/case-study/Section";
 import { FloatingNav } from "@/components/ui/FloatingNav";
 import projects from "@/data/projects.json";
+import { baloo, lalezar } from "@/lib/fonts/alkoupon";
 import "@/components/alkoupon/alkoupon.css";
-
-const baloo = Baloo_Bhaijaan_2({ subsets: ["arabic", "latin"], variable: "--font-baloo", display: "swap", preload: false });
-const lalezar = Lalezar({ subsets: ["arabic", "latin"], weight: "400", variable: "--font-lalezar", display: "swap", preload: false });
 
 const SLUG = "alkoupon";
 const NEXT_PROJECT = projects[(projects.findIndex(({ slug }) => slug === SLUG) + 1) % projects.length];
 const BUTTON = "inline-flex items-center gap-2 min-h-12 px-6 rounded-full text-copy font-semibold focus-visible:outline-2 focus-visible:outline-offset-4";
 
 export const metadata: Metadata = {
-  title: "AlKoupon, a shopping website in Arabic and English — Ahmed Adly",
+  title: "AlKoupon, a shopping website in Arabic and English | Ahmed Adly",
   description: "How a live shopping website for six Gulf countries helps people find an offer, trust it and use it, and what the same ideas can do for an online store.",
 };
 
@@ -120,7 +117,7 @@ export default function AlkouponCaseStudyPage() {
           <p className="mt-4 text-sm text-fg-secondary">Early concepts, with sample numbers.</p>
         </Section>
 
-        <Section number="09" label="Design system" title="One set of parts for every page" intro="Colours, type and components are decided once and used everywhere. New pages come together faster, and Arabic and English always match.">
+        <Section id="design-system" number="09" label="Design system" title="One set of parts for every page" intro="Colours, type and components are decided once and used everywhere. New pages come together faster, and Arabic and English always match.">
           <DesignSystem />
         </Section>
 

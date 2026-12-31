@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Alexandria } from "next/font/google";
 
 import { FloatingNav } from "@/components/ui/FloatingNav";
 import { AppIcon } from "@/components/grosy/AppIcon";
@@ -20,9 +19,9 @@ import { WidgetShowcase } from "@/components/grosy/case-study/WidgetShowcase";
 import { GrosyPhone } from "@/components/grosy/GrosyPhone";
 import { grosyTheme } from "@/components/grosy/tokens";
 import projects from "@/data/projects.json";
+import { alexandria } from "@/lib/fonts/alexandria";
 import "@/components/grosy/grosy.css";
 
-const alexandria = Alexandria({ subsets: ["arabic", "latin"], variable: "--font-grosy", display: "swap" });
 const SLUG = "grosy-app";
 const NEXT_PROJECT = projects[(projects.findIndex(({ slug }) => slug === SLUG) + 1) % projects.length];
 const ICON_SIZES = [96, 60, 40, 24];
@@ -39,7 +38,7 @@ const NEXT_TESTS = [
 ];
 
 export const metadata: Metadata = {
-  title: "Grosy, a bilingual grocery app concept — Ahmed Adly",
+  title: "Grosy, a bilingual grocery app concept | Ahmed Adly",
   description: "A concept grocery app for Kuwait in Arabic and English, with honest stock, totals and delivery times. Includes a working prototype.",
 };
 

@@ -1,0 +1,41 @@
+/* Every size on the home page comes from here. scripts/home-check.js fails a page that uses any other value. */
+.hm {
+  /* Space: steps of 8, with 4 and 12 for parts that belong together. */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
+
+  /* Type: 18px reading size, each step is 1.25 times the one before. */
+  --t-small: 16px; --t-body: 18px; --t-lead: 22px; --t-3: 28px; --t-4: 35px; --t-5: 44px; --t-6: 55px; --t-7: 69px;
+
+  /* Colour: quiet neutrals of one green hue, deep green only for action and the end of the page, yellow only for the email button and
+     the dots of the logo. Everything else that is colourful is a project, so the work is what people see. */
+  --paper: #f3f6f3; --tint: #e2ebe4; --line: #c9d5cd; --line-strong: #a9bbb0; --ink: #11211a; --body: #33463d;
+  --leaf: #0b6143; --leaf-deep: #084a33; --on-leaf: #ffffff; --white: #ffffff; --leaf-line: #8fbfac; --sun: #fdc83a; --sun-light: #ffd968;
+
+  --r-small: 12px; --r-large: 24px;
+  --quick: 160ms; --slow: 620ms; --glide: cubic-bezier(.22, 1, .36, 1);
+
+  /* One grid of 12 columns holds every section, so all left edges line up. */
+  --side: var(--s6); --gutter: var(--s6); --section: var(--s10);
+  /* The inner edge of every coloured panel. */
+  --pad: var(--s7);
+}
+/* A part in the other language carries its own lang, so it gets its own sizes too. */
+.hm:lang(en), .hm [lang="en"] {
+  --size-h1: var(--t-7); --size-h2: var(--t-6); --size-stage: var(--t-5); --size-h3: var(--t-3); --size-lead: var(--t-lead);
+  --lh-title: 1.1; --lh-small-title: 1.25; --lh-lead: 1.5; --lh-body: 1.6; --track: -.03em;
+}
+/* Alexandria is wider and taller than General Sans: one step smaller looks equal, and its dots need taller lines. */
+.hm:lang(ar), .hm [lang="ar"] {
+  --size-h1: var(--t-6); --size-h2: var(--t-5); --size-stage: var(--t-4); --size-h3: var(--t-lead); --size-lead: var(--t-body);
+  --lh-title: 1.4; --lh-small-title: 1.5; --lh-lead: 1.85; --lh-body: 1.85; --track: 0;
+}
+@media (max-width: 1080px) {
+  .hm { --section: var(--s9); --pad: var(--s6); }
+  .hm:lang(en), .hm [lang="en"] { --size-h1: var(--t-5); --size-h2: var(--t-4); --size-stage: var(--t-4); --size-lead: var(--t-body); --lh-lead: 1.6; }
+  .hm:lang(ar), .hm [lang="ar"] { --size-h1: var(--t-4); --size-h2: var(--t-3); --size-stage: var(--t-3); }
+}
+@media (max-width: 860px) {
+  .hm { --side: var(--s5); --gutter: var(--s3); --section: var(--s8); --pad: var(--s5); }
+}
+/* The smallest phones: two long Arabic words must still fit on one line. */
+@media (max-width: 340px) { .hm:lang(ar) { --size-h1: var(--t-3); } }

@@ -1,5 +1,5 @@
 export const FACTS = [
-  { term: "Role", detail: "The only designer. I worked directly with the founder, the product manager and the developers." },
+  { term: "Role", detail: "Product designer. I worked directly with the founder, the product manager and the developers." },
   { term: "Time", detail: "Almost 1 year and 2 months, in phases, from start to launch" },
   { term: "Scope", detail: "150+ screens, an admin panel and a design system" },
   { term: "Status", detail: "The original is live with pilot customers. This is a concept version with a new name, brand and sample data, because the client’s product is private." },

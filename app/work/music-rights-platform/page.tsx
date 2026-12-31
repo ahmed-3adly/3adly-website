@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { ArrowRight } from "lucide-react";
 
 import { DeskProvider } from "@/components/runout/DeskProvider";
@@ -16,17 +15,15 @@ import { SystemBoard } from "@/components/runout/story/SystemBoard";
 import { Workspace } from "@/components/runout/Workspace";
 import { FloatingNav } from "@/components/ui/FloatingNav";
 import projects from "@/data/projects.json";
+import { plex, plexArabic } from "@/lib/fonts/plex";
 import "@/components/runout/runout.css";
-
-const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex", display: "swap" });
-const plexArabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500"], variable: "--font-plex-arabic", display: "swap" });
 
 const SLUG = "music-rights-platform";
 const LINKEDIN_URL = "https://www.linkedin.com/in/3adly/";
 const NEXT_PROJECT = projects[(projects.findIndex(({ slug }) => slug === SLUG) + 1) % projects.length];
 
 export const metadata: Metadata = {
-  title: "Runout, music rights platform case study — Ahmed Adly",
+  title: "Runout, music rights platform case study | Ahmed Adly",
   description: "How I designed the system a music company uses to manage artists, songs and rights, send them to stores, and fix a refused release in one place. With a working product to try.",
 };
 

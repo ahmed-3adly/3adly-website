@@ -16,7 +16,19 @@
     "overview": "A shopping website for six Gulf countries, in Arabic and English. Built to help people find an offer, trust it and use it.",
     "process": "",
     "solution": "",
-    "outcomes": []
+    "outcomes": [],
+    "card": {
+      "en": {
+        "name": "AlKoupon",
+        "fact": "Helps people in six Gulf countries pay less when they shop online.",
+        "time": "2026"
+      },
+      "ar": {
+        "name": "الكوبون",
+        "fact": "يساعد الناس في ست دول خليجية على الشراء بسعر أقل.",
+        "time": "2026"
+      }
+    }
   },
   {
     "id": "7",
@@ -34,15 +46,26 @@
     "overview": "16 short films in Arabic and English, the raw AI clips behind them, and what I changed when people stopped watching after two seconds.",
     "process": "",
     "solution": "",
-    "outcomes": []
+    "outcomes": [],
+    "card": {
+      "en": {
+        "name": "Short films",
+        "fact": "Ads and stories I made with AI, in Arabic and English. 16 so far.",
+        "time": "2026"
+      },
+      "ar": {
+        "name": "أفلام قصيرة",
+        "fact": "إعلانات وقصص صنعتها بالذكاء الاصطناعي، بالعربي والإنجليزي. 16 حتى الآن.",
+        "time": "2026"
+      }
+    }
   },
   {
     "id": "2",
     "slug": "fintech-platform",
     "title": "Throughline",
-    "type": "Concept / Web platform / Fintech",
+    "type": "Web platform / Fintech / Real product, name changed",
     "tags": [
-      "Concept",
       "Fintech",
       "Design System"
     ],
@@ -52,15 +75,26 @@
     "overview": "A platform where AI compares any two money sources, across several bank accounts, and explains to finance teams why they disagree.",
     "process": "",
     "solution": "",
-    "outcomes": []
+    "outcomes": [],
+    "card": {
+      "en": {
+        "name": "Throughline",
+        "fact": "Shows a company where its money is, with AI matching the accounts. Real product, new name.",
+        "time": "14 months"
+      },
+      "ar": {
+        "name": "Throughline",
+        "fact": "يعرّف الشركة أين أموالها، والذكاء الاصطناعي يطابق الحسابات. منتج حقيقي باسم جديد.",
+        "time": "14 شهرا"
+      }
+    }
   },
   {
     "id": "6",
     "slug": "music-rights-platform",
     "title": "Runout",
-    "type": "Concept / Web platform / Music",
+    "type": "Web platform / Music / Real product, name changed",
     "tags": [
-      "Concept",
       "Music",
       "Design System"
     ],
@@ -70,7 +104,19 @@
     "overview": "The system behind a music catalog: artists, songs and rights in one place, sent to every store, with a clear reason when a store says no.",
     "process": "",
     "solution": "",
-    "outcomes": []
+    "outcomes": [],
+    "card": {
+      "en": {
+        "name": "Runout",
+        "fact": "One place for a music company to send its songs to every store. Real product, new name.",
+        "time": "2021 to 2026"
+      },
+      "ar": {
+        "name": "Runout",
+        "fact": "مكان واحد ترسل منه شركة موسيقى أغانيها إلى كل المتاجر. منتج حقيقي باسم جديد.",
+        "time": "من 2021 إلى 2026"
+      }
+    }
   },
   {
     "id": "3",
@@ -88,7 +134,19 @@
     "overview": "A university app that joins twelve services: buses, bikes, food, events, a map and one wallet that pays for all of them.",
     "process": "",
     "solution": "",
-    "outcomes": []
+    "outcomes": [],
+    "card": {
+      "en": {
+        "name": "Campus",
+        "fact": "Buses, food, maps and more: 12 campus services in one app, with over 10,000 downloads. Real app, new name.",
+        "time": "3 years"
+      },
+      "ar": {
+        "name": "Campus",
+        "fact": "المواصلات والأكل والخريطة وغيرها: 12 خدمة جامعية في تطبيق واحد، وأكثر من 10,000 تحميل. تطبيق حقيقي باسم جديد.",
+        "time": "3 سنوات"
+      }
+    }
   },
   {
     "id": "4",
@@ -108,8 +166,20 @@
     "solution": "A coded, bilingual prototype with guest checkout, an editable usual basket, product pages with nutrition, ingredients and allergens, home and lock screen widgets, and a small design system.",
     "outcomes": [
       "Working prototype in Arabic and English",
-      "9 taps for a new guest to order three items, 3 for a returning shopper, counted in the prototype"
-    ]
+      "9 taps for a new guest to order three items, 3 for a returning shopper, counted in the prototype"
+    ],
+    "card": {
+      "en": {
+        "name": "Grosy",
+        "fact": "My idea for a grocery app in Kuwait. Drag the line and watch the screen change its language.",
+        "time": "2026"
+      },
+      "ar": {
+        "name": "جروسي",
+        "fact": "فكرتي لتطبيق بقالة في الكويت. اسحب الخط وشاهد الشاشة تغيّر لغتها.",
+        "time": "2026"
+      }
+    }
   },
   {
     "id": "5",
@@ -131,6 +201,18 @@
       "Two summits with one design, 2021 and 2022",
       "iPhone and Android",
       "App icon and store pictures included"
-    ]
+    ],
+    "card": {
+      "en": {
+        "name": "RiseUp Summit",
+        "fact": "Helped visitors find the right talk and book a seat, at two summits in Cairo.",
+        "time": "2021 to 2023"
+      },
+      "ar": {
+        "name": "قمة رايز أب",
+        "fact": "ساعد الزوار على إيجاد الجلسة المناسبة وحجز مقعد، في قمتين بالقاهرة.",
+        "time": "من 2021 إلى 2023"
+      }
+    }
   }
 ]

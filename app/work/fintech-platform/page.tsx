@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Barlow } from "next/font/google";
 import { ArrowRight } from "lucide-react";
 
 import { Assistant } from "@/components/throughline/Assistant";
@@ -19,16 +18,15 @@ import { TransactionsView } from "@/components/throughline/views/TransactionsVie
 import { Workspace } from "@/components/throughline/Workspace";
 import { FloatingNav } from "@/components/ui/FloatingNav";
 import projects from "@/data/projects.json";
+import { barlow } from "@/lib/fonts/barlow";
 import "@/components/throughline/throughline.css";
-
-const barlow = Barlow({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-barlow", display: "swap" });
 
 const SLUG = "fintech-platform";
 const LINKEDIN_URL = "https://www.linkedin.com/in/3adly/";
 const NEXT_PROJECT = projects[(projects.findIndex(({ slug }) => slug === SLUG) + 1) % projects.length];
 
 export const metadata: Metadata = {
-  title: "Throughline, fintech case study — Ahmed Adly",
+  title: "Throughline, fintech case study | Ahmed Adly",
   description: "How I designed a platform where AI reconciles any two money sources across several bank accounts: the money flow, the hard decisions, the disagreements and a working product to try.",
 };
 

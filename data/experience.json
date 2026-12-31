@@ -1,30 +1,67 @@
 [
   {
     "id": "1",
-    "role": "Product Designer",
+    "role": "Senior Product Designer",
     "company": "Extreme Solution",
-    "yearRange": "Sep 2018 - Present",
-    "description": "Collaborated directly with leadership to prototype and deliver UI/UX experiences through a lean, iterative design process."
+    "yearRange": "Sep 2018 to now",
+    "description": "I design apps, platforms and websites for the company’s clients, from the first sketch to launch.",
+    "ar": {
+      "role": "مصمم منتجات أول",
+      "company": "Extreme Solution",
+      "yearRange": "منذ 2018",
+      "description": "أصمّم تطبيقات ومنصات ومواقع لعملاء الشركة، من أول رسمة حتى الإطلاق."
+    }
   },
   {
     "id": "2",
     "role": "UX Director",
-    "company": "DotMSR (Digital Publishing)",
-    "yearRange": "Jan 2017 - Jan 2018",
-    "description": "Led the UX team in making strategic design decisions and organizing projects related to core functions and new features."
+    "company": "Dotmsr",
+    "yearRange": "Jan 2017 to Jan 2018",
+    "description": "Our news site had 2.9 million users a month. We turned it into ten sites that share one design system.",
+    "ar": {
+      "role": "مدير تجربة المستخدم",
+      "company": "دوت مصر",
+      "yearRange": "من 2017 إلى 2018",
+      "description": "كان لموقعنا الإخباري 2.9 مليون مستخدم في الشهر. حوّلناه إلى عشرة مواقع بنظام تصميم واحد."
+    }
   },
   {
     "id": "3",
     "role": "UX Designer",
-    "company": "DotMSR (Digital Publishing)",
-    "yearRange": "Dec 2015 - Jan 2017",
-    "description": "Solved complex design problems by removing constraints and applying broad design thinking."
+    "company": "Dotmsr",
+    "yearRange": "Dec 2015 to Jan 2017",
+    "description": "This is where I moved from code to design.",
+    "ar": {
+      "role": "مصمم تجربة المستخدم",
+      "company": "دوت مصر",
+      "yearRange": "من 2015 إلى 2017",
+      "description": "هنا انتقلت من الكود إلى التصميم."
+    }
   },
   {
     "id": "4",
-    "role": "UI/UX Designer",
-    "company": "Zmaxmedia Design Studio",
-    "yearRange": "Aug 2007 - Dec 2010",
-    "description": "Produced powerful and easy-to-use user interfaces and attractive user experiences."
+    "role": "UI Developer",
+    "company": "EgyWeb, Smart Press, Safa Soft, Zmaxmedia",
+    "yearRange": "2011 to 2015",
+    "description": "This is where I learned what can really be built.",
+    "ar": {
+      "role": "مطور واجهات",
+      "company": "EgyWeb، Smart Press، Safa Soft، Zmaxmedia",
+      "yearRange": "من 2011 إلى 2015",
+      "description": "هنا تعلمت ما الذي يمكن تنفيذه فعلا."
+    }
+  },
+  {
+    "id": "5",
+    "role": "Co-founder and UI Developer",
+    "company": "Zmaxmedia",
+    "yearRange": "Aug 2007 to Dec 2010",
+    "description": "I opened a small web studio with a friend.",
+    "ar": {
+      "role": "شريك مؤسس ومطور واجهات",
+      "company": "Zmaxmedia",
+      "yearRange": "من 2007 إلى 2010",
+      "description": "فتحت استوديو ويب صغيرا مع صديق."
+    }
   }
 ]

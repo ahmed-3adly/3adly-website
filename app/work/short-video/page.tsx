@@ -24,7 +24,7 @@ const BANK = getFilm("bank-code");
 const COMPANY = getFilm("extreme-solution");
 
 export const metadata: Metadata = {
-  title: "Short films with AI, UGC and motion case study — Ahmed Adly",
+  title: "Short films with AI, UGC and motion case study | Ahmed Adly",
   description: "16 short films in Arabic and English, the raw AI clips behind them, the versions I dropped, and what I changed when people stopped watching after two seconds.",
 };
 

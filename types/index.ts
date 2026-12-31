@@ -1,3 +1,9 @@
+export interface ProjectCardText {
+  name: string;
+  fact: string;
+  time: string;
+}
+
 export interface Project {
   id: string;
   slug: string;
@@ -13,15 +19,20 @@ export interface Project {
   solution: string;
   outcomes: string[];
   lede?: string;
+  card: { en: ProjectCardText; ar: ProjectCardText };
   caseStudy?: CaseStudyContent;
 }
 
-export interface Experience {
-  id: string;
+export interface ExperienceText {
   role: string;
   company: string;
   yearRange: string;
   description: string;
+}
+
+export interface Experience extends ExperienceText {
+  id: string;
+  ar: ExperienceText;
 }
 
 export interface CaseStudyAtGlance {

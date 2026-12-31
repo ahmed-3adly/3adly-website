@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Onest } from "next/font/google";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -20,16 +19,15 @@ import { SharedParts } from "@/components/campus/story/SharedParts";
 import { Wireframes } from "@/components/campus/story/Wireframes";
 import { FloatingNav } from "@/components/ui/FloatingNav";
 import projects from "@/data/projects.json";
+import { onest } from "@/lib/fonts/onest";
 import "@/components/campus/campus.css";
-
-const onest = Onest({ subsets: ["latin"], variable: "--font-onest", display: "swap" });
 
 const SLUG = "campus-app";
 const LINKEDIN_URL = "https://www.linkedin.com/in/3adly/";
 const NEXT_PROJECT = projects[(projects.findIndex(({ slug }) => slug === SLUG) + 1) % projects.length];
 
 export const metadata: Metadata = {
-  title: "Campus, a university app case study — Ahmed Adly",
+  title: "Campus, a university app case study | Ahmed Adly",
   description: "How twelve campus services became one app: buses, bikes, food, events, a map and a wallet that work together. With a working phone to try.",
 };
 
