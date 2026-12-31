@@ -13,14 +13,12 @@ import { Sources } from "@/components/riseup/story/Sources";
 import { StageTries } from "@/components/riseup/story/StageTries";
 import { StoreShelf } from "@/components/riseup/story/StoreShelf";
 import { TwoIntros } from "@/components/riseup/story/TwoIntros";
-import { FloatingNav } from "@/components/ui/FloatingNav";
-import projects from "@/data/projects.json";
 import { poppins } from "@/lib/fonts/poppins";
+import { NextProject } from "@/components/work/NextProject";
 import "@/components/riseup/riseup.css";
 
 const SLUG = "riseup-summit";
 const LINKEDIN_URL = "https://www.linkedin.com/in/3adly/";
-const NEXT_PROJECT = projects[(projects.findIndex(({ slug }) => slug === SLUG) + 1) % projects.length];
 
 export const metadata: Metadata = {
   title: "RiseUp Summit, event app case study | Ahmed Adly",
@@ -30,7 +28,6 @@ export const metadata: Metadata = {
 export default function RiseupCaseStudyPage() {
   return (
     <main className={`ru ${poppins.variable} min-h-screen bg-bg-canvas`}>
-      <FloatingNav />
       <header className="ru-hero">
         <Image src="/work/riseup/venue-hall.webp" alt="" width={960} height={1280} priority className="ru-hero-photo" />
         <svg className="ru-chevrons" viewBox="0 0 400 620" aria-hidden="true"><path d="M390 20 120 310l270 290M480 20 210 310l270 290" /></svg>
@@ -45,8 +42,8 @@ export default function RiseupCaseStudyPage() {
         </div>
       </header>
 
-      <div className="mx-auto max-w-[1180px] px-3 md:px-6 pt-16 pb-32 space-y-6 md:space-y-10">
-        <dl className="px-3 pb-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="mx-auto max-w-[1240px] px-3 min-[861px]:px-8 pt-16 pb-24 space-y-6 md:space-y-10">
+        <dl className="px-3 min-[861px]:px-0 pb-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {FACTS.map(({ term, detail }) => <div key={term}><dt className="text-fg-secondary text-sm">{term}</dt><dd className="mt-2 text-fg-primary text-copy leading-relaxed text-pretty">{detail}</dd></div>)}
         </dl>
 
@@ -90,14 +87,7 @@ export default function RiseupCaseStudyPage() {
 
         <Sources />
 
-        <Link href={`/work/${NEXT_PROJECT.slug}`} className="group flex items-center justify-between gap-6 px-8 py-7 md:px-14 rounded-[20px] bg-bg-surface text-fg-primary">
-          <span>
-            <span className="block text-sm text-fg-secondary">Next project</span>
-            <span className="mt-1 block font-syne font-bold text-2xl group-hover:underline underline-offset-4">{NEXT_PROJECT.title}</span>
-            <span className="block mt-1 text-sm text-fg-secondary">{NEXT_PROJECT.type}</span>
-          </span>
-          <ArrowRight size={24} aria-hidden="true" className="shrink-0" />
-        </Link>
+        <NextProject after={SLUG} />
       </div>
     </main>
   );

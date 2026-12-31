@@ -291,7 +291,8 @@ section > .cp-title { margin-bottom: 8px; }
 
 /* The page around the app */
 .cp-hero { background: var(--cp-blue); color: #fff; font-family: var(--cp-face); }
-.cp-hero-in { display: grid; gap: 40px; max-width: 1180px; margin-inline: auto; padding: 120px 24px 72px; }
+.cp-hero-in { display: grid; gap: 40px; max-width: 1240px; margin-inline: auto; padding: 72px 24px; }
+@media (min-width: 861px) { .cp-hero-in { padding-inline: 32px; } }
 .cp-hero h1 { max-width: 11ch; font-size: clamp(2.75rem, 7vw, 5.5rem); font-weight: 600; letter-spacing: -0.055em; line-height: 0.98; text-wrap: balance; }
 .cp-name { display: flex; align-items: center; gap: 10px; margin-bottom: 26px; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; }
 .cp-hero-text > p:not(.cp-name) { max-width: 44ch; margin-top: 24px; font-size: 1.125rem; line-height: 1.55; text-wrap: pretty; }
@@ -360,7 +361,7 @@ section > .cp-title { margin-bottom: 8px; }
 .cp-kept { display: grid; gap: 28px; }
 .cp-kept h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; }
 .cp-kept p { margin-top: 8px; line-height: 1.6; text-wrap: pretty; }
-@media (max-width: 767px) { .cp-hero-in, .cp-section { padding-inline: 12px; } .cp-hero-text, .cp-section-text { padding-inline: 8px; } }
+@media (max-width: 767px) { .cp-hero-in, .cp-section { padding-inline: 12px; } .cp-hero-text { padding-inline: 12px; } .cp-section-text { padding-inline: 8px; } }
 @media (min-width: 768px) {
   .cp-section { padding: 64px 56px; }
   .cp-parts { grid-template-columns: repeat(3, 1fr); }

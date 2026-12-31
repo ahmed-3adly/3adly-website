@@ -16,14 +16,12 @@ import { ReviewView } from "@/components/throughline/views/ReviewView";
 import { RunView } from "@/components/throughline/views/RunView";
 import { TransactionsView } from "@/components/throughline/views/TransactionsView";
 import { Workspace } from "@/components/throughline/Workspace";
-import { FloatingNav } from "@/components/ui/FloatingNav";
-import projects from "@/data/projects.json";
 import { barlow } from "@/lib/fonts/barlow";
+import { NextProject } from "@/components/work/NextProject";
 import "@/components/throughline/throughline.css";
 
 const SLUG = "fintech-platform";
 const LINKEDIN_URL = "https://www.linkedin.com/in/3adly/";
-const NEXT_PROJECT = projects[(projects.findIndex(({ slug }) => slug === SLUG) + 1) % projects.length];
 
 export const metadata: Metadata = {
   title: "Throughline, fintech case study | Ahmed Adly",
@@ -33,10 +31,9 @@ export const metadata: Metadata = {
 export default function ThroughlineCaseStudyPage() {
   return (
     <main className={`${barlow.variable} min-h-screen bg-bg-canvas`}>
-      <FloatingNav />
-      <div className="mx-auto max-w-[1280px] px-6 pt-32 pb-32">
+      <div className="mx-auto max-w-[1240px] px-6 min-[861px]:px-8 pt-16 pb-24">
         <header className="mb-14 grid lg:grid-cols-[1.5fr_1fr] items-end gap-8 lg:gap-20">
-          <h1 className="text-[clamp(2.6rem,6.6vw,5.5rem)] font-extrabold tracking-[-0.045em] leading-[0.98] text-fg-primary font-syne text-balance">Follow the money, from every source</h1>
+          <h1 className="text-[clamp(2.6rem,6.6vw,5.5rem)] font-semibold tracking-[-0.045em] leading-[0.98] text-fg-primary font-syne text-balance">Follow the money, from every source</h1>
           <p className="text-fg-secondary text-xl leading-[1.55] text-pretty">Throughline lines up sales records, payment providers, several bank accounts and the ledger, then AI matches the payments and explains the gaps. Open any menu below, the product works.</p>
         </header>
         <Workspace />
@@ -115,7 +112,7 @@ export default function ThroughlineCaseStudyPage() {
           </Stop>
 
           <section className="max-md:-mx-3 rounded-[16px] rounded-tl-none bg-[#ffc917] text-[#161a18] p-8 md:p-14">
-            <h2 className="font-syne font-bold text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.05] tracking-[-0.03em] text-balance max-w-[18ch]">Hiring for a complex product?</h2>
+            <h2 className="font-syne font-semibold text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.05] tracking-[-0.03em] text-balance max-w-[18ch]">Hiring for a complex product?</h2>
             <p className="mt-5 text-copy font-medium leading-[1.6] max-w-[46ch] text-pretty">I can walk you through the decisions behind this project, including the ones I got wrong.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/#contact" className="inline-flex items-center gap-2 min-h-12 px-6 rounded-[10px] text-copy font-semibold bg-[#161a18] text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#161a18]">Contact me<ArrowRight size={18} aria-hidden="true" /></Link>
@@ -124,14 +121,7 @@ export default function ThroughlineCaseStudyPage() {
           </section>
         </div>
 
-        <Link href={`/work/${NEXT_PROJECT.slug}`} className="group max-md:-mx-3 mt-4 flex items-center justify-between gap-6 px-8 py-7 md:px-14 rounded-[16px] bg-bg-surface text-fg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
-          <span>
-            <span className="block text-sm text-fg-secondary">Next project</span>
-            <span className="mt-1 block font-syne font-bold text-2xl group-hover:underline underline-offset-4">{NEXT_PROJECT.title}</span>
-            <span className="block mt-1 text-sm text-fg-secondary">{NEXT_PROJECT.type}</span>
-          </span>
-          <ArrowRight size={24} aria-hidden="true" className="shrink-0" />
-        </Link>
+        <NextProject after={SLUG} />
       </div>
     </main>
   );

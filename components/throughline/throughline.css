@@ -405,11 +405,11 @@
 .tl-route-body { position: relative; }
 .tl-route-body > :is(.tl-frame, .tl-brand-sign) { margin-inline-start: var(--tl-indent); }
 .tl-route-body:has(> :is(.tl-frame, .tl-brand-sign))::before { content: ""; position: absolute; left: var(--tl-route-x); top: calc(var(--tl-branch-y) - 64px); width: calc(var(--tl-indent) - var(--tl-route-x)); height: 64px; border: solid #ffc917; border-width: 0 0 4px 4px; border-end-start-radius: min(40px, var(--tl-indent) - var(--tl-route-x)); }
-.tl-route-body:has(> :is(.tl-frame, .tl-brand-sign))::after { content: ""; position: absolute; z-index: 1; left: calc(var(--tl-indent) - 8px); top: calc(var(--tl-branch-y) - 10px); width: 16px; height: 16px; border: 4px solid #ffc917; border-radius: 50%; background: #0a0a0f; }
+.tl-route-body:has(> :is(.tl-frame, .tl-brand-sign))::after { content: ""; position: absolute; z-index: 1; left: calc(var(--tl-indent) - 8px); top: calc(var(--tl-branch-y) - 10px); width: 16px; height: 16px; border: 4px solid #ffc917; border-radius: 50%; background: var(--color-bg-canvas); }
 /* Yellow meets yellow at the brand sign, so the branch runs straight into it. */
 .tl-route .tl-route-body:has(> .tl-brand-sign)::after { display: none; }
 .tl-route-stop { position: relative; }
-.tl-route-stop::before { content: ""; position: absolute; left: calc(var(--tl-route-x) - var(--tl-indent) - 7px); top: 0.3em; width: 18px; height: 18px; border: 4px solid #ffc917; border-radius: 50%; background: #0a0a0f; }
+.tl-route-stop::before { content: ""; position: absolute; left: calc(var(--tl-route-x) - var(--tl-indent) - 7px); top: 0.3em; width: 18px; height: 18px; border: 4px solid #ffc917; border-radius: 50%; background: var(--color-bg-canvas); }
 .tl-stops ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .tl-stops ol button { position: relative; display: block; width: 100%; padding: 0 16px 0 0; text-align: start; }
 .tl-stops ol button::before { content: ""; position: relative; z-index: 1; display: block; width: 16px; height: 16px; margin-bottom: 14px; border: 2px solid var(--tl-ink); border-radius: 50%; background: var(--tl-bg); }

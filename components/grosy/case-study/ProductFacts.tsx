@@ -32,7 +32,7 @@ export function ProductFacts() {
   }, [lang]);
 
   return (
-    <div className="grid lg:grid-cols-[1fr_auto] gap-12 lg:gap-24 items-center">
+    <div className="grid-cols-[minmax(0,1fr)] grid lg:grid-cols-[1fr_auto] gap-12 lg:gap-24 items-center">
       <div>
         <SegmentedControl<Lang> label="Product page language" value={lang} onChange={setLang} options={[{ value: "en", label: "English" }, { value: "ar", label: "العربية" }]} />
         <ol className="mt-8">

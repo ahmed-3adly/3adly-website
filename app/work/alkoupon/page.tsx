@@ -10,13 +10,11 @@ import { PointList } from "@/components/alkoupon/PointList";
 import { CloseUp, PhonePair, WideShot } from "@/components/alkoupon/Shots";
 import { alkouponTheme } from "@/components/alkoupon/tokens";
 import { Section } from "@/components/grosy/case-study/Section";
-import { FloatingNav } from "@/components/ui/FloatingNav";
-import projects from "@/data/projects.json";
 import { baloo, lalezar } from "@/lib/fonts/alkoupon";
+import { NextProject } from "@/components/work/NextProject";
 import "@/components/alkoupon/alkoupon.css";
 
 const SLUG = "alkoupon";
-const NEXT_PROJECT = projects[(projects.findIndex(({ slug }) => slug === SLUG) + 1) % projects.length];
 const BUTTON = "inline-flex items-center gap-2 min-h-12 px-6 rounded-full text-copy font-semibold focus-visible:outline-2 focus-visible:outline-offset-4";
 
 export const metadata: Metadata = {
@@ -27,11 +25,10 @@ export const metadata: Metadata = {
 export default function AlkouponCaseStudyPage() {
   return (
     <main className={`${baloo.variable} ${lalezar.variable} min-h-screen bg-bg-canvas`} style={alkouponTheme}>
-      <FloatingNav />
-      <div className="mx-auto max-w-[1100px] px-6 pt-32 pb-32 space-y-24 md:space-y-32">
+      <div className="mx-auto max-w-[1240px] px-6 min-[861px]:px-8 pt-16 pb-24 space-y-24 md:space-y-32">
         <header>
           <p className="text-fg-secondary text-copy">AlKoupon, live website</p>
-          <h1 className="mt-6 text-[clamp(2.5rem,7vw,5.25rem)] font-extrabold tracking-[-0.035em] leading-[1.02] text-fg-primary font-syne text-balance max-w-[15ch]">Built for the minute before checkout</h1>
+          <h1 className="mt-6 text-[clamp(2.5rem,7vw,5.25rem)] font-semibold tracking-[-0.035em] leading-[1.02] text-fg-primary font-syne text-balance max-w-[15ch]">Built for the minute before checkout</h1>
           <p className="mt-8 text-fg-secondary text-xl leading-[1.6] max-w-[56ch] text-pretty">
             The cart is full and the shopper is still deciding. This website for six Gulf countries helps them find an offer, trust it and use it, in Arabic or English.
           </p>
@@ -134,18 +131,11 @@ export default function AlkouponCaseStudyPage() {
 
         <div className="space-y-4">
           <section className="bg-(--ak-sun) text-(--ak-ink) rounded-2xl p-8 md:p-14">
-            <h2 className="font-syne font-bold text-[clamp(2rem,4.5vw,3rem)] leading-[1.08] tracking-[-0.02em] text-balance max-w-[16ch]">Want this for your online store?</h2>
+            <h2 className="font-syne font-semibold text-[clamp(2rem,4.5vw,3rem)] leading-[1.08] tracking-[-0.02em] text-balance max-w-[16ch]">Want this for your online store?</h2>
             <p className="mt-5 text-copy font-medium leading-[1.6] max-w-[44ch] text-pretty">Send me a link to your store. I will tell you the first three things I would improve, in Arabic and in English.</p>
             <Link href="/#contact" className={`${BUTTON} mt-8 bg-(--ak-ink) text-(--ak-white) focus-visible:outline-(--ak-ink)`}>Send your link<ArrowRight size={18} aria-hidden="true" /></Link>
           </section>
-          <Link href={`/work/${NEXT_PROJECT.slug}`} className="group flex items-center justify-between gap-6 px-8 py-7 md:px-14 rounded-2xl bg-bg-surface text-fg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
-            <span>
-              <span className="block text-sm text-fg-secondary">Next project</span>
-              <span className="mt-1 block font-syne font-bold text-2xl group-hover:underline underline-offset-4">{NEXT_PROJECT.title}</span>
-              <span className="block mt-1 text-sm text-fg-secondary">{NEXT_PROJECT.type}</span>
-            </span>
-            <ArrowRight size={24} aria-hidden="true" className="shrink-0" />
-          </Link>
+          <NextProject after={SLUG} />
         </div>
       </div>
     </main>

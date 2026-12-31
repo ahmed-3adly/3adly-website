@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import { FloatingNav } from "@/components/ui/FloatingNav";
 import { AppIcon } from "@/components/grosy/AppIcon";
 import { REVIEW_TOTAL, SOURCES, WIDGET_SOURCES } from "@/components/grosy/case-study/content";
 import { CaseStudyEnd } from "@/components/grosy/case-study/CaseStudyEnd";
@@ -18,12 +17,10 @@ import { Summary } from "@/components/grosy/case-study/Summary";
 import { WidgetShowcase } from "@/components/grosy/case-study/WidgetShowcase";
 import { GrosyPhone } from "@/components/grosy/GrosyPhone";
 import { grosyTheme } from "@/components/grosy/tokens";
-import projects from "@/data/projects.json";
 import { alexandria } from "@/lib/fonts/alexandria";
 import "@/components/grosy/grosy.css";
 
 const SLUG = "grosy-app";
-const NEXT_PROJECT = projects[(projects.findIndex(({ slug }) => slug === SLUG) + 1) % projects.length];
 const ICON_SIZES = [96, 60, 40, 24];
 const FACTS = [
   { term: "Project", detail: "Self-initiated redesign, 2026. New name and brand, because company policy keeps the original app private." },
@@ -45,13 +42,12 @@ export const metadata: Metadata = {
 export default function GrosyCaseStudyPage() {
   return (
     <main className={`${alexandria.variable} min-h-screen bg-bg-canvas`} style={grosyTheme}>
-      <FloatingNav />
-      <header className="mx-auto max-w-[1100px] px-6 pt-32">
+      <header className="mx-auto max-w-[1240px] px-6 min-[861px]:px-8 pt-16">
         <div className="flex items-center gap-5 mb-8">
           <AppIcon size={72} />
           <p className="text-fg-secondary text-copy leading-relaxed">Grosy<br />Self-initiated redesign</p>
         </div>
-        <h1 className="text-[clamp(2.5rem,7vw,5.25rem)] font-extrabold tracking-[-0.035em] leading-[1.02] text-fg-primary font-syne text-balance max-w-[15ch]">Groceries, without the guessing</h1>
+        <h1 className="text-[clamp(2.5rem,7vw,5.25rem)] font-semibold tracking-[-0.035em] leading-[1.02] text-fg-primary font-syne text-balance max-w-[15ch]">Groceries, without the guessing</h1>
         <p className="mt-8 mb-14 text-fg-secondary text-xl leading-[1.6] max-w-[56ch] text-pretty">
           A grocery app for Kuwait, designed in Arabic and English together. It is honest about stock, fees and delivery time before you pay.
         </p>
@@ -60,7 +56,7 @@ export default function GrosyCaseStudyPage() {
         <GrosyPhone lang="en" shopper="member" screen="home" stillLabel="Grosy home screen in English" />
         <GrosyPhone lang="ar" shopper="member" screen="home" stillLabel="Grosy home screen in Arabic" />
       </div>
-      <div className="mx-auto max-w-[1100px] px-6 pt-16 pb-32 space-y-24 md:space-y-32">
+      <div className="mx-auto max-w-[1240px] px-6 min-[861px]:px-8 pt-16 pb-24 space-y-24 md:space-y-32">
         <div className="space-y-16">
         <Summary />
         <dl className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-10 border-t border-border-hairline">
@@ -120,7 +116,7 @@ export default function GrosyCaseStudyPage() {
           </ol>
         </Section>
         <PhotoCredits />
-        <CaseStudyEnd next={NEXT_PROJECT} />
+        <CaseStudyEnd after={SLUG} />
       </div>
     </main>
   );

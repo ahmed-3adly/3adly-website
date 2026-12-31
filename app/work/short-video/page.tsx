@@ -12,13 +12,11 @@ import { Player } from "@/components/films/Player";
 import { RawWall } from "@/components/films/RawWall";
 import { Reel } from "@/components/films/Reel";
 import { StayedChart } from "@/components/films/StayedChart";
-import { FloatingNav } from "@/components/ui/FloatingNav";
-import projects from "@/data/projects.json";
+import { NextProject } from "@/components/work/NextProject";
 import "@/components/films/films.css";
 
 const SLUG = "short-video";
 const LINKEDIN_URL = "https://www.linkedin.com/in/3adly/";
-const NEXT_PROJECT = projects[(projects.findIndex(({ slug }) => slug === SLUG) + 1) % projects.length];
 const CONNIE = getFilm("dkny-connie");
 const BANK = getFilm("bank-code");
 const COMPANY = getFilm("extreme-solution");
@@ -31,8 +29,7 @@ export const metadata: Metadata = {
 export default function ShortVideoCaseStudyPage() {
   return (
     <main className="vf-story min-h-screen bg-bg-canvas">
-      <FloatingNav />
-      <div className="mx-auto max-w-[1280px] px-6 pt-32 pb-32">
+      <div className="mx-auto max-w-[1240px] px-6 min-[861px]:px-8 pt-16 pb-24">
         <header className="vf-hero">
           <div>
             <h1 className="font-syne">You have about two seconds</h1>
@@ -135,14 +132,7 @@ export default function ShortVideoCaseStudyPage() {
           </div>
         </section>
 
-        <Link href={`/work/${NEXT_PROJECT.slug}`} className="group mt-4 flex items-center justify-between gap-6 px-8 py-7 md:px-14 rounded-[20px] bg-bg-surface text-fg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
-          <span>
-            <span className="block text-sm text-fg-secondary">Next project</span>
-            <span className="mt-1 block font-syne font-bold text-2xl group-hover:underline underline-offset-4">{NEXT_PROJECT.title}</span>
-            <span className="block mt-1 text-sm text-fg-secondary">{NEXT_PROJECT.type}</span>
-          </span>
-          <ArrowRight size={24} aria-hidden="true" className="shrink-0" />
-        </Link>
+        <NextProject after={SLUG} />
       </div>
     </main>
   );

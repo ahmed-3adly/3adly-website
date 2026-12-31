@@ -374,10 +374,13 @@
 @media (min-width: 1024px) {
   .grosy-stories { display: grid; gap: 56px 32px; overflow: visible; }
   .grosy-stories[data-layout="below"] { grid-template-columns: repeat(3, 1fr); }
-  .grosy-stories[data-layout="below"] .g-phone-frame { zoom: .92; }
+  .grosy-stories[data-layout="below"] .g-phone-frame { zoom: .84; }
   .grosy-stories[data-layout="beside"] { grid-template-columns: 1fr 1fr; }
   .grosy-stories[data-layout="beside"] > article { grid-template-columns: auto 1fr; align-items: center; }
   .grosy-stories[data-layout="beside"] .g-phone-frame { zoom: .8; }
+}
+@media (min-width: 1100px) {
+  .grosy-stories[data-layout="below"] .g-phone-frame { zoom: .92; }
 }
 
 .grosy-pair { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 3px; scrollbar-width: none; }

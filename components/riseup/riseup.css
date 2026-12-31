@@ -154,8 +154,8 @@
 
 /* Page */
 .ru-hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; opacity: 0.34; mix-blend-mode: luminosity; }
-.ru-hero { position: relative; isolation: isolate; overflow: hidden; padding: 128px 24px 150px; background: radial-gradient(rgb(255 255 255 / 0.09) 1.2px, transparent 1.6px) 0 0 / 16px 16px, var(--ru-blue); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 130px), 43% calc(100% - 62px), 41% calc(100% - 18px), 0 100%); color: #fff; }
-.ru-hero-grid { position: relative; display: grid; gap: 56px; max-width: 1180px; margin-inline: auto; }
+.ru-hero { position: relative; isolation: isolate; overflow: hidden; padding: 72px 24px 150px; background: radial-gradient(rgb(255 255 255 / 0.09) 1.2px, transparent 1.6px) 0 0 / 16px 16px, var(--ru-blue); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 130px), 43% calc(100% - 62px), 41% calc(100% - 18px), 0 100%); color: #fff; }
+.ru-hero-grid { position: relative; display: grid; gap: 56px; max-width: 1176px; margin-inline: auto; }
 .ru-hero h1 { max-width: 11ch; margin-block: 44px 24px; font-family: var(--ru-face); font-size: clamp(2.7rem, 6.2vw, 5.1rem); font-weight: 600; line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
 .ru-hero-text > p { max-width: 44ch; font-size: 1.25rem; line-height: 1.55; text-wrap: pretty; }
 .ru-hero-text > .ru-note { margin-top: 20px; font-size: 1rem; }
@@ -262,10 +262,16 @@
 @media (max-width: 719px) {
   .ru-colors { grid-template-columns: 1fr 1fr; }
   .ru-chevrons { height: 380px; inset-inline-end: -110px; }
-  .ru-hero { padding: 116px 18px 96px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 58px), 43% calc(100% - 30px), 40% calc(100% - 10px), 0 100%); }
+  .ru-hero { padding: 56px 24px 96px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 58px), 43% calc(100% - 30px), 40% calc(100% - 10px), 0 100%); }
   .ru-compare section { grid-template-columns: 1fr; gap: 20px; }
   .ru-compare section > div + div { padding-top: 18px; border-top: 1px solid var(--ru-line); }
 }
 @media (prefers-reduced-motion: reduce) {
   .ru *, .ru *::before { animation: none !important; transition: none !important; }
+}
+
+/* From here the site header has a 32px edge: every left edge follows it. */
+@media (min-width: 861px) {
+  .ru-hero { padding-inline: 32px; }
+  .ru-event, .ru-sources { padding-inline: 0; }
 }

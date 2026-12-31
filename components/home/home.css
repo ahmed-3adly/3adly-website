@@ -31,8 +31,13 @@ body:has(.hm) { background: #f3f6f3; }
 .hm-header nav { display: flex; gap: var(--s6); }
 .hm-header nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; text-underline-offset: 6px; }
 .hm-header nav a:hover { text-decoration: underline; }
-.hm-flip { display: inline-flex; align-items: center; justify-content: center; min-width: 104px; min-height: 48px; padding-inline: var(--s4); border-radius: var(--r-small); background: var(--leaf); color: var(--on-leaf); font-weight: 600; transition: background-color var(--quick); view-transition-name: hm-flip; }
+.hm-flip { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-width: 104px; min-height: 48px; padding-inline: var(--s4); border-radius: var(--r-small); background: var(--leaf); color: var(--on-leaf); font-weight: 600; transition: background-color var(--quick); view-transition-name: hm-flip; }
 .hm-flip:hover { background: var(--leaf-deep); }
+
+/* Around a project page: the header has to stick to the whole page, not to its own small box. */
+.hm-frame { display: contents; }
+.hm-contact.hm-contact-short .hm-wrap { padding-block: var(--s6); }
+.hm-contact-short .hm-end { margin-top: 0; padding-top: 0; border-top: 0; }
 
 .hm-hello { padding-top: var(--s8); }
 .hm-words { grid-column: 1 / span 7; padding-bottom: var(--s8); view-transition-name: hm-words; }

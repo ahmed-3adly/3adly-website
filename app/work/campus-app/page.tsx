@@ -17,14 +17,12 @@ import { SameParts } from "@/components/campus/story/SameParts";
 import { Section } from "@/components/campus/story/Section";
 import { SharedParts } from "@/components/campus/story/SharedParts";
 import { Wireframes } from "@/components/campus/story/Wireframes";
-import { FloatingNav } from "@/components/ui/FloatingNav";
-import projects from "@/data/projects.json";
 import { onest } from "@/lib/fonts/onest";
+import { NextProject } from "@/components/work/NextProject";
 import "@/components/campus/campus.css";
 
 const SLUG = "campus-app";
 const LINKEDIN_URL = "https://www.linkedin.com/in/3adly/";
-const NEXT_PROJECT = projects[(projects.findIndex(({ slug }) => slug === SLUG) + 1) % projects.length];
 
 export const metadata: Metadata = {
   title: "Campus, a university app case study | Ahmed Adly",
@@ -34,7 +32,6 @@ export const metadata: Metadata = {
 export default function CampusCaseStudyPage() {
   return (
     <main className={`cp ${onest.variable} min-h-screen bg-bg-canvas`}>
-      <FloatingNav />
       <header className="cp-hero" id="product">
         <div className="cp-hero-in">
           <div className="cp-hero-text">
@@ -47,8 +44,8 @@ export default function CampusCaseStudyPage() {
         </div>
       </header>
 
-      <div className="mx-auto max-w-[1180px] px-3 md:px-6 pt-16 pb-32 space-y-6 md:space-y-8">
-        <dl className="px-3 pb-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="mx-auto max-w-[1240px] px-3 min-[861px]:px-8 pt-16 pb-24 space-y-6 md:space-y-8">
+        <dl className="px-3 min-[861px]:px-0 pb-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {FACTS.map(({ term, detail }) => <div key={term}><dt className="text-fg-secondary text-sm">{term}</dt><dd className="mt-2 text-fg-primary text-copy leading-relaxed text-pretty">{detail}</dd></div>)}
         </dl>
 
@@ -107,14 +104,7 @@ export default function CampusCaseStudyPage() {
           </div>
         </section>
 
-        <Link href={`/work/${NEXT_PROJECT.slug}`} className="group flex items-center justify-between gap-6 px-8 py-7 md:px-14 rounded-[32px] bg-bg-surface text-fg-primary">
-          <span>
-            <span className="block text-sm text-fg-secondary">Next project</span>
-            <span className="mt-1 block font-syne font-bold text-2xl group-hover:underline underline-offset-4">{NEXT_PROJECT.title}</span>
-            <span className="block mt-1 text-sm text-fg-secondary">{NEXT_PROJECT.type}</span>
-          </span>
-          <ArrowRight size={24} aria-hidden="true" className="shrink-0" />
-        </Link>
+        <NextProject after={SLUG} />
       </div>
     </main>
   );

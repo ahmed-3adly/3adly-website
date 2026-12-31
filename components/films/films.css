@@ -1,14 +1,15 @@
 /* The room has no color of its own: a tinted surround shifts how the eye reads the color of a film. */
-.vf-story { --room: #1c1c1c; --room-2: #2b2b2b; --room-line: #444; --room-text: #f4f4f4; --room-soft: #bdbdbd; --head: #ff8468; --ink: #1a1a1a; }
+.vf-story { --room: #1c1c1c; --room-2: var(--color-bg-surface); --room-line: var(--color-border-strong); --room-text: var(--color-fg-primary); --room-soft: var(--color-fg-secondary); --on-room-text: var(--color-bg-canvas); --head: #ff8468; --ink: #1a1a1a; }
+:is(.vf-room, .vf-loop, .vf-screens, .vf-beside :is(details, blockquote), .vf-wall li button) { --room-2: #2b2b2b; --room-line: #444; --room-text: #f4f4f4; --room-soft: #bdbdbd; --on-room-text: #1a1a1a; }
 .vf-story :is(button, a, summary, input):focus-visible { outline: 2px solid var(--head); outline-offset: 3px; }
 .vf-story :is(button, summary) { cursor: pointer; }
 .vf-story video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
 
 .vf-hero { display: grid; gap: 48px; margin-bottom: 72px; }
-.vf-hero h1 { color: var(--color-fg-primary); font-size: clamp(2.6rem, 6.4vw, 5.4rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em; text-wrap: balance; }
+.vf-hero h1 { color: var(--color-fg-primary); font-size: clamp(2.6rem, 6.4vw, 5.4rem); font-weight: 600; line-height: 1; letter-spacing: -0.04em; text-wrap: balance; }
 .vf-hero h1 + p { max-width: 46ch; margin-top: 28px; color: var(--color-fg-secondary); font-size: 1.1875rem; line-height: 1.6; text-wrap: pretty; }
 .vf-honest { max-width: 46ch; margin-top: 18px; color: var(--color-fg-primary); line-height: 1.6; text-wrap: pretty; }
-.vf-hero a { display: inline-flex; align-items: center; min-height: 48px; margin-top: 30px; padding-inline: 24px; border-radius: 12px; background: var(--color-fg-primary); color: var(--ink); font-weight: 600; }
+.vf-hero a { display: inline-flex; align-items: center; min-height: 48px; margin-top: 30px; padding-inline: 24px; border-radius: 12px; background: var(--color-fg-primary); color: var(--color-bg-canvas); font-weight: 600; }
 .vf-openings { width: min(100%, 320px); }
 .vf-openings p { margin-top: 14px; text-wrap: balance; color: var(--color-fg-secondary); }
 
@@ -37,7 +38,7 @@
 .vf-track i { position: absolute; left: calc(7px + (100% - 14px) * var(--at)); top: 6px; width: 2px; height: 10px; margin-left: -1px; border-radius: 1px; background: var(--room-text); pointer-events: none; }
 .vf-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 12px; padding: 4px; border-radius: 14px; background: var(--room-2); }
 .vf-switch button { min-height: 40px; border-radius: 10px; color: var(--room-soft); font-weight: 500; }
-.vf-switch button[aria-pressed="true"] { background: var(--room-text); color: var(--ink); }
+.vf-switch button[aria-pressed="true"] { background: var(--room-text); color: var(--on-room-text); }
 .vf-area-switch { min-height: 44px; text-wrap: balance; padding: 8px 12px; border-radius: 10px; color: var(--room-soft); font-size: 0.9375rem; line-height: 1.35; text-align: start; text-decoration: underline; text-underline-offset: 4px; }
 /* The free area of a 1080 by 1920 film: x 65 to 888, y 270 to 1470. */
 .vf-area { position: absolute; left: 6.02%; right: 17.78%; top: 14.06%; bottom: 23.44%; border: 2px dashed var(--head); border-radius: 6px; box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.5); pointer-events: none; }
@@ -56,13 +57,13 @@
 .vf-room { display: grid; gap: 32px; padding: 20px; border-radius: 24px; background: var(--room); color: var(--room-text); scroll-margin-top: 84px; }
 .vf-room > .vf-player { width: min(100%, 400px); margin-inline: auto; }
 .vf-side { display: grid; align-content: start; min-width: 0; }
-.vf-about h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; }
+.vf-about h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; }
 .vf-about p { max-width: 58ch; margin-top: 14px; color: var(--room-text); font-size: 1.0625rem; line-height: 1.6; text-wrap: pretty; }
 .vf-about .vf-meta { margin-top: 8px; color: var(--room-soft); font-size: 0.9375rem; }
 .vf-about .vf-note { color: var(--room-soft); }
 .vf-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
 .vf-kinds button { min-height: 44px; padding-inline: 15px; border-radius: 12px; background: var(--room-2); color: var(--room-text); font-weight: 500; }
-.vf-kinds button[aria-pressed="true"] { background: var(--room-text); color: var(--ink); }
+.vf-kinds button[aria-pressed="true"] { background: var(--room-text); color: var(--on-room-text); }
 /* One row that is swiped. It runs to the edge of the room and fades, so a cut name says there is more. */
 .vf-side .vf-kinds { flex-wrap: nowrap; margin: 25px -20px 11px; padding: 5px 32px 5px 20px; overflow-x: auto; overscroll-behavior-x: contain; scroll-padding-inline: 20px 32px; scrollbar-width: none; mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
 .vf-side .vf-kinds::-webkit-scrollbar { display: none; }
@@ -82,7 +83,7 @@
 /* Sections */
 .vf-reel { padding-top: clamp(96px, 12vw, 152px); color: var(--color-fg-secondary); font-size: 1.0625rem; line-height: 1.6; }
 .vf-reel > header { display: grid; gap: 18px; margin-bottom: 40px; }
-.vf-reel h2 { color: var(--color-fg-primary); font-size: clamp(1.9rem, 4vw, 3.1rem); font-weight: 700; line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; }
+.vf-reel h2 { color: var(--color-fg-primary); font-size: clamp(1.9rem, 4vw, 3.1rem); font-weight: 600; line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; }
 .vf-reel > header p { max-width: 58ch; line-height: 1.65; text-wrap: pretty; }
 .vf-reel h3 { color: var(--color-fg-primary); font-size: 1.1875rem; font-weight: 600; line-height: 1.3; }
 .vf-reel h3 + p { margin-top: 6px; }
@@ -145,7 +146,7 @@
 .vf-kit li p { margin-top: 14px; font-weight: 500; }
 
 .vf-end { margin-top: clamp(96px, 12vw, 152px); padding: clamp(32px, 5vw, 60px); border-radius: 24px; background: var(--head); color: var(--ink); }
-.vf-end h2 { max-width: 18ch; font-size: clamp(2rem, 4.5vw, 3.25rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
+.vf-end h2 { max-width: 18ch; font-size: clamp(2rem, 4.5vw, 3.25rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
 .vf-end p { max-width: 46ch; margin-top: 18px; font-size: 1.0625rem; font-weight: 500; line-height: 1.6; }
 .vf-end div { display: grid; gap: 12px; margin-top: 28px; }
 .vf-end a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding-inline: 24px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }

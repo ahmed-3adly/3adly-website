@@ -2,10 +2,10 @@ import { Mail } from "lucide-react";
 
 import { BEHANCE_URL, EMAIL, HOME_COPY, LINKEDIN_URL, type Language } from "./content";
 import { CopyEmail } from "./CopyEmail";
-import { MeetingLogo } from "./MeetingLogo";
+import { SiteEnd } from "./SiteEnd";
 
 export function ContactMe({ language }: { language: Language }) {
-  const { contactTitle, contactText, copy, name, credit } = HOME_COPY[language];
+  const { contactTitle, contactText, copy } = HOME_COPY[language];
 
   return (
     <footer id="contact" className="hm-contact">
@@ -20,10 +20,7 @@ export function ContactMe({ language }: { language: Language }) {
           <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="hm-link">LinkedIn</a>
           <a href={BEHANCE_URL} target="_blank" rel="noopener noreferrer" className="hm-link">Behance</a>
         </div>
-        <div className="hm-end">
-          <p>© {new Date().getFullYear()} {name}. {credit}</p>
-          <MeetingLogo />
-        </div>
+        <SiteEnd language={language} />
       </div>
     </footer>
   );
