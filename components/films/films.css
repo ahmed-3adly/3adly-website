@@ -63,7 +63,10 @@
 .vf-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
 .vf-kinds button { min-height: 44px; padding-inline: 15px; border-radius: 12px; background: var(--room-2); color: var(--room-text); font-weight: 500; }
 .vf-kinds button[aria-pressed="true"] { background: var(--room-text); color: var(--ink); }
-.vf-side .vf-kinds { margin: 30px 0 16px; }
+/* One row that is swiped. It runs to the edge of the room and fades, so a cut name says there is more. */
+.vf-side .vf-kinds { flex-wrap: nowrap; margin: 25px -20px 11px; padding: 5px 32px 5px 20px; overflow-x: auto; overscroll-behavior-x: contain; scroll-padding-inline: 20px 32px; scrollbar-width: none; mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
+.vf-side .vf-kinds::-webkit-scrollbar { display: none; }
+.vf-side .vf-kinds button { flex-shrink: 0; }
 .vf-shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .vf-shelf button { position: relative; display: block; width: 100%; border-radius: 10px; }
 .vf-shelf img { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; }

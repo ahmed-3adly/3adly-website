@@ -53,8 +53,6 @@ export function Player({ title, seconds, final, raw, isSideBySide = false, isSta
 
   function start() {
     getLead()?.play().catch(() => setIsPlaying(false));
-    const second = isSideBySide ? rawVideo.current : null;
-    if (second && finalVideo.current && finalVideo.current.currentTime < (second.duration || seconds)) second.play().catch(() => second.pause());
   }
 
   function stop() {
@@ -71,8 +69,14 @@ export function Player({ title, seconds, final, raw, isSideBySide = false, isSta
   function handleTime(video: HTMLVideoElement) {
     if (video !== getLead()) return;
     setTime(video.currentTime);
-    const second = isSideBySide ? rawVideo.current : null;
-    if (second && !second.paused && Math.abs(second.currentTime - video.currentTime) > MAX_DRIFT) seek(second, video.currentTime);
+    if (isSideBySide && rawVideo.current && !video.paused) follow(rawVideo.current, video.currentTime);
+  }
+
+  /** A film with sound can start seconds late, so the silent raw clip waits until the film really moves. */
+  function follow(second: HTMLVideoElement, leadTime: number) {
+    if (leadTime >= second.duration - CLIP_END) return;
+    if (Math.abs(second.currentTime - leadTime) > MAX_DRIFT) seek(second, leadTime);
+    if (second.paused && leadTime > time) second.play().catch(() => second.pause());
   }
 
   function handleVersion(isNextRaw: boolean) {

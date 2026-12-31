@@ -22,6 +22,11 @@ export function FilmRoom() {
     if (window.innerWidth < PHONE_WIDTH) top.current?.scrollIntoView({ block: "start" });
   }
 
+  function handleKind(name: Kind | "All", button: HTMLButtonElement) {
+    setKind(name);
+    button.scrollIntoView({ block: "nearest", inline: "center" });
+  }
+
   return (
     <div className="vf-room" ref={top} id="films">
       <Player key={film.id} title={film.title} seconds={film.seconds} final={getMedia(film.id)} raw={film.hasRaw ? getMedia(film.id, "raw") : undefined} isStarted={isPicked} hasSafeArea />
@@ -33,7 +38,7 @@ export function FilmRoom() {
           <p className="vf-note">{film.note}</p>
         </div>
         <div className="vf-kinds" role="group" aria-label="Kind of film">
-          {(["All", ...KINDS] as const).map((name) => <button key={name} type="button" aria-pressed={kind === name} onClick={() => setKind(name)}>{name}</button>)}
+          {(["All", ...KINDS] as const).map((name) => <button key={name} type="button" aria-pressed={kind === name} onClick={(event) => handleKind(name, event.currentTarget)}>{name}</button>)}
         </div>
         <ul className="vf-shelf">
           {shown.map(({ id, title, seconds }) => (
