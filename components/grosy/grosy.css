@@ -29,7 +29,7 @@
 
 .g-header { display: flex; align-items: center; gap: var(--g-1); padding: 26px var(--g-3) var(--g-2); background: var(--g-paper); border-bottom: 1px solid var(--g-line); }
 .g-header strong { font-size: 17px; }
-.g-input { width: 100%; min-height: 44px; border: 2px solid var(--g-aubergine); border-radius: var(--g-round-s); background: var(--g-paper); color: var(--g-ink); padding-inline: var(--g-3); font: inherit; font-size: 16px; }
+.g-input { width: 100%; min-height: 44px; border: 1px solid var(--g-aubergine); border-radius: var(--g-round-s); background: var(--g-paper); color: var(--g-ink); padding-inline: var(--g-3); font: inherit; font-size: 16px; }
 
 .g-photo { display: block; max-width: none; object-fit: contain; }
 .g-app { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--g-shelf); transition: transform .5s cubic-bezier(.16, 1, .3, 1), border-radius .5s; }
@@ -401,9 +401,9 @@
 .g-row .g-price s { display: none; }
 
 .grosy .g-phone input:focus-visible { outline: none; box-shadow: none; }
-.g-phone:focus-within { outline: 3px solid var(--g-lemon); box-shadow: inset 0 0 0 2px var(--g-aubergine); }
+.g-phone:focus-within { box-shadow: inset 0 0 0 2px var(--g-aubergine); }
 .g-phone > svg { flex-shrink: 0; margin-inline-end: var(--g-3); color: var(--g-leaf); }
-.grosy .g-input:focus-visible { outline-offset: 0; box-shadow: none; }
+.grosy .g-input:focus-visible { outline: 0; box-shadow: inset 0 0 0 1px var(--g-aubergine); }
 
 .grosy .g-order-strip { display: flex; align-items: center; gap: var(--g-2); width: 100%; padding: var(--g-3) var(--g-4) 0; }
 .g-order-strip > span { display: flex; }

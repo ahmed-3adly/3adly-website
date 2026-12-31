@@ -5,6 +5,7 @@
 .tl small { display: block; font-size: 0.8125rem; color: var(--tl-ink-2); }
 .tl button:not(:disabled) { cursor: pointer; }
 .tl :is(button, input, select, [tabindex]):focus-visible { outline: 2px solid var(--tl-edge); outline-offset: 2px; }
+.tl :is(.tl-field, .tl-fields) :is(input, select):focus-visible { border-color: var(--tl-ink); outline: 0; box-shadow: inset 0 0 0 1px var(--tl-ink); }
 .tl svg.lucide { stroke-width: 1.75; }
 .tl h5 { margin-block: 20px 6px; color: var(--tl-ink-2); font-weight: 400; }
 .tl input:is([type="checkbox"], [type="radio"]) { flex: none; width: 17px; height: 17px; accent-color: var(--tl-ink); }
@@ -199,7 +200,7 @@
 .tl .tl-search input:focus-visible { outline: none; }
 .tl-search input::placeholder { color: var(--tl-ink-2); opacity: 1; }
 .tl-search:hover { border-color: var(--tl-line); }
-.tl-search:focus-within { border-color: var(--tl-edge); background: var(--tl-bg); box-shadow: 0 0 0 3px var(--tl-pick); }
+.tl-search:focus-within { border-color: var(--tl-edge); background: var(--tl-bg); }
 .tl-chips, .tl-tabs { display: flex; flex-wrap: wrap; gap: 2px 16px; }
 :is(.tl-chips, .tl-tabs) button { min-width: 28px; min-height: 34px; color: var(--tl-ink-2); }
 :is(.tl-chips, .tl-tabs) button:hover { color: var(--tl-ink); }

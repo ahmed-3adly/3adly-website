@@ -37,6 +37,24 @@
     "outcomes": []
   },
   {
+    "id": "6",
+    "slug": "music-rights-platform",
+    "title": "Runout",
+    "type": "Concept / Web platform / Music",
+    "tags": [
+      "Concept",
+      "Music",
+      "Design System"
+    ],
+    "year": "2021 to 2026",
+    "heroImage": "/work/runout/thumbnail.webp",
+    "thumbnail": "/work/runout/thumbnail.webp",
+    "overview": "The system behind a music catalog: artists, songs and rights in one place, sent to every store, with a clear reason when a store says no.",
+    "process": "",
+    "solution": "",
+    "outcomes": []
+  },
+  {
     "id": "3",
     "slug": "auc-student-app",
     "title": "AUC Student App",
