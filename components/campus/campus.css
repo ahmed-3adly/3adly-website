@@ -316,7 +316,9 @@ section > .cp-title { margin-bottom: 8px; }
 .cp-switch button { min-height: 46px; padding-inline: 20px; border-radius: 999px; font-weight: 600; }
 .cp-switch button[aria-pressed="true"] { background: var(--cp-blue); color: #fff; }
 .cp-before { padding: 34px 18px; background: #fff; }
-.cp-before-banner { height: 130px; border-radius: 10px; background: #c3d1e0; }
+.cp-before-banner { position: relative; height: 130px; border-radius: 10px; overflow: hidden; }
+.cp-before .cp-before-banner img { width: 100%; height: 100%; object-fit: cover; }
+.cp-before .cp-before-banner p { position: absolute; inset: auto 0 0; margin: 0; padding: 8px 12px; background: rgb(8 27 49 / 0.86); color: #fff; font-size: 0.875rem; }
 .cp-before p { margin: 24px 0 14px; font-size: 1.375rem; font-weight: 600; }
 .cp-before ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .cp-before li { display: grid; place-items: center; align-content: center; gap: 9px; height: 100px; border: 1px solid #c3d1e0; border-radius: 10px; color: var(--cp-ink-2); font-size: 0.8125rem; }
@@ -618,7 +620,7 @@ section > .cp-title { margin-bottom: 8px; }
 .cp-floor path { fill: none; }
 .cp-floor > svg path { stroke: var(--cp-blue); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .cp-floor circle { fill: var(--cp-now); stroke: var(--cp-ink); stroke-width: 2; }
-.cp-floor-door { position: absolute; top: 50%; inset-inline-start: 10px; translate: 0 -50%; font-size: 0.75rem; font-weight: 600; }
+.cp-floor-door { position: absolute; top: 50%; inset-inline: 1.8% 0; display: flex; align-items: center; gap: 5px; pointer-events: none; translate: 0 -50%; font-size: 0.75rem; font-weight: 600; }
 .cp-way { display: flex; flex-wrap: wrap; gap: 4px 8px; font-weight: 600; }
 .cp-way li + li::before { content: "\203A"; margin-inline-end: 8px; color: var(--cp-ink-2); }
 .cp-stops { position: relative; padding: 12px 16px; border-radius: 20px; background: var(--cp-card); }
@@ -736,3 +738,6 @@ section > .cp-title { margin-bottom: 8px; }
 @media (min-width: 1024px) { .cp-wires-bar { display: flex; align-items: center; justify-content: space-between; } .cp-wires > ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; } }
 @media (min-width: 1220px) { .cp-wires .cp-shot { --scale: 0.62; } }
 @media (max-width: 379px) { .cp-shot { --scale: 0.4; } }
+.cp-floor-door svg { flex: none; width: 4.6%; height: auto; }
+@media (max-width: 379px) { .cp-chips:not([data-columns]) { gap: 5px; } .cp-chips:not([data-columns]) button { padding-inline: 9px; font-size: 0.8125rem; } .cp-way { gap: 4px 5px; font-size: 0.8125rem; } .cp-way li + li::before { margin-inline-end: 5px; } }
+.cp-levels i[data-end] { background: #fff; }

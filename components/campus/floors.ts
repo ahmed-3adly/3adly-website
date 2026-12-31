@@ -4,7 +4,7 @@ import { toClock } from "./format";
 import { PEOPLE } from "./people";
 import type { Place } from "./useCampus";
 
-export type RoomKind = "room" | "toilet" | "stairs" | "lift" | "prayer" | "water";
+export type RoomKind = "room" | "toilet" | "stairs" | "lift" | "prayer" | "water" | "door";
 type Cell = [name: string, share?: number, kind?: RoomKind];
 
 export interface Room {
@@ -15,6 +15,11 @@ export interface Room {
   isTop: boolean;
 }
 
+/** A room and the floor it is on. */
+export interface Stop { level: number; room: Room }
+
+type Point = [x: number, y: number];
+
 interface Floor { name: string; top: Cell[]; bottom: Cell[] }
 
 export const FLOOR_PLAN = { width: 340, height: 236 };
@@ -23,6 +28,8 @@ const GAP = 4;
 const ROOM_HEIGHT = 94;
 const HALL_Y = FLOOR_PLAN.height / 2;
 const SMALL_ROOM = 40;
+/** The way starts after the door icon, so the line never runs over it. */
+const DOOR_END = 30;
 
 export const NEEDS: { kind: RoomKind; name: string }[] = [
   { kind: "toilet", name: "Toilets" },
@@ -67,7 +74,7 @@ export const FLOORS: Record<string, Floor[]> = {
     { name: "Floor 1", top: [STAIRS, ["Gym", 2], ["Dance room", 1.4]], bottom: [LIFT, ["Squash", 1.2], ["Table tennis", 1.6], TOILETS] },
   ],
   clinic: [{ name: "Ground", top: [["Waiting room", 1.4], ["Doctor 1", 1], ["Doctor 2", 1]], bottom: [["Desk", 1], ["Pharmacy", 1.2], ["Quiet talk", 1], WATER, TOILETS] }],
-  gate: [{ name: "Ground", top: [["Office 1", 1], ["Office 2", 1], ["Office 4", 1], TOILETS], bottom: [["Bus hall", 2.4], ["Security", 1], PRAYER, WATER] }],
+  gate: [{ name: "Ground", top: [["Office 1", 1], ["Office 2", 1], ["Office 4", 1], TOILETS], bottom: [["Bus hall", 2.4], ["Security", 1.3], PRAYER, WATER] }],
 };
 
 /** Sample: one lift is under repair, because a map that hides this sends people to a closed door. */
@@ -95,22 +102,48 @@ export function findRoom(buildingId: string, name: string) {
   return level < 0 ? undefined : { level, room: getRooms(getFloors(buildingId)[level]).find((room) => room.name === name) as Room };
 }
 
-const toDoor = ({ box: [x, y, width, height], isTop }: Room): [number, number] => [x + width / 2, isTop ? y + height - 10 : y + 10];
+/** The nearest one: this floor first, then the closest other floor. */
+export function findNearest(buildingId: string, kind: RoomKind, near: number): Stop | undefined {
+  return getFloors(buildingId)
+    .flatMap((floor, level) => getRooms(floor).filter((room) => room.kind === kind).map((room) => ({ level, room })))
+    .toSorted((a, b) => Math.abs(a.level - near) - Math.abs(b.level - near))[0];
+}
 
-/** The line on this floor: from the main door or from the stairs, to the room or to the stairs. */
-export function getFloorWay(rooms: Room[], level: number, target: { level: number; room: Room }, isStepFree: boolean): [number, number][] | null {
-  if (level !== target.level && level !== 0) return null;
+export const MAIN_DOOR: Stop = { level: 0, room: { name: "Main door", kind: "door", box: [0, HALL_Y, DOOR_END, 0], isTop: true } };
+
+export const isSameStop = (a: Stop, b: Stop) => a.level === b.level && a.room.name === b.room.name;
+
+/** The class the student is in or just left, when it was in this building. */
+export function getClassStop(buildingId: string, positionId: string, now: number): Stop | undefined {
+  const last = CLASSES.filter(({ start }) => start <= now).at(-1);
+  return last && positionId === buildingId && last.buildingId === buildingId ? findRoom(buildingId, last.room) : undefined;
+}
+
+function toDoor({ kind, box: [x, y, width, height], isTop }: Room): Point {
+  if (kind === "door") return [DOOR_END, HALL_Y];
+  return [x + width / 2, isTop ? y + height - 10 : y + 10];
+}
+
+function toLine(from: Room, to: Room): Point[] {
+  const start = toDoor(from);
+  const end = toDoor(to);
+  return [start, [start[0], HALL_Y], [end[0], HALL_Y], end];
+}
+
+/** The part of the way on this floor. Between two floors it goes over the stairs or the lift. */
+export function getFloorWay(rooms: Room[], level: number, from: Stop, to: Stop, isStepFree: boolean): Point[] | null {
+  if (from.level === to.level) return level === from.level ? toLine(from.room, to.room) : null;
   const change = rooms.find(({ kind }) => kind === (isStepFree ? "lift" : "stairs"));
-  const end = level === target.level ? toDoor(target.room) : change && toDoor(change);
-  if (!end) return null;
-  const start: [number, number][] = level === 0 ? [[0, HALL_Y]] : change ? [toDoor(change), [toDoor(change)[0], HALL_Y]] : [];
-  return [...start, [end[0], HALL_Y], end];
+  if (!change) return null;
+  if (level === from.level) return toLine(from.room, change);
+  return level === to.level ? toLine(change, to.room) : null;
 }
 
 export interface RoomInfo { detail: string; action?: string; place?: Place }
 
 /** What another service knows about this room. */
 export function getRoomInfo(buildingId: string, name: string, now: number): RoomInfo {
+  if (name === MAIN_DOOR.room.name) return { detail: "The way in and out" };
   const broken = BROKEN[buildingId];
   if (broken && NEEDS.find(({ kind }) => kind === broken.kind)?.name === name) return { detail: `Under repair until ${broken.until}. ${broken.help}` };
   const lesson = CLASSES.find(({ room }) => room === name);

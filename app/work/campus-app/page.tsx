@@ -81,7 +81,7 @@ export default function CampusCaseStudyPage() {
         </Section>
 
         <Section title="The map does not stop at the door" intro="A dot means you have something in that building today. Tap a building to see who works there, then go inside: every floor, its rooms, toilets, stairs and lift." aside={<CampusPhone moment="lunch" place={{ view: "map", id: "food" }} label="Campus map, working" />}>
-          <ol className="cp-try"><li>Search for D214, then open the way from the door. It is on floor 2.</li><li>Ask for a way without stairs, or for the nearest toilet.</li><li>Take a bike to the food court. The amber dot moves on the path.</li><li>Park. The fare, the receipt and your next stop come together.</li></ol>
+          <ol className="cp-try"><li>Search for D214, then open the way from the door. It is on floor 2.</li><li>Go from floor to floor: set where you are, then tap a room on another floor.</li><li>Ask for a way without stairs, or for the nearest toilet.</li><li>Take a bike to the food court. The amber dot moves on the path.</li><li>Park. The fare, the receipt and your next stop come together.</li></ol>
         </Section>
 
         <Section tone="now" title="One wallet pays, and one place answers" intro="In the original, the wallet and the bikes each had their own history. Here every payment is one line in one list, and it looks the same everywhere. If something is wrong, open the payment and say so. You can see where your complaint is. No card? Get a code and pay with cash, or send a link to your family." aside={<CampusPhone moment="event" place={{ view: "wallet" }} label="Campus wallet, working" />} />
